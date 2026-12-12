@@ -8,12 +8,15 @@
 //                    network first, falling back to the last copy
 //   other files      cached copy at once, refreshed in the background
 
-const SHELL = "lingo-shell-v1";
+const SHELL = "lingo-shell-v2";
 const STATIC = "lingo-static-v1";
 const API = "lingo-api-v1";
 const AUDIO = "lingo-audio-v1";
 const KEEP = [SHELL, STATIC, API, AUDIO];
 const CACHED_API = /^\/api\/(courses?|lesson|story|practice)(\/|$)/;
+// The server sends Vary: Origin (CORS), and the release build loads its
+// files with crossorigin, so a cached copy must match whatever the headers.
+const MATCH = { ignoreVary: true };
 
 self.addEventListener("install", (event) => {
   event.waitUntil(precache().catch(() => {}));
@@ -70,7 +73,7 @@ async function page(req) {
     }
     return resp;
   } catch (e) {
-    const shell = await caches.match("/", { cacheName: SHELL });
+    const shell = await caches.match("/", { cacheName: SHELL, ...MATCH });
     if (shell) return shell;
     throw e;
   }
@@ -91,7 +94,7 @@ async function pruneStatic(html) {
 
 async function cacheFirst(name, req) {
   const cache = await caches.open(name);
-  const hit = await cache.match(req);
+  const hit = await cache.match(req, MATCH);
   if (hit) return hit;
   const resp = await fetch(req);
   if (resp.status === 200) await cache.put(req, resp.clone());
@@ -100,7 +103,7 @@ async function cacheFirst(name, req) {
 
 async function staleWhileRevalidate(req) {
   const cache = await caches.open(STATIC);
-  const hit = await cache.match(req);
+  const hit = await cache.match(req, MATCH);
   const fresh = fetch(req)
     .then((resp) => {
       if (resp.status === 200) cache.put(req, resp.clone());
@@ -131,7 +134,7 @@ async function networkFirst(req, url) {
     if (await keepable(url, resp)) await cache.put(key.href, resp.clone());
     return resp;
   } catch (e) {
-    const hit = await cache.match(key.href);
+    const hit = await cache.match(key.href, MATCH);
     if (hit) return hit;
     throw e;
   }

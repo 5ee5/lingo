@@ -15,7 +15,7 @@
       } catch (e) {}
       // Keep the app and ready lessons on the device for offline use (needs HTTPS).
       if ("serviceWorker" in navigator) {
-        addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+        addEventListener("load", function () { navigator.serviceWorker.register("/sw.js?v=2").catch(function () {}); });
       }
     </script>
     <link rel="preload" href="/fonts/AlegreyaSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />

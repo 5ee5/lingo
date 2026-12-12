@@ -106,6 +106,31 @@ async fn build_state(cfg: Config) -> anyhow::Result<AppState> {
     })
 }
 
+/// Caching for the app's own files, so a CDN in front (Cloudflare) never
+/// serves a stale page or service worker: HTML and `sw.js` are revalidated
+/// every time, and the content-hashed build files are kept for good.
+async fn cache_headers(uri: axum::http::Uri, mut resp: axum::response::Response) -> axum::response::Response {
+    use axum::http::header::{CACHE_CONTROL, CONTENT_TYPE, HeaderValue};
+    let path = uri.path();
+    if resp.headers().contains_key(CACHE_CONTROL) || path.starts_with("/api/") {
+        return resp;
+    }
+    let html = resp.headers().get(CONTENT_TYPE).is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
+    let hashed = path.starts_with("/snippets/")
+        || path
+            .rsplit_once('-')
+            .is_some_and(|(_, tail)| tail.len() > 16 && tail.as_bytes()[..16].iter().all(u8::is_ascii_hexdigit));
+    let value = if html || path == "/sw.js" || path == "/manifest.webmanifest" {
+        "no-cache"
+    } else if hashed {
+        "public, max-age=31536000, immutable"
+    } else {
+        "public, max-age=3600"
+    };
+    resp.headers_mut().insert(CACHE_CONTROL, HeaderValue::from_static(value));
+    resp
+}
+
 async fn serve(state: AppState) -> anyhow::Result<()> {
     let cfg = state.cfg.clone();
     if let Some(dir) = cfg.backup_dir.clone() {
@@ -116,6 +141,7 @@ async fn serve(state: AppState) -> anyhow::Result<()> {
         .nest("/api", api_router())
         .nest_service("/api/audio", ServeDir::new(cfg.audio_dir()))
         .fallback_service(ServeDir::new(&cfg.static_dir).fallback(ServeFile::new(index)))
+        .layer(axum::middleware::map_response(cache_headers))
         .layer(CorsLayer::permissive())
         .layer(TraceLayer::new_for_http())
         .with_state(state);
