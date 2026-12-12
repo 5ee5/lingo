@@ -5,6 +5,7 @@ use leptos::task::spawn_local;
 use leptos_router::components::{A, Redirect};
 use lingo_core::api::{AuthResp, LoginReq, MIN_PASSWORD_LEN, RegisterReq};
 
+use crate::icons::Logo;
 use crate::{api, store};
 
 #[component]
@@ -72,7 +73,10 @@ pub fn AuthPage(register: bool) -> impl IntoView {
             <Redirect path="/"/>
         </Show>
         <div class="auth">
-            <div class="auth-brand">"lingo"</div>
+            <div class="auth-brand">
+                <Logo/>
+                <span>"lingo"</span>
+            </div>
             <h1>{title}</h1>
             <form class="card form" on:submit=submit>
                 <label class="field">

@@ -11,6 +11,7 @@ use leptos_router::components::{A, Redirect, Route, Router, Routes};
 use leptos_router::hooks::use_location;
 use leptos_router::path;
 use lingo_core::Lang;
+use icons::Logo;
 
 use pages::{
     admin::AdminPage, auth::AuthPage, home::HomePage, lesson::LessonRoute, profile::ProfilePage,
@@ -81,7 +82,8 @@ fn TopBar() -> impl IntoView {
             <header class="topbar">
                 <nav class="topbar-inner">
                     <A href="/" exact=true attr:class="brand">
-                        "lingo"
+                        <Logo/>
+                        <span>"lingo"</span>
                     </A>
                     <div class="nav-links">
                         <A href="/" exact=true>"Learn"</A>

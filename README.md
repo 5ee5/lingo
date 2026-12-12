@@ -1,3 +1,5 @@
+<img src="app/icons/logo.svg" alt="Lingo" height="64">
+
 # Lingo
 
 A personal language-learning app: English → Latin American Spanish (and French in M2).

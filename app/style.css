@@ -351,7 +351,14 @@ button, input, textarea, select {
   gap: 8px;
 }
 
+.logo-mark { flex: none; display: block; }
+.logo-ink { fill: var(--ink); }
+.logo-paper { fill: var(--paper); stroke: var(--ink); }
+
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 800;
@@ -360,6 +367,9 @@ button, input, textarea, select {
   color: var(--ink);
   text-decoration: none;
 }
+
+.brand .logo-mark { width: 28px; height: 28px; }
+.brand span { transform: translateY(-1px); }
 
 .nav-links {
   display: flex;
@@ -552,14 +562,19 @@ button, input, textarea, select {
 }
 
 .auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 800;
   font-size: var(--s4);
   line-height: 1;
   color: var(--ink);
-  margin-bottom: 4px;
+  margin-bottom: 14px;
 }
+
+.auth-brand .logo-mark { width: 52px; height: 52px; }
 
 .auth h1 {
   font-size: var(--s1);
