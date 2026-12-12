@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-02",
+  "lang": "es",
+  "level": "A1",
+  "index": 2,
+  "title": "Where are you from?",
+  "topic": "Countries, nationalities and languages; saying where you are from and what you speak",
+  "grammar": [
+    "ser in the present, all persons: somos, son",
+    "ser de + place: ¿De dónde eres? Soy de México",
+    "Nationality adjectives agree in gender: mexicano / mexicana",
+    "Regular -ar verbs in the present: hablar (hablo, hablas, habla…)"
+  ],
+  "words": [
+    {
+      "id": "es.nosotros",
+      "text": "nosotros",
+      "en": "we",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.ustedes",
+      "text": "ustedes",
+      "en": "you (plural)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.ellos",
+      "text": "ellos",
+      "en": "they (masc./mixed)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.ellas",
+      "text": "ellas",
+      "en": "they (fem.)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.de_donde_eres",
+      "text": "¿de dónde eres?",
+      "en": "where are you from?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.soy_de",
+      "text": "soy de",
+      "en": "I'm from",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mexico",
+      "text": "México",
+      "en": "Mexico",
+      "pos": "noun"
+    },
+    {
+      "id": "es.colombia",
+      "text": "Colombia",
+      "en": "Colombia",
+      "pos": "noun"
+    },
+    {
+      "id": "es.argentina",
+      "text": "Argentina",
+      "en": "Argentina",
+      "pos": "noun"
+    },
+    {
+      "id": "es.peru",
+      "text": "Perú",
+      "en": "Peru",
+      "pos": "noun"
+    },
+    {
+      "id": "es.chile",
+      "text": "Chile",
+      "en": "Chile",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estados_unidos",
+      "text": "Estados Unidos",
+      "en": "United States",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mexicano",
+      "text": "mexicano",
+      "en": "Mexican",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.colombiano",
+      "text": "colombiano",
+      "en": "Colombian",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.argentino",
+      "text": "argentino",
+      "en": "Argentinian",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.peruano",
+      "text": "peruano",
+      "en": "Peruvian",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.chileno",
+      "text": "chileno",
+      "en": "Chilean",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.estadounidense",
+      "text": "estadounidense",
+      "en": "American (from the US)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.hablar",
+      "text": "hablar",
+      "en": "to speak",
+      "pos": "verb"
+    },
+    {
+      "id": "es.idioma",
+      "text": "el idioma",
+      "en": "language",
+      "pos": "noun"
+    },
+    {
+      "id": "es.espanol",
+      "text": "el español",
+      "en": "Spanish (language)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ingles",
+      "text": "el inglés",
+      "en": "English (language)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.frances",
+      "text": "el francés",
+      "en": "French (language)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.portugues",
+      "text": "el portugués",
+      "en": "Portuguese (language)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pais",
+      "text": "el país",
+      "en": "country",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ciudad",
+      "text": "la ciudad",
+      "en": "city",
+      "pos": "noun"
+    },
+    {
+      "id": "es.donde",
+      "text": "¿dónde?",
+      "en": "where?",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.de",
+      "text": "de",
+      "en": "from, of",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.y",
+      "text": "y",
+      "en": "and",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.tambien",
+      "text": "también",
+      "en": "also, too",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.amigo",
+      "text": "el amigo",
+      "en": "friend (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.amiga",
+      "text": "la amiga",
+      "en": "friend (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.profesor",
+      "text": "el profesor",
+      "en": "teacher (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.profesora",
+      "text": "la profesora",
+      "en": "teacher (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estudiante",
+      "text": "el estudiante",
+      "en": "student",
+      "pos": "noun"
+    },
+    {
+      "id": "es.un_poco",
+      "text": "un poco",
+      "en": "a little",
+      "pos": "phrase"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-05",
+  "lang": "es",
+  "level": "A1",
+  "index": 5,
+  "title": "Food and drink",
+  "topic": "Food, drinks, meals, ordering at a restaurant",
+  "grammar": [
+    "Regular -er verbs in the present: comer, beber",
+    "querer + noun or infinitive: quiero un café, quiero comer",
+    "Definite vs. indefinite articles: el/la/los/las vs. un/una/unos/unas",
+    "Nouns without an article for general amounts: tomo agua, como pan"
+  ],
+  "words": [
+    {
+      "id": "es.comer",
+      "text": "comer",
+      "en": "to eat",
+      "pos": "verb"
+    },
+    {
+      "id": "es.beber",
+      "text": "beber",
+      "en": "to drink",
+      "pos": "verb"
+    },
+    {
+      "id": "es.agua",
+      "text": "el agua",
+      "en": "water",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pan",
+      "text": "el pan",
+      "en": "bread",
+      "pos": "noun"
+    },
+    {
+      "id": "es.leche",
+      "text": "la leche",
+      "en": "milk",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cafe",
+      "text": "el café",
+      "en": "coffee",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jugo",
+      "text": "el jugo",
+      "en": "juice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.te",
+      "text": "el té",
+      "en": "tea",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fruta",
+      "text": "la fruta",
+      "en": "fruit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.manzana",
+      "text": "la manzana",
+      "en": "apple",
+      "pos": "noun"
+    },
+    {
+      "id": "es.platano",
+      "text": "el plátano",
+      "en": "banana",
+      "pos": "noun"
+    },
+    {
+      "id": "es.naranja",
+      "text": "la naranja",
+      "en": "orange",
+      "pos": "noun"
+    },
+    {
+      "id": "es.arroz",
+      "text": "el arroz",
+      "en": "rice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.frijoles",
+      "text": "los frijoles",
+      "en": "beans",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pollo",
+      "text": "el pollo",
+      "en": "chicken",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carne",
+      "text": "la carne",
+      "en": "meat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pescado",
+      "text": "el pescado",
+      "en": "fish (food)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.huevo",
+      "text": "el huevo",
+      "en": "egg",
+      "pos": "noun"
+    },
+    {
+      "id": "es.querer",
+      "text": "querer",
+      "en": "to want",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tomar",
+      "text": "tomar",
+      "en": "to drink, to take",
+      "pos": "verb"
+    },
+    {
+      "id": "es.desayuno",
+      "text": "el desayuno",
+      "en": "breakfast",
+      "pos": "noun"
+    },
+    {
+      "id": "es.almuerzo",
+      "text": "el almuerzo",
+      "en": "lunch",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cena",
+      "text": "la cena",
+      "en": "dinner",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comida",
+      "text": "la comida",
+      "en": "food, meal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.queso",
+      "text": "el queso",
+      "en": "cheese",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ensalada",
+      "text": "la ensalada",
+      "en": "salad",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sopa",
+      "text": "la sopa",
+      "en": "soup",
+      "pos": "noun"
+    },
+    {
+      "id": "es.papa_potato",
+      "text": "la papa",
+      "en": "potato",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tomate",
+      "text": "el tomate",
+      "en": "tomato",
+      "pos": "noun"
+    },
+    {
+      "id": "es.azucar",
+      "text": "el azúcar",
+      "en": "sugar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.restaurante",
+      "text": "el restaurante",
+      "en": "restaurant",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mesero",
+      "text": "el mesero",
+      "en": "waiter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuenta",
+      "text": "la cuenta",
+      "en": "the check, the bill",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rico",
+      "text": "rico",
+      "en": "delicious, tasty",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.caliente",
+      "text": "caliente",
+      "en": "hot (temperature)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.frio",
+      "text": "frío",
+      "en": "cold",
+      "pos": "adjective"
+    }
+  ]
+}

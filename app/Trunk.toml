@@ -1,0 +1,12 @@
+[build]
+target = "index.html"
+dist = "dist"
+
+[serve]
+addresses = ["127.0.0.1"]
+port = 8080
+
+# Dev only: forward API calls to the local server. In production the server
+# serves `dist/` itself, so everything is same-origin.
+[[proxy]]
+backend = "http://127.0.0.1:3300/api/"

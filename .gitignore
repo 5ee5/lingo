@@ -1,0 +1,5 @@
+/target
+/app/dist
+/data
+.env
+/backups

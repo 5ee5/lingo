@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-10",
+  "lang": "es",
+  "level": "A1",
+  "index": 10,
+  "title": "Shopping and clothes",
+  "topic": "Clothes, colours, prices, buying things in a store",
+  "grammar": [
+    "Demonstratives: este/esta/estos/estas, ese/esa/esos/esas",
+    "¿Cuánto cuesta? / ¿Cuánto cuestan? (costar o→ue)",
+    "Colours as adjectives: agreement and position after the noun",
+    "Numbers 100–1,000: cien, doscientos, quinientos, mil"
+  ],
+  "words": [
+    {
+      "id": "es.ropa",
+      "text": "la ropa",
+      "en": "clothes",
+      "pos": "noun"
+    },
+    {
+      "id": "es.camisa",
+      "text": "la camisa",
+      "en": "shirt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.camiseta",
+      "text": "la camiseta",
+      "en": "T-shirt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pantalones",
+      "text": "los pantalones",
+      "en": "pants, trousers",
+      "pos": "noun"
+    },
+    {
+      "id": "es.falda",
+      "text": "la falda",
+      "en": "skirt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vestido",
+      "text": "el vestido",
+      "en": "dress",
+      "pos": "noun"
+    },
+    {
+      "id": "es.zapatos",
+      "text": "los zapatos",
+      "en": "shoes",
+      "pos": "noun"
+    },
+    {
+      "id": "es.chaqueta",
+      "text": "la chaqueta",
+      "en": "jacket",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sueter",
+      "text": "el suéter",
+      "en": "sweater",
+      "pos": "noun"
+    },
+    {
+      "id": "es.calcetines",
+      "text": "los calcetines",
+      "en": "socks",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sombrero",
+      "text": "el sombrero",
+      "en": "hat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bolsa",
+      "text": "la bolsa",
+      "en": "bag, purse",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rojo",
+      "text": "rojo",
+      "en": "red",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.azul",
+      "text": "azul",
+      "en": "blue",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.verde",
+      "text": "verde",
+      "en": "green",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.amarillo",
+      "text": "amarillo",
+      "en": "yellow",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.negro",
+      "text": "negro",
+      "en": "black",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.blanco",
+      "text": "blanco",
+      "en": "white",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.este",
+      "text": "este",
+      "en": "this",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.ese",
+      "text": "ese",
+      "en": "that",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.cuanto_cuesta",
+      "text": "¿cuánto cuesta?",
+      "en": "how much is it?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.precio",
+      "text": "el precio",
+      "en": "price",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caro",
+      "text": "caro",
+      "en": "expensive",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.barato",
+      "text": "barato",
+      "en": "cheap",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.comprar",
+      "text": "comprar",
+      "en": "to buy",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pagar",
+      "text": "pagar",
+      "en": "to pay",
+      "pos": "verb"
+    },
+    {
+      "id": "es.costar",
+      "text": "costar",
+      "en": "to cost",
+      "pos": "verb"
+    },
+    {
+      "id": "es.llevar",
+      "text": "llevar",
+      "en": "to wear, to take",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tienda",
+      "text": "la tienda",
+      "en": "store, shop",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dinero",
+      "text": "el dinero",
+      "en": "money",
+      "pos": "noun"
+    },
+    {
+      "id": "es.talla",
+      "text": "la talla",
+      "en": "size (clothes)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tarjeta",
+      "text": "la tarjeta",
+      "en": "card",
+      "pos": "noun"
+    },
+    {
+      "id": "es.en_efectivo",
+      "text": "en efectivo",
+      "en": "in cash",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.probarse",
+      "text": "probarse",
+      "en": "to try on",
+      "pos": "verb"
+    },
+    {
+      "id": "es.quinientos",
+      "text": "quinientos",
+      "en": "five hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.mil",
+      "text": "mil",
+      "en": "one thousand",
+      "pos": "number"
+    }
+  ]
+}

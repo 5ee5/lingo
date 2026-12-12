@@ -1,0 +1,196 @@
+{
+  "id": "es-a1-01",
+  "lang": "es",
+  "level": "A1",
+  "index": 1,
+  "title": "Hello!",
+  "topic": "Greetings, saying your name, asking how someone is, polite basics",
+  "grammar": [
+    "Subject pronouns yo, tú, usted, él, ella",
+    "ser in the present (singular): soy, eres, es",
+    "Introducing yourself: me llamo… / ¿cómo te llamas?",
+    "Inverted question and exclamation marks ¿…? ¡…!"
+  ],
+  "words": [
+    {
+      "id": "es.hola",
+      "text": "hola",
+      "en": "hello",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.adios",
+      "text": "adiós",
+      "en": "goodbye",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.buenos_dias",
+      "text": "buenos días",
+      "en": "good morning",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.buenas_tardes",
+      "text": "buenas tardes",
+      "en": "good afternoon",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.buenas_noches",
+      "text": "buenas noches",
+      "en": "good evening / good night",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hasta_luego",
+      "text": "hasta luego",
+      "en": "see you later",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.gracias",
+      "text": "gracias",
+      "en": "thank you",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.de_nada",
+      "text": "de nada",
+      "en": "you're welcome",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.por_favor",
+      "text": "por favor",
+      "en": "please",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.perdon",
+      "text": "perdón",
+      "en": "sorry, excuse me",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.si",
+      "text": "sí",
+      "en": "yes",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.no",
+      "text": "no",
+      "en": "no, not",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.yo",
+      "text": "yo",
+      "en": "I",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.tu",
+      "text": "tú",
+      "en": "you (informal)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.usted",
+      "text": "usted",
+      "en": "you (formal)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.el",
+      "text": "él",
+      "en": "he",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.ella",
+      "text": "ella",
+      "en": "she",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.ser",
+      "text": "ser",
+      "en": "to be",
+      "pos": "verb"
+    },
+    {
+      "id": "es.como_te_llamas",
+      "text": "¿cómo te llamas?",
+      "en": "what's your name?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.me_llamo",
+      "text": "me llamo",
+      "en": "my name is",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.como_se_llama_usted",
+      "text": "¿cómo se llama usted?",
+      "en": "what's your name? (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mucho_gusto",
+      "text": "mucho gusto",
+      "en": "nice to meet you",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.encantado",
+      "text": "encantado",
+      "en": "pleased to meet you",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.como_estas",
+      "text": "¿cómo estás?",
+      "en": "how are you?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.bien",
+      "text": "bien",
+      "en": "well, fine",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.mal",
+      "text": "mal",
+      "en": "badly, not well",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.muy",
+      "text": "muy",
+      "en": "very",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.mas_o_menos",
+      "text": "más o menos",
+      "en": "so-so",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.y_tu",
+      "text": "¿y tú?",
+      "en": "and you?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hasta_manana",
+      "text": "hasta mañana",
+      "en": "see you tomorrow",
+      "pos": "phrase"
+    }
+  ]
+}

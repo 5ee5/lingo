@@ -1,0 +1,203 @@
+//! HTTP API contract shared by the server and the app.
+//!
+//! All endpoints live under `/api`. Authenticated endpoints need
+//! `Authorization: Bearer <token>`. Errors are `ApiError` JSON with a
+//! non-2xx status.
+//!
+//! | Method | Path | Body | Response |
+//! |---|---|---|---|
+//! | POST | /api/auth/register | RegisterReq | AuthResp |
+//! | POST | /api/auth/login | LoginReq | AuthResp |
+//! | POST | /api/auth/logout | - | Ok |
+//! | GET | /api/me | - | UserInfo |
+//! | GET | /api/course/{lang} | - | outline::Course |
+//! | GET | /api/progress?tz=<min east of UTC> | - | progress::Progress |
+//! | GET | /api/events | - | Vec<events::Event> |
+//! | POST | /api/events | Vec<events::Event> | EventsResp |
+//! | GET | /api/lesson/{unit_id}/{index} | - | LessonResp |
+//! | POST | /api/dispute | DisputeReq | DisputeResp |
+//! | POST | /api/report | ReportReq | Ok |
+//! | GET | /api/audio/{id}.mp3 | - | audio/mpeg (no auth) |
+//! | GET | /api/admin/invites | - | Vec<Invite> |
+//! | POST | /api/admin/invites | - | Invite |
+//! | DELETE | /api/admin/invites/{code} | - | Ok |
+//! | GET | /api/admin/users | - | Vec<AdminUser> |
+//! | POST | /api/admin/users/{id}/password | PasswordReq | Ok |
+//! | GET | /api/admin/costs | - | CostReport |
+//! | GET | /api/admin/reports | - | Vec<ReportItem> |
+//! | POST | /api/admin/reports/{id}/dismiss | - | Ok |
+//! | PUT | /api/admin/exercises/{id} | exercise::Exercise | Ok |
+//! | DELETE | /api/admin/exercises/{id} | - | Ok |
+//! | POST | /api/admin/exercises/{id}/regenerate | - | Ok |
+
+use crate::exercise::{Exercise, Lesson};
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct ApiError {
+    pub error: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+pub struct Ok {
+    pub ok: bool,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct RegisterReq {
+    pub email: String,
+    pub password: String,
+    /// Required unless this is the very first account (which becomes admin).
+    #[serde(default)]
+    pub invite: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct LoginReq {
+    pub email: String,
+    pub password: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct UserInfo {
+    pub id: i64,
+    pub email: String,
+    pub is_admin: bool,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct AuthResp {
+    pub token: String,
+    pub user: UserInfo,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct EventsResp {
+    /// Number of events that were new to the server.
+    pub accepted: u32,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(tag = "status", rename_all = "snake_case")]
+pub enum LessonResp {
+    Ready { lesson: Lesson },
+    /// Not generated yet; poll again in a few seconds.
+    Generating,
+    Failed { error: String },
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct DisputeReq {
+    pub exercise_id: String,
+    pub answer: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct DisputeResp {
+    /// True when the answer was judged correct and added to the accepted list.
+    pub accepted: bool,
+    pub explanation: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum ReportReason {
+    WrongTranslation,
+    UnnaturalSentence,
+    BrokenAudio,
+    Other,
+}
+
+impl ReportReason {
+    pub const ALL: [ReportReason; 4] = [
+        ReportReason::WrongTranslation,
+        ReportReason::UnnaturalSentence,
+        ReportReason::BrokenAudio,
+        ReportReason::Other,
+    ];
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ReportReason::WrongTranslation => "wrong_translation",
+            ReportReason::UnnaturalSentence => "unnatural_sentence",
+            ReportReason::BrokenAudio => "broken_audio",
+            ReportReason::Other => "other",
+        }
+    }
+
+    pub fn label(self) -> &'static str {
+        match self {
+            ReportReason::WrongTranslation => "Wrong translation",
+            ReportReason::UnnaturalSentence => "Unnatural sentence",
+            ReportReason::BrokenAudio => "Broken audio",
+            ReportReason::Other => "Other",
+        }
+    }
+
+    pub fn parse(s: &str) -> Option<ReportReason> {
+        Self::ALL.into_iter().find(|r| r.as_str() == s)
+    }
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct ReportReq {
+    pub exercise_id: String,
+    pub reason: ReportReason,
+    #[serde(default)]
+    pub note: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Invite {
+    pub code: String,
+    /// Unix ms.
+    pub created_at: i64,
+    pub used_by: Option<String>,
+    pub revoked: bool,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct AdminUser {
+    pub id: i64,
+    pub email: String,
+    pub is_admin: bool,
+    pub created_at: i64,
+    pub llm_cost_usd: f64,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct PasswordReq {
+    pub password: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct CostRow {
+    /// User email, or ISO date, or "shared" for content generation.
+    pub key: String,
+    pub calls: u32,
+    pub input_tokens: u64,
+    pub output_tokens: u64,
+    pub cost_usd: f64,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct CostReport {
+    pub total_usd: f64,
+    pub by_user: Vec<CostRow>,
+    pub by_day: Vec<CostRow>,
+    pub by_purpose: Vec<CostRow>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct ReportItem {
+    pub id: i64,
+    pub exercise: Exercise,
+    pub lesson_key: String,
+    pub reason: ReportReason,
+    pub note: String,
+    pub reporter: String,
+    pub created_at: i64,
+}
+
+/// Minimum password length accepted at registration and reset.
+pub const MIN_PASSWORD_LEN: usize = 8;

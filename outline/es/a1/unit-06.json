@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-06",
+  "lang": "es",
+  "level": "A1",
+  "index": 6,
+  "title": "At home",
+  "topic": "Rooms of the house, furniture, where things are",
+  "grammar": [
+    "estar for location: La cama está en el cuarto",
+    "Regular -ir verbs in the present: vivir (vivo, vives, vive…)",
+    "Prepositions of place: en, sobre, debajo de, al lado de, entre",
+    "hay vs. estar: Hay una mesa / La mesa está aquí"
+  ],
+  "words": [
+    {
+      "id": "es.casa",
+      "text": "la casa",
+      "en": "house, home",
+      "pos": "noun"
+    },
+    {
+      "id": "es.departamento",
+      "text": "el departamento",
+      "en": "apartment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vivir",
+      "text": "vivir",
+      "en": "to live",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cuarto",
+      "text": "el cuarto",
+      "en": "room, bedroom",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cocina",
+      "text": "la cocina",
+      "en": "kitchen",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bano",
+      "text": "el baño",
+      "en": "bathroom",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sala",
+      "text": "la sala",
+      "en": "living room",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comedor",
+      "text": "el comedor",
+      "en": "dining room",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jardin",
+      "text": "el jardín",
+      "en": "garden, yard",
+      "pos": "noun"
+    },
+    {
+      "id": "es.puerta",
+      "text": "la puerta",
+      "en": "door",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ventana",
+      "text": "la ventana",
+      "en": "window",
+      "pos": "noun"
+    },
+    {
+      "id": "es.piso",
+      "text": "el piso",
+      "en": "floor, storey",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mesa",
+      "text": "la mesa",
+      "en": "table",
+      "pos": "noun"
+    },
+    {
+      "id": "es.silla",
+      "text": "la silla",
+      "en": "chair",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cama",
+      "text": "la cama",
+      "en": "bed",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sofa",
+      "text": "el sofá",
+      "en": "sofa",
+      "pos": "noun"
+    },
+    {
+      "id": "es.refrigerador",
+      "text": "el refrigerador",
+      "en": "refrigerator",
+      "pos": "noun"
+    },
+    {
+      "id": "es.computadora",
+      "text": "la computadora",
+      "en": "computer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estar",
+      "text": "estar",
+      "en": "to be (location, state)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.en",
+      "text": "en",
+      "en": "in, on, at",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.sobre",
+      "text": "sobre",
+      "en": "on, on top of",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.debajo_de",
+      "text": "debajo de",
+      "en": "under",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.al_lado_de",
+      "text": "al lado de",
+      "en": "next to",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.entre",
+      "text": "entre",
+      "en": "between",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.aqui",
+      "text": "aquí",
+      "en": "here",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.alli",
+      "text": "allí",
+      "en": "there",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.cerca_de",
+      "text": "cerca de",
+      "en": "near",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.lejos_de",
+      "text": "lejos de",
+      "en": "far from",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.lampara",
+      "text": "la lámpara",
+      "en": "lamp",
+      "pos": "noun"
+    },
+    {
+      "id": "es.espejo",
+      "text": "el espejo",
+      "en": "mirror",
+      "pos": "noun"
+    },
+    {
+      "id": "es.llave",
+      "text": "la llave",
+      "en": "key",
+      "pos": "noun"
+    },
+    {
+      "id": "es.televisor",
+      "text": "el televisor",
+      "en": "TV set",
+      "pos": "noun"
+    },
+    {
+      "id": "es.closet",
+      "text": "el clóset",
+      "en": "closet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escalera",
+      "text": "la escalera",
+      "en": "stairs",
+      "pos": "noun"
+    },
+    {
+      "id": "es.limpio",
+      "text": "limpio",
+      "en": "clean",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.sucio",
+      "text": "sucio",
+      "en": "dirty",
+      "pos": "adjective"
+    }
+  ]
+}

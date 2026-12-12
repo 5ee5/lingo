@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-08",
+  "lang": "es",
+  "level": "A1",
+  "index": 8,
+  "title": "My day",
+  "topic": "Daily routine, getting up and going to bed, work and school, how often",
+  "grammar": [
+    "Reflexive verbs in the present: me levanto, te duchas, se acuesta",
+    "Stem-changing verbs: despertarse (e→ie); acostarse, dormir, volver, almorzar (o→ue)",
+    "ir in the present: voy, vas, va, vamos, van + a + place (a + el = al)",
+    "Frequency and sequence words: siempre, nunca, a veces, primero, luego"
+  ],
+  "words": [
+    {
+      "id": "es.levantarse",
+      "text": "levantarse",
+      "en": "to get up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.despertarse",
+      "text": "despertarse",
+      "en": "to wake up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ducharse",
+      "text": "ducharse",
+      "en": "to take a shower",
+      "pos": "verb"
+    },
+    {
+      "id": "es.banarse",
+      "text": "bañarse",
+      "en": "to take a bath",
+      "pos": "verb"
+    },
+    {
+      "id": "es.vestirse",
+      "text": "vestirse",
+      "en": "to get dressed",
+      "pos": "verb"
+    },
+    {
+      "id": "es.acostarse",
+      "text": "acostarse",
+      "en": "to go to bed",
+      "pos": "verb"
+    },
+    {
+      "id": "es.desayunar",
+      "text": "desayunar",
+      "en": "to have breakfast",
+      "pos": "verb"
+    },
+    {
+      "id": "es.almorzar",
+      "text": "almorzar",
+      "en": "to have lunch",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cenar",
+      "text": "cenar",
+      "en": "to have dinner",
+      "pos": "verb"
+    },
+    {
+      "id": "es.trabajar",
+      "text": "trabajar",
+      "en": "to work",
+      "pos": "verb"
+    },
+    {
+      "id": "es.estudiar",
+      "text": "estudiar",
+      "en": "to study",
+      "pos": "verb"
+    },
+    {
+      "id": "es.dormir",
+      "text": "dormir",
+      "en": "to sleep",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ir",
+      "text": "ir",
+      "en": "to go",
+      "pos": "verb"
+    },
+    {
+      "id": "es.trabajo",
+      "text": "el trabajo",
+      "en": "work, job",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escuela",
+      "text": "la escuela",
+      "en": "school",
+      "pos": "noun"
+    },
+    {
+      "id": "es.universidad",
+      "text": "la universidad",
+      "en": "university",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oficina",
+      "text": "la oficina",
+      "en": "office",
+      "pos": "noun"
+    },
+    {
+      "id": "es.volver",
+      "text": "volver",
+      "en": "to return, to come back",
+      "pos": "verb"
+    },
+    {
+      "id": "es.primero",
+      "text": "primero",
+      "en": "first",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.luego",
+      "text": "luego",
+      "en": "then, later",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.despues",
+      "text": "después",
+      "en": "afterwards",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.siempre",
+      "text": "siempre",
+      "en": "always",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.nunca",
+      "text": "nunca",
+      "en": "never",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.a_veces",
+      "text": "a veces",
+      "en": "sometimes",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lavarse",
+      "text": "lavarse",
+      "en": "to wash (oneself)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.peinarse",
+      "text": "peinarse",
+      "en": "to comb one's hair",
+      "pos": "verb"
+    },
+    {
+      "id": "es.despertador",
+      "text": "el despertador",
+      "en": "alarm clock",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ducha",
+      "text": "la ducha",
+      "en": "shower",
+      "pos": "noun"
+    },
+    {
+      "id": "es.todos_los_dias",
+      "text": "todos los días",
+      "en": "every day",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.normalmente",
+      "text": "normalmente",
+      "en": "usually",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.cansado",
+      "text": "cansado",
+      "en": "tired",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ocupado",
+      "text": "ocupado",
+      "en": "busy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tarea",
+      "text": "la tarea",
+      "en": "homework",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cocinar",
+      "text": "cocinar",
+      "en": "to cook",
+      "pos": "verb"
+    },
+    {
+      "id": "es.leer",
+      "text": "leer",
+      "en": "to read",
+      "pos": "verb"
+    },
+    {
+      "id": "es.descansar",
+      "text": "descansar",
+      "en": "to rest",
+      "pos": "verb"
+    }
+  ]
+}

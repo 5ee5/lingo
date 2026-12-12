@@ -1,0 +1,127 @@
+//! Session (token + user) and theme, persisted in localStorage.
+
+use leptos::prelude::*;
+use lingo_core::api::{AuthResp, UserInfo};
+use std::cell::Cell;
+
+const TOKEN_KEY: &str = "lingo.token";
+const USER_KEY: &str = "lingo.user";
+const THEME_KEY: &str = "lingo.theme";
+
+fn storage() -> Option<web_sys::Storage> {
+    web_sys::window()?.local_storage().ok().flatten()
+}
+
+fn read(key: &str) -> Option<String> {
+    storage()?.get_item(key).ok().flatten()
+}
+
+fn write(key: &str, value: Option<&str>) {
+    if let Some(s) = storage() {
+        let _ = match value {
+            Some(v) => s.set_item(key, v),
+            None => s.remove_item(key),
+        };
+    }
+}
+
+pub fn token() -> Option<String> {
+    read(TOKEN_KEY).filter(|t| !t.is_empty())
+}
+
+/// The stored user, only if a token is stored too.
+pub fn stored_user() -> Option<UserInfo> {
+    token()?;
+    serde_json::from_str(&read(USER_KEY)?).ok()
+}
+
+/// The signed-in user, shared by the whole app.
+#[derive(Clone, Copy)]
+pub struct Auth(pub RwSignal<Option<UserInfo>>);
+
+thread_local! {
+    static AUTH: Cell<Option<RwSignal<Option<UserInfo>>>> = const { Cell::new(None) };
+}
+
+/// Create the global auth signal from storage and provide it as context.
+pub fn init_auth() -> Auth {
+    let signal = RwSignal::new(stored_user());
+    AUTH.with(|a| a.set(Some(signal)));
+    provide_context(Auth(signal));
+    Auth(signal)
+}
+
+pub fn use_auth() -> RwSignal<Option<UserInfo>> {
+    expect_context::<Auth>().0
+}
+
+pub fn save_session(resp: &AuthResp) {
+    write(TOKEN_KEY, Some(&resp.token));
+    write(USER_KEY, serde_json::to_string(&resp.user).ok().as_deref());
+    if let Some(sig) = AUTH.with(Cell::get) {
+        sig.set(Some(resp.user.clone()));
+    }
+}
+
+/// Forget the session; protected pages then redirect to /login.
+pub fn clear_session() {
+    write(TOKEN_KEY, None);
+    write(USER_KEY, None);
+    if let Some(sig) = AUTH.with(Cell::get) {
+        sig.set(None);
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Theme {
+    System,
+    Light,
+    Dark,
+}
+
+impl Theme {
+    pub const ALL: [Theme; 3] = [Theme::System, Theme::Light, Theme::Dark];
+
+    pub fn label(self) -> &'static str {
+        match self {
+            Theme::System => "System",
+            Theme::Light => "Light",
+            Theme::Dark => "Dark",
+        }
+    }
+
+    fn attr(self) -> Option<&'static str> {
+        match self {
+            Theme::System => None,
+            Theme::Light => Some("light"),
+            Theme::Dark => Some("dark"),
+        }
+    }
+}
+
+pub fn theme() -> Theme {
+    match read(THEME_KEY).as_deref() {
+        Some("light") => Theme::Light,
+        Some("dark") => Theme::Dark,
+        _ => Theme::System,
+    }
+}
+
+pub fn set_theme(theme: Theme) {
+    write(THEME_KEY, theme.attr());
+    apply_theme();
+}
+
+/// Set `data-theme` on `<html>` from the stored preference.
+pub fn apply_theme() {
+    let Some(root) = web_sys::window()
+        .and_then(|w| w.document())
+        .and_then(|d| d.document_element())
+    else {
+        return;
+    };
+    let _ = match theme().attr() {
+        Some(t) => root.set_attribute("data-theme", t),
+        None => root.remove_attribute("data-theme"),
+    };
+}

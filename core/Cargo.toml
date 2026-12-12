@@ -1,0 +1,13 @@
+[package]
+name = "lingo-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+rs-fsrs = "1"
+chrono = { version = "0.4", default-features = false, features = ["serde", "alloc"] }
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+serde_json.workspace = true

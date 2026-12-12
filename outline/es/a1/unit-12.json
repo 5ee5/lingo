@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-12",
+  "lang": "es",
+  "level": "A1",
+  "index": 12,
+  "title": "Free time",
+  "topic": "Hobbies, sports, music, films; saying what you like and don't like",
+  "grammar": [
+    "gustar: me gusta + singular / infinitive, me gustan + plural",
+    "Agreeing and disagreeing: a mí también, a mí tampoco",
+    "jugar (u→ue) + a + sport; tocar + instrument",
+    "preferir (e→ie) and encantar"
+  ],
+  "words": [
+    {
+      "id": "es.gustar",
+      "text": "gustar",
+      "en": "to like (to be pleasing)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.me_gusta",
+      "text": "me gusta",
+      "en": "I like",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.te_gusta",
+      "text": "¿te gusta?",
+      "en": "do you like…?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.me_gustan",
+      "text": "me gustan",
+      "en": "I like (plural things)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_mi_tambien",
+      "text": "a mí también",
+      "en": "me too",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_mi_tampoco",
+      "text": "a mí tampoco",
+      "en": "me neither",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.futbol",
+      "text": "el fútbol",
+      "en": "soccer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.deporte",
+      "text": "el deporte",
+      "en": "sport",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jugar",
+      "text": "jugar",
+      "en": "to play (games, sports)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.nadar",
+      "text": "nadar",
+      "en": "to swim",
+      "pos": "verb"
+    },
+    {
+      "id": "es.correr",
+      "text": "correr",
+      "en": "to run",
+      "pos": "verb"
+    },
+    {
+      "id": "es.bailar",
+      "text": "bailar",
+      "en": "to dance",
+      "pos": "verb"
+    },
+    {
+      "id": "es.musica",
+      "text": "la música",
+      "en": "music",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cantar",
+      "text": "cantar",
+      "en": "to sing",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tocar",
+      "text": "tocar",
+      "en": "to play (an instrument), to touch",
+      "pos": "verb"
+    },
+    {
+      "id": "es.guitarra",
+      "text": "la guitarra",
+      "en": "guitar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.piano",
+      "text": "el piano",
+      "en": "piano",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escuchar",
+      "text": "escuchar",
+      "en": "to listen",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cine",
+      "text": "el cine",
+      "en": "cinema, movies",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pelicula",
+      "text": "la película",
+      "en": "movie",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ver",
+      "text": "ver",
+      "en": "to see, to watch",
+      "pos": "verb"
+    },
+    {
+      "id": "es.libro",
+      "text": "el libro",
+      "en": "book",
+      "pos": "noun"
+    },
+    {
+      "id": "es.serie",
+      "text": "la serie",
+      "en": "TV series",
+      "pos": "noun"
+    },
+    {
+      "id": "es.teatro",
+      "text": "el teatro",
+      "en": "theater",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tiempo_libre",
+      "text": "el tiempo libre",
+      "en": "free time",
+      "pos": "noun"
+    },
+    {
+      "id": "es.salir",
+      "text": "salir",
+      "en": "to go out",
+      "pos": "verb"
+    },
+    {
+      "id": "es.viajar",
+      "text": "viajar",
+      "en": "to travel",
+      "pos": "verb"
+    },
+    {
+      "id": "es.fiesta",
+      "text": "la fiesta",
+      "en": "party",
+      "pos": "noun"
+    },
+    {
+      "id": "es.videojuego",
+      "text": "el videojuego",
+      "en": "video game",
+      "pos": "noun"
+    },
+    {
+      "id": "es.encantar",
+      "text": "encantar",
+      "en": "to love (something)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.divertido",
+      "text": "divertido",
+      "en": "fun",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.aburrido",
+      "text": "aburrido",
+      "en": "boring",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.favorito",
+      "text": "favorito",
+      "en": "favorite",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.interesante",
+      "text": "interesante",
+      "en": "interesting",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.preferir",
+      "text": "preferir",
+      "en": "to prefer",
+      "pos": "verb"
+    },
+    {
+      "id": "es.que_te_gusta_hacer",
+      "text": "¿qué te gusta hacer?",
+      "en": "what do you like to do?",
+      "pos": "phrase"
+    }
+  ]
+}

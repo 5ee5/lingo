@@ -1,0 +1,196 @@
+{
+  "id": "es-a1-11",
+  "lang": "es",
+  "level": "A1",
+  "index": 11,
+  "title": "The weather",
+  "topic": "Weather, seasons, temperature, nature",
+  "grammar": [
+    "hacer for weather: hace calor, hace buen tiempo",
+    "Weather verbs llover and nevar: llueve, nieva",
+    "Present progressive estar + -ando / -iendo: está lloviendo",
+    "muy vs. mucho: hace mucho frío, está muy nublado"
+  ],
+  "words": [
+    {
+      "id": "es.tiempo",
+      "text": "el tiempo",
+      "en": "weather",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hace_calor",
+      "text": "hace calor",
+      "en": "it's hot",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hace_frio",
+      "text": "hace frío",
+      "en": "it's cold",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hace_sol",
+      "text": "hace sol",
+      "en": "it's sunny",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hace_viento",
+      "text": "hace viento",
+      "en": "it's windy",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hace_buen_tiempo",
+      "text": "hace buen tiempo",
+      "en": "the weather is nice",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.llover",
+      "text": "llover",
+      "en": "to rain",
+      "pos": "verb"
+    },
+    {
+      "id": "es.nevar",
+      "text": "nevar",
+      "en": "to snow",
+      "pos": "verb"
+    },
+    {
+      "id": "es.lluvia",
+      "text": "la lluvia",
+      "en": "rain",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nieve",
+      "text": "la nieve",
+      "en": "snow",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sol",
+      "text": "el sol",
+      "en": "sun",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nube",
+      "text": "la nube",
+      "en": "cloud",
+      "pos": "noun"
+    },
+    {
+      "id": "es.primavera",
+      "text": "la primavera",
+      "en": "spring",
+      "pos": "noun"
+    },
+    {
+      "id": "es.verano",
+      "text": "el verano",
+      "en": "summer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.otono",
+      "text": "el otoño",
+      "en": "autumn, fall",
+      "pos": "noun"
+    },
+    {
+      "id": "es.invierno",
+      "text": "el invierno",
+      "en": "winter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nublado",
+      "text": "nublado",
+      "en": "cloudy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.soleado",
+      "text": "soleado",
+      "en": "sunny",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.grado",
+      "text": "el grado",
+      "en": "degree",
+      "pos": "noun"
+    },
+    {
+      "id": "es.temperatura",
+      "text": "la temperatura",
+      "en": "temperature",
+      "pos": "noun"
+    },
+    {
+      "id": "es.clima",
+      "text": "el clima",
+      "en": "climate",
+      "pos": "noun"
+    },
+    {
+      "id": "es.humedo",
+      "text": "húmedo",
+      "en": "humid",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.seco",
+      "text": "seco",
+      "en": "dry",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.paraguas",
+      "text": "el paraguas",
+      "en": "umbrella",
+      "pos": "noun"
+    },
+    {
+      "id": "es.que_tiempo_hace",
+      "text": "¿qué tiempo hace?",
+      "en": "what's the weather like?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mucho",
+      "text": "mucho",
+      "en": "a lot, much",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.esta_lloviendo",
+      "text": "está lloviendo",
+      "en": "it's raining",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.playa",
+      "text": "la playa",
+      "en": "beach",
+      "pos": "noun"
+    },
+    {
+      "id": "es.montana",
+      "text": "la montaña",
+      "en": "mountain",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cielo",
+      "text": "el cielo",
+      "en": "sky",
+      "pos": "noun"
+    }
+  ]
+}

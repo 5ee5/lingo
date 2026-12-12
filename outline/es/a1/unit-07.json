@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-07",
+  "lang": "es",
+  "level": "A1",
+  "index": 7,
+  "title": "Time and dates",
+  "topic": "Telling the time, days of the week, parts of the day, months and dates",
+  "grammar": [
+    "Telling time: ¿Qué hora es? Es la una / Son las tres y media",
+    "a + time for when something happens: a las ocho",
+    "Days and months are lowercase; dates: el 5 de mayo, el lunes",
+    "Parts of the day: de la mañana, por la tarde, en la noche"
+  ],
+  "words": [
+    {
+      "id": "es.hora",
+      "text": "la hora",
+      "en": "hour, time",
+      "pos": "noun"
+    },
+    {
+      "id": "es.que_hora_es",
+      "text": "¿qué hora es?",
+      "en": "what time is it?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.y_media",
+      "text": "y media",
+      "en": "half past",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.y_cuarto",
+      "text": "y cuarto",
+      "en": "quarter past",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ahora",
+      "text": "ahora",
+      "en": "now",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.tarde_late",
+      "text": "tarde",
+      "en": "late",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.lunes",
+      "text": "el lunes",
+      "en": "Monday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.martes",
+      "text": "el martes",
+      "en": "Tuesday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.miercoles",
+      "text": "el miércoles",
+      "en": "Wednesday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jueves",
+      "text": "el jueves",
+      "en": "Thursday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.viernes",
+      "text": "el viernes",
+      "en": "Friday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sabado",
+      "text": "el sábado",
+      "en": "Saturday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.domingo",
+      "text": "el domingo",
+      "en": "Sunday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dia",
+      "text": "el día",
+      "en": "day",
+      "pos": "noun"
+    },
+    {
+      "id": "es.semana",
+      "text": "la semana",
+      "en": "week",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fin_de_semana",
+      "text": "el fin de semana",
+      "en": "weekend",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hoy",
+      "text": "hoy",
+      "en": "today",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.manana_tomorrow",
+      "text": "mañana",
+      "en": "tomorrow",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.manana_morning",
+      "text": "la mañana",
+      "en": "morning",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tarde_afternoon",
+      "text": "la tarde",
+      "en": "afternoon",
+      "pos": "noun"
+    },
+    {
+      "id": "es.noche",
+      "text": "la noche",
+      "en": "night, evening",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ayer",
+      "text": "ayer",
+      "en": "yesterday",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.temprano",
+      "text": "temprano",
+      "en": "early",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.mes",
+      "text": "el mes",
+      "en": "month",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enero",
+      "text": "enero",
+      "en": "January",
+      "pos": "noun"
+    },
+    {
+      "id": "es.febrero",
+      "text": "febrero",
+      "en": "February",
+      "pos": "noun"
+    },
+    {
+      "id": "es.marzo",
+      "text": "marzo",
+      "en": "March",
+      "pos": "noun"
+    },
+    {
+      "id": "es.abril",
+      "text": "abril",
+      "en": "April",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mayo",
+      "text": "mayo",
+      "en": "May",
+      "pos": "noun"
+    },
+    {
+      "id": "es.junio",
+      "text": "junio",
+      "en": "June",
+      "pos": "noun"
+    },
+    {
+      "id": "es.julio",
+      "text": "julio",
+      "en": "July",
+      "pos": "noun"
+    },
+    {
+      "id": "es.agosto",
+      "text": "agosto",
+      "en": "August",
+      "pos": "noun"
+    },
+    {
+      "id": "es.septiembre",
+      "text": "septiembre",
+      "en": "September",
+      "pos": "noun"
+    },
+    {
+      "id": "es.octubre",
+      "text": "octubre",
+      "en": "October",
+      "pos": "noun"
+    },
+    {
+      "id": "es.noviembre",
+      "text": "noviembre",
+      "en": "November",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diciembre",
+      "text": "diciembre",
+      "en": "December",
+      "pos": "noun"
+    }
+  ]
+}

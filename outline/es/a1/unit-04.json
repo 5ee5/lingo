@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-04",
+  "lang": "es",
+  "level": "A1",
+  "index": 4,
+  "title": "Numbers and age",
+  "topic": "Numbers 0–100, saying your age, phone numbers and addresses",
+  "grammar": [
+    "Numbers 0–100, including compounds: dieciséis, veintiuno, treinta y cinco",
+    "tener + años for age: Tengo veinte años",
+    "hay: there is / there are",
+    "Question words ¿cuántos? / ¿cuántas? and ¿cuál?"
+  ],
+  "words": [
+    {
+      "id": "es.cero",
+      "text": "cero",
+      "en": "zero",
+      "pos": "number"
+    },
+    {
+      "id": "es.uno",
+      "text": "uno",
+      "en": "one",
+      "pos": "number"
+    },
+    {
+      "id": "es.dos",
+      "text": "dos",
+      "en": "two",
+      "pos": "number"
+    },
+    {
+      "id": "es.tres",
+      "text": "tres",
+      "en": "three",
+      "pos": "number"
+    },
+    {
+      "id": "es.cuatro",
+      "text": "cuatro",
+      "en": "four",
+      "pos": "number"
+    },
+    {
+      "id": "es.cinco",
+      "text": "cinco",
+      "en": "five",
+      "pos": "number"
+    },
+    {
+      "id": "es.seis",
+      "text": "seis",
+      "en": "six",
+      "pos": "number"
+    },
+    {
+      "id": "es.siete",
+      "text": "siete",
+      "en": "seven",
+      "pos": "number"
+    },
+    {
+      "id": "es.ocho",
+      "text": "ocho",
+      "en": "eight",
+      "pos": "number"
+    },
+    {
+      "id": "es.nueve",
+      "text": "nueve",
+      "en": "nine",
+      "pos": "number"
+    },
+    {
+      "id": "es.diez",
+      "text": "diez",
+      "en": "ten",
+      "pos": "number"
+    },
+    {
+      "id": "es.cuantos",
+      "text": "¿cuántos?",
+      "en": "how many?",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.once",
+      "text": "once",
+      "en": "eleven",
+      "pos": "number"
+    },
+    {
+      "id": "es.doce",
+      "text": "doce",
+      "en": "twelve",
+      "pos": "number"
+    },
+    {
+      "id": "es.trece",
+      "text": "trece",
+      "en": "thirteen",
+      "pos": "number"
+    },
+    {
+      "id": "es.catorce",
+      "text": "catorce",
+      "en": "fourteen",
+      "pos": "number"
+    },
+    {
+      "id": "es.quince",
+      "text": "quince",
+      "en": "fifteen",
+      "pos": "number"
+    },
+    {
+      "id": "es.veinte",
+      "text": "veinte",
+      "en": "twenty",
+      "pos": "number"
+    },
+    {
+      "id": "es.treinta",
+      "text": "treinta",
+      "en": "thirty",
+      "pos": "number"
+    },
+    {
+      "id": "es.cuarenta",
+      "text": "cuarenta",
+      "en": "forty",
+      "pos": "number"
+    },
+    {
+      "id": "es.cincuenta",
+      "text": "cincuenta",
+      "en": "fifty",
+      "pos": "number"
+    },
+    {
+      "id": "es.sesenta",
+      "text": "sesenta",
+      "en": "sixty",
+      "pos": "number"
+    },
+    {
+      "id": "es.setenta",
+      "text": "setenta",
+      "en": "seventy",
+      "pos": "number"
+    },
+    {
+      "id": "es.ochenta",
+      "text": "ochenta",
+      "en": "eighty",
+      "pos": "number"
+    },
+    {
+      "id": "es.noventa",
+      "text": "noventa",
+      "en": "ninety",
+      "pos": "number"
+    },
+    {
+      "id": "es.cien",
+      "text": "cien",
+      "en": "one hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.numero",
+      "text": "el número",
+      "en": "number",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hay",
+      "text": "hay",
+      "en": "there is, there are",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ano_year",
+      "text": "el año",
+      "en": "year",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuantos_anos_tienes",
+      "text": "¿cuántos años tienes?",
+      "en": "how old are you?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.edad",
+      "text": "la edad",
+      "en": "age",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cumpleanos",
+      "text": "el cumpleaños",
+      "en": "birthday",
+      "pos": "noun"
+    },
+    {
+      "id": "es.telefono",
+      "text": "el teléfono",
+      "en": "telephone",
+      "pos": "noun"
+    },
+    {
+      "id": "es.celular",
+      "text": "el celular",
+      "en": "cell phone",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cual",
+      "text": "¿cuál?",
+      "en": "which? what?",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.direccion",
+      "text": "la dirección",
+      "en": "address",
+      "pos": "noun"
+    }
+  ]
+}

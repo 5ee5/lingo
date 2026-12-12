@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafbfd" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17221f" media="(prefers-color-scheme: dark)" />
+    <title>Lingo</title>
+    <script>
+      // Apply the saved theme before first paint.
+      try {
+        var t = localStorage.getItem("lingo.theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/fonts/AlegreyaSans-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Alegreya-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link data-trunk rel="copy-dir" href="fonts" />
+    <link data-trunk rel="css" href="style.css" />
+    <link data-trunk rel="rust" data-bin="lingo-app" data-wasm-opt="z" />
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-03",
+  "lang": "es",
+  "level": "A1",
+  "index": 3,
+  "title": "My family",
+  "topic": "Family members, pets, describing people",
+  "grammar": [
+    "tener in the present: tengo, tienes, tiene, tenemos, tienen",
+    "Possessive adjectives: mi, tu, su, nuestro",
+    "Indefinite articles un/una and plural nouns (-s / -es)",
+    "Adjective agreement in gender and number: alto, alta, altos, altas"
+  ],
+  "words": [
+    {
+      "id": "es.familia",
+      "text": "la familia",
+      "en": "family",
+      "pos": "noun"
+    },
+    {
+      "id": "es.madre",
+      "text": "la madre",
+      "en": "mother",
+      "pos": "noun"
+    },
+    {
+      "id": "es.padre",
+      "text": "el padre",
+      "en": "father",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hermano",
+      "text": "el hermano",
+      "en": "brother",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hermana",
+      "text": "la hermana",
+      "en": "sister",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tener",
+      "text": "tener",
+      "en": "to have",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hijo",
+      "text": "el hijo",
+      "en": "son",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hija",
+      "text": "la hija",
+      "en": "daughter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.esposo",
+      "text": "el esposo",
+      "en": "husband",
+      "pos": "noun"
+    },
+    {
+      "id": "es.esposa",
+      "text": "la esposa",
+      "en": "wife",
+      "pos": "noun"
+    },
+    {
+      "id": "es.padres",
+      "text": "los padres",
+      "en": "parents",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bebe",
+      "text": "el bebé",
+      "en": "baby",
+      "pos": "noun"
+    },
+    {
+      "id": "es.abuelo",
+      "text": "el abuelo",
+      "en": "grandfather",
+      "pos": "noun"
+    },
+    {
+      "id": "es.abuela",
+      "text": "la abuela",
+      "en": "grandmother",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tio",
+      "text": "el tío",
+      "en": "uncle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tia",
+      "text": "la tía",
+      "en": "aunt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.primo",
+      "text": "el primo",
+      "en": "cousin (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.prima",
+      "text": "la prima",
+      "en": "cousin (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mi",
+      "text": "mi",
+      "en": "my",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.tu_your",
+      "text": "tu",
+      "en": "your (informal)",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.su",
+      "text": "su",
+      "en": "his, her, your (formal), their",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.nuestro",
+      "text": "nuestro",
+      "en": "our",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.mama",
+      "text": "la mamá",
+      "en": "mom",
+      "pos": "noun"
+    },
+    {
+      "id": "es.papa_dad",
+      "text": "el papá",
+      "en": "dad",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alto",
+      "text": "alto",
+      "en": "tall",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.bajo",
+      "text": "bajo",
+      "en": "short (height)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.joven",
+      "text": "joven",
+      "en": "young",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.mayor",
+      "text": "mayor",
+      "en": "older",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.simpatico",
+      "text": "simpático",
+      "en": "nice, friendly",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.bonito",
+      "text": "bonito",
+      "en": "pretty",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.grande",
+      "text": "grande",
+      "en": "big",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.pequeno",
+      "text": "pequeño",
+      "en": "small",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.perro",
+      "text": "el perro",
+      "en": "dog",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gato",
+      "text": "el gato",
+      "en": "cat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nino",
+      "text": "el niño",
+      "en": "boy, child",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nina",
+      "text": "la niña",
+      "en": "girl",
+      "pos": "noun"
+    }
+  ]
+}

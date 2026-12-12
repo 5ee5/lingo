@@ -1,0 +1,24 @@
+[package]
+name = "lingo-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+lingo-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+leptos = { version = "0.8.23", features = ["csr"] }
+leptos_router = "0.8.17"
+gloo-net = { version = "0.8", default-features = false, features = ["http", "json"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+uuid = { version = "1", features = ["v4", "js"] }
+console_error_panic_hook = "0.1"
+web-sys = { version = "0.3", features = [
+  "Window", "Document", "Element", "HtmlElement", "HtmlInputElement", "HtmlTextAreaElement",
+  "HtmlAudioElement", "HtmlMediaElement", "Storage", "Navigator", "Clipboard",
+  "MediaDevices", "MediaStream", "MediaStreamTrack", "MediaStreamConstraints",
+  "MediaRecorder", "BlobEvent", "Blob", "Url", "Location",
+  "ScrollIntoViewOptions", "ScrollLogicalPosition", "KeyboardEvent", "RecordingState",
+] }

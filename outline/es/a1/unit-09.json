@@ -1,0 +1,232 @@
+{
+  "id": "es-a1-09",
+  "lang": "es",
+  "level": "A1",
+  "index": 9,
+  "title": "In the city",
+  "topic": "Places in town, transport, asking for and giving directions",
+  "grammar": [
+    "¿Dónde está…? with estar for location; contraction de + el = del",
+    "ir a + infinitive for plans: Voy a tomar el autobús",
+    "Directions with usted commands as set phrases: siga derecho, doble a la derecha",
+    "Means of transport with en and a: en carro, en metro, a pie"
+  ],
+  "words": [
+    {
+      "id": "es.calle",
+      "text": "la calle",
+      "en": "street",
+      "pos": "noun"
+    },
+    {
+      "id": "es.banco",
+      "text": "el banco",
+      "en": "bank",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hospital",
+      "text": "el hospital",
+      "en": "hospital",
+      "pos": "noun"
+    },
+    {
+      "id": "es.supermercado",
+      "text": "el supermercado",
+      "en": "supermarket",
+      "pos": "noun"
+    },
+    {
+      "id": "es.farmacia",
+      "text": "la farmacia",
+      "en": "pharmacy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.parque",
+      "text": "el parque",
+      "en": "park",
+      "pos": "noun"
+    },
+    {
+      "id": "es.museo",
+      "text": "el museo",
+      "en": "museum",
+      "pos": "noun"
+    },
+    {
+      "id": "es.iglesia",
+      "text": "la iglesia",
+      "en": "church",
+      "pos": "noun"
+    },
+    {
+      "id": "es.plaza",
+      "text": "la plaza",
+      "en": "square, plaza",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estacion",
+      "text": "la estación",
+      "en": "station",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aeropuerto",
+      "text": "el aeropuerto",
+      "en": "airport",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mercado",
+      "text": "el mercado",
+      "en": "market",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carro",
+      "text": "el carro",
+      "en": "car",
+      "pos": "noun"
+    },
+    {
+      "id": "es.autobus",
+      "text": "el autobús",
+      "en": "bus",
+      "pos": "noun"
+    },
+    {
+      "id": "es.metro",
+      "text": "el metro",
+      "en": "subway",
+      "pos": "noun"
+    },
+    {
+      "id": "es.taxi",
+      "text": "el taxi",
+      "en": "taxi",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bicicleta",
+      "text": "la bicicleta",
+      "en": "bicycle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.manejar",
+      "text": "manejar",
+      "en": "to drive",
+      "pos": "verb"
+    },
+    {
+      "id": "es.a_la_derecha",
+      "text": "a la derecha",
+      "en": "to the right",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_la_izquierda",
+      "text": "a la izquierda",
+      "en": "to the left",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.derecho",
+      "text": "derecho",
+      "en": "straight ahead",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.esquina",
+      "text": "la esquina",
+      "en": "corner",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuadra",
+      "text": "la cuadra",
+      "en": "block (street)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.semaforo",
+      "text": "el semáforo",
+      "en": "traffic light",
+      "pos": "noun"
+    },
+    {
+      "id": "es.doblar",
+      "text": "doblar",
+      "en": "to turn",
+      "pos": "verb"
+    },
+    {
+      "id": "es.seguir",
+      "text": "seguir",
+      "en": "to continue, to follow",
+      "pos": "verb"
+    },
+    {
+      "id": "es.caminar",
+      "text": "caminar",
+      "en": "to walk",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cruzar",
+      "text": "cruzar",
+      "en": "to cross",
+      "pos": "verb"
+    },
+    {
+      "id": "es.buscar",
+      "text": "buscar",
+      "en": "to look for",
+      "pos": "verb"
+    },
+    {
+      "id": "es.llegar",
+      "text": "llegar",
+      "en": "to arrive",
+      "pos": "verb"
+    },
+    {
+      "id": "es.donde_esta",
+      "text": "¿dónde está?",
+      "en": "where is it?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.centro",
+      "text": "el centro",
+      "en": "downtown, center",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mapa",
+      "text": "el mapa",
+      "en": "map",
+      "pos": "noun"
+    },
+    {
+      "id": "es.a_pie",
+      "text": "a pie",
+      "en": "on foot",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hotel",
+      "text": "el hotel",
+      "en": "hotel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.boleto",
+      "text": "el boleto",
+      "en": "ticket",
+      "pos": "noun"
+    }
+  ]
+}
