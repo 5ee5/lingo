@@ -37,6 +37,7 @@ fn api_router() -> Router<AppState> {
         .route("/auth/login", post(auth::login))
         .route("/auth/logout", post(auth::logout))
         .route("/me", get(auth::me))
+        .route("/sync", get(handlers::get_sync))
         .route("/courses", get(handlers::list_courses))
         .route("/course/{lang}", get(handlers::get_course))
         .route("/progress", get(handlers::get_progress))

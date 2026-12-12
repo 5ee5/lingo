@@ -57,6 +57,8 @@ pub fn use_auth() -> RwSignal<Option<UserInfo>> {
 }
 
 pub fn save_session(resp: &AuthResp) {
+    // Cached lessons belong to whoever was logged in before.
+    crate::sync::clear_caches();
     write(TOKEN_KEY, Some(&resp.token));
     write(USER_KEY, serde_json::to_string(&resp.user).ok().as_deref());
     if let Some(sig) = AUTH.with(Cell::get) {

@@ -4,6 +4,7 @@ mod api;
 mod icons;
 mod pages;
 mod store;
+mod sync;
 mod util;
 
 use leptos::prelude::*;

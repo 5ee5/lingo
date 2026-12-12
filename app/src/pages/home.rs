@@ -8,11 +8,12 @@ use wasm_bindgen::JsCast;
 
 use leptos::task::spawn_local;
 use lingo_core::Lang;
-use lingo_core::api::{CourseInfo, EventsResp};
+use lingo_core::api::{CourseInfo, LessonResp, StoryResp};
+use lingo_core::exercise::Lesson;
 use lingo_core::events::EventKind;
 
 use crate::icons::{Book, Check, Flame, Snowflake};
-use crate::{api, store, util};
+use crate::{api, store, sync, util};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum LessonState {
@@ -62,7 +63,7 @@ pub fn HomePage() -> impl IntoView {
         async move { api::get::<Course>(&format!("/api/course/{}", l.code())).await }
     });
     let progress =
-        LocalResource::new(|| async { api::get::<Progress>(&api::progress_path()).await });
+        LocalResource::new(|| async { sync::progress().await });
 
     Effect::new(move |_| {
         if let Some(Ok(p)) = progress.get()
@@ -79,9 +80,8 @@ pub fn HomePage() -> impl IntoView {
         lang.set(to);
         spawn_local(async move {
             let ev = util::new_event(EventKind::CourseChanged { lang: to });
-            if api::post::<_, EventsResp>("/api/events", &vec![ev]).await.is_ok() {
-                progress.refetch();
-            }
+            sync::record(ev).await;
+            progress.refetch();
         });
     });
 
@@ -93,6 +93,7 @@ pub fn HomePage() -> impl IntoView {
 
     move || match (course.get(), progress.get()) {
         (Some(Ok(c)), Some(Ok(p))) if c.lang == lang.get() => {
+            download_ahead(&c, &p);
             let current = current_lesson(&c, &p);
             let others: Vec<Lang> = courses
                 .get()
@@ -118,6 +119,71 @@ pub fn HomePage() -> impl IntoView {
         .into_any(),
         _ => view! { <Loading/> }.into_any(),
     }
+}
+
+/// How many upcoming lessons to keep on the device.
+const AHEAD: usize = 3;
+
+thread_local! {
+    /// When the last download-ahead started (ms), to run it at most every few minutes.
+    static LAST_AHEAD: std::cell::Cell<i64> = const { std::cell::Cell::new(0) };
+}
+
+/// Whether a service worker is caching for this page (it needs HTTPS).
+fn caching() -> bool {
+    let get = |v: &wasm_bindgen::JsValue, k: &str| js_sys::Reflect::get(v, &k.into()).ok().filter(|x| !x.is_undefined() && !x.is_null());
+    web_sys::window()
+        .and_then(|w| get(&w.navigator().into(), "serviceWorker"))
+        .and_then(|sw| get(&sw, "controller"))
+        .is_some()
+}
+
+/// Fetch the next lessons, unread stories and a practice set with their
+/// audio, so the service worker has them for offline use.
+fn download_ahead(course: &Course, progress: &Progress) {
+    let now = util::now_ms();
+    if !caching() || now - LAST_AHEAD.get() < 5 * 60_000 {
+        return;
+    }
+    LAST_AHEAD.set(now);
+    let lessons: Vec<String> = course
+        .lesson_path()
+        .into_iter()
+        .filter(|(u, i)| !progress.is_completed(u, *i))
+        .take(AHEAD)
+        .map(|(u, i)| format!("/api/lesson/{}/{i}", api::seg(&u)))
+        .collect();
+    let stories: Vec<String> = course
+        .units
+        .iter()
+        .filter(|u| progress.completed_in_unit(&u.id) >= u.lesson_count() && !progress.stories.contains(&u.id))
+        .map(|u| format!("/api/story/{}", api::seg(&u.id)))
+        .collect();
+    let practice = has_learnt(course, progress).then(|| format!("/api/practice/{}", course.lang.code()));
+    spawn_local(async move {
+        let mut audio: Vec<String> = Vec::new();
+        for path in lessons {
+            if let Ok(LessonResp::Ready { lesson }) = api::get::<LessonResp>(&path).await {
+                audio.extend(lesson.exercises.into_iter().filter_map(|e| e.audio));
+            }
+        }
+        for path in stories {
+            if let Ok(StoryResp::Ready { story }) = api::get::<StoryResp>(&path).await {
+                audio.extend(story.lines.into_iter().filter_map(|l| l.audio));
+                audio.extend(story.questions.into_iter().filter_map(|e| e.audio));
+            }
+        }
+        if let Some(path) = practice
+            && let Ok(lesson) = api::get::<Lesson>(&path).await
+        {
+            audio.extend(lesson.exercises.into_iter().filter_map(|e| e.audio));
+        }
+        audio.sort();
+        audio.dedup();
+        for id in audio {
+            let _ = gloo_net::http::Request::get(&util::audio_url(&id)).send().await;
+        }
+    });
 }
 
 #[component]

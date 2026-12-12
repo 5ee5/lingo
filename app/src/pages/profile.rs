@@ -2,7 +2,6 @@
 
 use leptos::prelude::*;
 use leptos::task::spawn_local;
-use lingo_core::api::EventsResp;
 use lingo_core::events::EventKind;
 use lingo_core::progress::{GOAL_CHOICES, Progress};
 
@@ -15,7 +14,7 @@ use crate::{api, util};
 pub fn ProfilePage() -> impl IntoView {
     let auth = store::use_auth();
     let progress =
-        LocalResource::new(|| async { api::get::<Progress>(&api::progress_path()).await });
+        LocalResource::new(|| async { crate::sync::progress().await });
     let email = move || auth.with(|u| u.as_ref().map(|u| u.email.clone()).unwrap_or_default());
 
     let content = move || match progress.get() {
@@ -155,23 +154,14 @@ fn GoalPicker(current: u32, on_saved: Callback<()>) -> impl IntoView {
         if saving.get_untracked() || selected.get_untracked() == xp {
             return;
         }
-        let previous = selected.get_untracked();
         selected.set(xp);
         saving.set(true);
         error.set(None);
         spawn_local(async move {
             let ev = util::new_event(EventKind::GoalChanged { xp });
-            match api::post::<_, EventsResp>("/api/events", &vec![ev]).await {
-                Ok(_) => {
-                    saving.set(false);
-                    on_saved.run(());
-                }
-                Err(e) => {
-                    saving.set(false);
-                    selected.set(previous);
-                    error.set(Some(e));
-                }
-            }
+            crate::sync::record(ev).await;
+            saving.set(false);
+            on_saved.run(());
         });
     };
     let buttons = GOAL_CHOICES
@@ -234,10 +224,21 @@ fn ThemePicker() -> impl IntoView {
 fn Logout() -> impl IntoView {
     let busy = RwSignal::new(false);
     let logout = move |_| {
+        // Results not yet sent would be lost with the local log.
+        let waiting = crate::sync::pending();
+        if waiting > 0
+            && !util::confirm(&format!(
+                "{waiting} {} not been sent to the server yet and will be lost. Log out anyway?",
+                if waiting == 1 { "result has" } else { "results have" }
+            ))
+        {
+            return;
+        }
         busy.set(true);
         spawn_local(async move {
             // Clear local state even if the server can't be reached.
             let _ = api::post_empty("/api/auth/logout").await;
+            crate::sync::clear();
             store::clear_session();
         });
     };

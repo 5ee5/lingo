@@ -74,6 +74,28 @@ pub async fn get_events(State(state): State<AppState>, user: AuthUser) -> AppRes
     Ok(Json(load_events(&state.db, user.id).await?))
 }
 
+#[derive(serde::Deserialize)]
+pub struct SinceQuery {
+    #[serde(default)]
+    since: i64,
+}
+
+pub async fn get_sync(
+    State(state): State<AppState>,
+    user: AuthUser,
+    Query(q): Query<SinceQuery>,
+) -> AppResult<Json<lingo_core::api::SyncResp>> {
+    let rows: Vec<(String, i64)> =
+        sqlx::query_as("SELECT data, received_at FROM events WHERE user_id = ? AND received_at >= ? ORDER BY at")
+            .bind(user.id)
+            .bind(q.since)
+            .fetch_all(&state.db)
+            .await?;
+    let cursor = rows.iter().map(|(_, r)| *r).max().unwrap_or(q.since);
+    let events = rows.into_iter().filter_map(|(d, _)| serde_json::from_str(&d).ok()).collect();
+    Ok(Json(lingo_core::api::SyncResp { events, cursor }))
+}
+
 pub async fn post_events(
     State(state): State<AppState>,
     user: AuthUser,

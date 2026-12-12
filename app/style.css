@@ -1427,6 +1427,9 @@ button, input, textarea, select {
 .end-row strong { font-size: var(--s1); }
 .end-sub { color: var(--flame); font-weight: 700; font-size: var(--s-1); }
 
+/* A result kept on the device until the server can be reached. */
+.sync-note { color: var(--muted); font-weight: 400; font-style: italic; margin: 10px 0 0; }
+
 .end-goal { flex-direction: column; align-items: stretch; gap: 8px; }
 
 .end-goal-label {

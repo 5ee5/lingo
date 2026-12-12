@@ -12,7 +12,7 @@ use leptos_router::components::A;
 use leptos_router::hooks::{use_navigate, use_params_map};
 use lingo_core::Lang;
 use lingo_core::api::{
-    DisputeReq, DisputeResp, EventsResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp,
+    DisputeReq, DisputeResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp,
     skip_test_passed,
 };
 use lingo_core::events::{EventKind, SkippedUnit, WordResult};
@@ -24,7 +24,7 @@ use wasm_bindgen::JsCast;
 
 use super::home::{LessonState, Loading, course_path, lesson_state};
 use crate::icons::{Bolt, Close, Flag, Flame, Mic, Speaker, Stop};
-use crate::{api, store, util};
+use crate::{api, store, sync, util};
 
 const POLL_MS: i32 = 3000;
 
@@ -183,7 +183,7 @@ pub fn LoadState<T: 'static>(load: Load<T>, noun: &'static str, start: Callback<
 const LESSON_WAIT: &str = "New lessons are written the first time someone opens them. This can take up to a minute.";
 
 async fn load_target(target: &Target, retry: bool, alive: &AtomicBool, load: RwSignal<Load<Ready>>) -> Load<Ready> {
-    let before = match api::get::<Progress>(&api::progress_path()).await {
+    let before = match sync::progress().await {
         Ok(p) => p,
         Err(e) => return Load::Error(e),
     };
@@ -279,7 +279,6 @@ async fn wait<T: Send + Sync + 'static>(alive: &AtomicBool, load: RwSignal<Load<
 enum Stage {
     Playing,
     Submitting,
-    SubmitError(String),
     Done(Option<Progress>),
     /// A skip test below the pass mark: nothing is saved.
     TestFailed,
@@ -392,13 +391,8 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
         let Some(ev) = event.get_value() else { return };
         stage.set(Stage::Submitting);
         spawn_local(async move {
-            match api::post::<_, EventsResp>("/api/events", &vec![ev]).await {
-                Ok(_) => {
-                    let after = api::get::<Progress>(&api::progress_path()).await.ok();
-                    stage.set(Stage::Done(after));
-                }
-                Err(e) => stage.set(Stage::SubmitError(e)),
-            }
+            sync::record(ev).await;
+            stage.set(Stage::Done(sync::progress().await.ok()));
         });
     });
 
@@ -507,15 +501,6 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
             .into_any()
         }
         Stage::Submitting => view! { <Loading label="Saving your progress…"/> }.into_any(),
-        Stage::SubmitError(e) => view! {
-            <div class="center-block">
-                <h2>"Couldn't save your progress"</h2>
-                <p class="error-text">{e}</p>
-                <p class="muted">"Your result is kept on this page. Check your connection and try again."</p>
-                <button class="btn btn-primary" on:click=move |_| submit.run(())>"Retry"</button>
-            </div>
-        }
-        .into_any(),
         Stage::Done(after) => {
             let title = match noun {
                 "lesson" => "Lesson complete",
@@ -610,7 +595,9 @@ pub fn EndStats(before: Progress, after: Option<Progress>) -> impl IntoView {
             </div>
         }
     });
-    view! { <div class="end-stats">{stats}</div> }
+    let waiting = (sync::pending() > 0)
+        .then(|| view! { <p class="end-sub sync-note">"Saved on this device. It will sync when you're back online."</p> });
+    view! { <div class="end-stats">{stats}{waiting}</div> }
 }
 
 // ---------------------------------------------------------------------------

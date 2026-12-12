@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use leptos::prelude::*;
 use leptos::task::spawn_local;
 use leptos_router::hooks::{use_navigate, use_params_map};
-use lingo_core::api::{EventsResp, StoryResp};
+use lingo_core::api::StoryResp;
 use lingo_core::events::EventKind;
 use lingo_core::outline::Course;
 use lingo_core::progress::{Progress, XP_STORY, XP_STORY_REPEAT};
@@ -64,7 +64,7 @@ async fn load_story(unit_id: &str, retry: bool, alive: &AtomicBool, load: RwSign
         Ok(c) => c,
         Err(e) => return Load::Error(e),
     };
-    let before = match api::get::<Progress>(&api::progress_path()).await {
+    let before = match crate::sync::progress().await {
         Ok(p) => p,
         Err(e) => return Load::Error(e),
     };
@@ -104,7 +104,6 @@ enum Stage {
     Reading,
     Questions,
     Saving,
-    SaveError(String),
     Done(Option<Progress>),
 }
 
@@ -146,10 +145,8 @@ fn StoryPlayer(story: Story, before: Progress) -> impl IntoView {
         let Some(ev) = event.get_value() else { return };
         stage.set(Stage::Saving);
         spawn_local(async move {
-            match api::post::<_, EventsResp>("/api/events", &vec![ev]).await {
-                Ok(_) => stage.set(Stage::Done(api::get::<Progress>(&api::progress_path()).await.ok())),
-                Err(e) => stage.set(Stage::SaveError(e)),
-            }
+            crate::sync::record(ev).await;
+            stage.set(Stage::Done(crate::sync::progress().await.ok()));
         });
     });
     let finish = {
@@ -284,14 +281,6 @@ fn StoryPlayer(story: Story, before: Progress) -> impl IntoView {
             .into_any()
         }
         Stage::Saving => view! { <Loading label="Saving your progress…"/> }.into_any(),
-        Stage::SaveError(e) => view! {
-            <div class="center-block">
-                <h2>"Couldn't save your progress"</h2>
-                <p class="error-text">{e}</p>
-                <button class="btn btn-primary" on:click=move |_| save.run(())>"Retry"</button>
-            </div>
-        }
-        .into_any(),
         Stage::Done(after) => {
             let xp = if repeat { XP_STORY_REPEAT } else { XP_STORY };
             let c = correct.get_untracked();

@@ -99,11 +99,6 @@ pub async fn delete_ok(path: &str) -> ApiResult<()> {
     send(Method::DELETE, path, None).await.map(|_| ())
 }
 
-/// `GET /api/progress` for the learner's current time zone.
-pub fn progress_path() -> String {
-    format!("/api/progress?tz={}", crate::util::tz_offset_min())
-}
-
 /// Percent-encode a path segment.
 pub fn seg(s: &str) -> String {
     String::from(js_sys::encode_uri_component(s))

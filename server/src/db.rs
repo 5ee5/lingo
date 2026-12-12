@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS events (
     received_at INTEGER NOT NULL,
     PRIMARY KEY (user_id, id)
 );
+CREATE INDEX IF NOT EXISTS events_received ON events (user_id, received_at);
 CREATE TABLE IF NOT EXISTS lessons (
     key TEXT PRIMARY KEY,
     lang TEXT NOT NULL,

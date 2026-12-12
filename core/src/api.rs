@@ -10,6 +10,7 @@
 //! | POST | /api/auth/login | LoginReq | AuthResp |
 //! | POST | /api/auth/logout | - | Ok |
 //! | GET | /api/me | - | UserInfo |
+//! | GET | /api/sync?since=CURSOR | - | SyncResp |
 //! | GET | /api/courses | - | Vec<CourseInfo> |
 //! | GET | /api/course/{lang} | - | outline::Course |
 //! | GET | /api/progress?tz=<min east of UTC> | - | progress::Progress |
@@ -90,6 +91,15 @@ pub enum LessonResp {
     /// Not generated yet; poll again in a few seconds.
     Generating,
     Failed { error: String },
+}
+
+/// Events the server received at or after the client's cursor. The client
+/// keeps `cursor` and sends it next time; events are merged by ID, so
+/// overlap is harmless.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct SyncResp {
+    pub events: Vec<crate::events::Event>,
+    pub cursor: i64,
 }
 
 /// A course the server has an outline for.
