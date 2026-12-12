@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-11",
+  "lang": "es",
+  "level": "B1",
+  "index": 37,
+  "title": "Our community",
+  "topic": "Social issues, city problems, volunteering, rights and politics, neighborhood projects, solidarity",
+  "grammar": [
+    "Cause: porque, como, ya que, debido a: Como no había transporte, llegamos tarde",
+    "Contrast: sin embargo, en cambio, a pesar de (que)",
+    "aunque + indicative (fact) vs. aunque + subjunctive (possibility): aunque llueva, iremos",
+    "Consequence: por eso, así que, por lo tanto"
+  ],
+  "words": [
+    {
+      "id": "es.comunidad",
+      "text": "la comunidad",
+      "en": "community",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sociedad",
+      "text": "la sociedad",
+      "en": "society",
+      "pos": "noun"
+    },
+    {
+      "id": "es.problema",
+      "text": "el problema",
+      "en": "problem",
+      "pos": "noun"
+    },
+    {
+      "id": "es.barrio",
+      "text": "el barrio",
+      "en": "neighborhood",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ciudadano",
+      "text": "el ciudadano",
+      "en": "citizen (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ciudadana",
+      "text": "la ciudadana",
+      "en": "citizen (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.porque",
+      "text": "porque",
+      "en": "because",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.ya_que",
+      "text": "ya que",
+      "en": "since, given that",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.debido_a",
+      "text": "debido a",
+      "en": "due to",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_causa_de",
+      "text": "a causa de",
+      "en": "because of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.asi_que",
+      "text": "así que",
+      "en": "so, therefore",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.por_lo_tanto",
+      "text": "por lo tanto",
+      "en": "therefore (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.aunque",
+      "text": "aunque",
+      "en": "although, even if",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.a_pesar_de",
+      "text": "a pesar de",
+      "en": "despite, in spite of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_pesar_de_que",
+      "text": "a pesar de que",
+      "en": "even though",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.en_cambio",
+      "text": "en cambio",
+      "en": "on the other hand, whereas",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.no_obstante",
+      "text": "no obstante",
+      "en": "nevertheless",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mientras_que",
+      "text": "mientras que",
+      "en": "whereas, while (contrast)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.bache",
+      "text": "el bache",
+      "en": "pothole",
+      "pos": "noun"
+    },
+    {
+      "id": "es.banqueta",
+      "text": "la banqueta",
+      "en": "sidewalk",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alumbrado_publico",
+      "text": "el alumbrado público",
+      "en": "street lighting",
+      "pos": "noun"
+    },
+    {
+      "id": "es.drenaje",
+      "text": "el drenaje",
+      "en": "sewer system, drainage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inseguridad",
+      "text": "la inseguridad",
+      "en": "lack of safety, insecurity",
+      "pos": "noun"
+    },
+    {
+      "id": "es.delincuencia",
+      "text": "la delincuencia",
+      "en": "crime (in general)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desempleo",
+      "text": "el desempleo",
+      "en": "unemployment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vivienda",
+      "text": "la vivienda",
+      "en": "housing",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vendedor_ambulante",
+      "text": "el vendedor ambulante",
+      "en": "street vendor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.grafiti",
+      "text": "el grafiti",
+      "en": "graffiti",
+      "pos": "noun"
+    },
+    {
+      "id": "es.falta_de",
+      "text": "la falta de",
+      "en": "lack of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.escasez",
+      "text": "la escasez",
+      "en": "shortage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.voluntario",
+      "text": "el voluntario",
+      "en": "volunteer (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.voluntaria",
+      "text": "la voluntaria",
+      "en": "volunteer (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.voluntariado",
+      "text": "el voluntariado",
+      "en": "volunteering, volunteer work",
+      "pos": "noun"
+    },
+    {
+      "id": "es.participar",
+      "text": "participar",
+      "en": "to take part",
+      "pos": "verb"
+    },
+    {
+      "id": "es.colaborar",
+      "text": "colaborar",
+      "en": "to collaborate, to contribute",
+      "pos": "verb"
+    },
+    {
+      "id": "es.organizacion",
+      "text": "la organización",
+      "en": "organization",
+      "pos": "noun"
+    },
+    {
+      "id": "es.solidaridad",
+      "text": "la solidaridad",
+      "en": "solidarity",
+      "pos": "noun"
+    },
+    {
+      "id": "es.solidario",
+      "text": "solidario",
+      "en": "caring, supportive (of others)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.albergue",
+      "text": "el albergue",
+      "en": "shelter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sin_hogar",
+      "text": "sin hogar",
+      "en": "homeless",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.damnificado",
+      "text": "el damnificado",
+      "en": "disaster victim",
+      "pos": "noun"
+    },
+    {
+      "id": "es.viveres",
+      "text": "los víveres",
+      "en": "food supplies, provisions",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desigualdad",
+      "text": "la desigualdad",
+      "en": "inequality",
+      "pos": "noun"
+    },
+    {
+      "id": "es.discriminacion",
+      "text": "la discriminación",
+      "en": "discrimination",
+      "pos": "noun"
+    },
+    {
+      "id": "es.racismo",
+      "text": "el racismo",
+      "en": "racism",
+      "pos": "noun"
+    },
+    {
+      "id": "es.violencia",
+      "text": "la violencia",
+      "en": "violence",
+      "pos": "noun"
+    },
+    {
+      "id": "es.corrupcion",
+      "text": "la corrupción",
+      "en": "corruption",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hambre",
+      "text": "el hambre",
+      "en": "hunger",
+      "pos": "noun"
+    },
+    {
+      "id": "es.igualdad",
+      "text": "la igualdad",
+      "en": "equality",
+      "pos": "noun"
+    },
+    {
+      "id": "es.justicia",
+      "text": "la justicia",
+      "en": "justice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.migracion",
+      "text": "la migración",
+      "en": "migration",
+      "pos": "noun"
+    },
+    {
+      "id": "es.migrante",
+      "text": "el migrante",
+      "en": "migrant",
+      "pos": "noun"
+    },
+    {
+      "id": "es.discapacidad",
+      "text": "la discapacidad",
+      "en": "disability",
+      "pos": "noun"
+    },
+    {
+      "id": "es.adulto_mayor",
+      "text": "el adulto mayor",
+      "en": "senior citizen",
+      "pos": "noun"
+    },
+    {
+      "id": "es.huerto_comunitario",
+      "text": "el huerto comunitario",
+      "en": "community garden",
+      "pos": "noun"
+    },
+    {
+      "id": "es.centro_comunitario",
+      "text": "el centro comunitario",
+      "en": "community center",
+      "pos": "noun"
+    },
+    {
+      "id": "es.espacio_publico",
+      "text": "el espacio público",
+      "en": "public space",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cancha",
+      "text": "la cancha",
+      "en": "sports court, field",
+      "pos": "noun"
+    },
+    {
+      "id": "es.limpieza",
+      "text": "la limpieza",
+      "en": "cleanup, cleaning",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rehabilitar",
+      "text": "rehabilitar",
+      "en": "to restore, to renovate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.iniciativa",
+      "text": "la iniciativa",
+      "en": "initiative",
+      "pos": "noun"
+    },
+    {
+      "id": "es.propuesta",
+      "text": "la propuesta",
+      "en": "proposal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.proponer",
+      "text": "proponer",
+      "en": "to propose",
+      "pos": "verb"
+    },
+    {
+      "id": "es.campana",
+      "text": "la campaña",
+      "en": "campaign",
+      "pos": "noun"
+    },
+    {
+      "id": "es.colecta",
+      "text": "la colecta",
+      "en": "collection (of money or goods)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.recaudar_fondos",
+      "text": "recaudar fondos",
+      "en": "to raise funds",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.democracia",
+      "text": "la democracia",
+      "en": "democracy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.voto",
+      "text": "el voto",
+      "en": "vote (noun)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.partido_politico",
+      "text": "el partido político",
+      "en": "political party",
+      "pos": "noun"
+    },
+    {
+      "id": "es.municipio",
+      "text": "el municipio",
+      "en": "municipality",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presidente_municipal",
+      "text": "el presidente municipal",
+      "en": "mayor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diputado",
+      "text": "el diputado",
+      "en": "congressman, representative",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ciudadania",
+      "text": "la ciudadanía",
+      "en": "citizenship; citizens as a whole",
+      "pos": "noun"
+    },
+    {
+      "id": "es.autoridad",
+      "text": "la autoridad",
+      "en": "authority",
+      "pos": "noun"
+    },
+    {
+      "id": "es.constitucion",
+      "text": "la constitución",
+      "en": "constitution",
+      "pos": "noun"
+    },
+    {
+      "id": "es.beneficio",
+      "text": "el beneficio",
+      "en": "benefit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.beneficiar",
+      "text": "beneficiar",
+      "en": "to benefit",
+      "pos": "verb"
+    },
+    {
+      "id": "es.convivencia",
+      "text": "la convivencia",
+      "en": "living together, coexistence",
+      "pos": "noun"
+    }
+  ]
+}

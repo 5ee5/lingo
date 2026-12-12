@@ -1,0 +1,233 @@
+{
+  "id": "fr-a1-09",
+  "lang": "fr",
+  "level": "A1",
+  "index": 9,
+  "title": "Around town",
+  "topic": "Places in town, asking and giving directions, transport, travelling between cities and countries",
+  "grammar": [
+    "Present tense of aller and venir: je vais, je viens de Paris",
+    "Contractions with à: au cinéma, à la gare, à l'hôtel, aux magasins",
+    "Prepositions with cities and countries: à Lyon, en France, au Canada, aux États-Unis",
+    "Imperative for directions: tournez à gauche, allez tout droit, prends le métro",
+    "Question words: où, comment, quand, pourquoi, qu'est-ce que"
+  ],
+  "words": [
+    {
+      "id": "fr.gare",
+      "text": "la gare",
+      "en": "train station",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.hotel",
+      "text": "l'hôtel",
+      "en": "hotel (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cinema",
+      "text": "le cinéma",
+      "en": "cinema",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.banque",
+      "text": "la banque",
+      "en": "bank",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poste",
+      "text": "la poste",
+      "en": "post office",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.musee",
+      "text": "le musée",
+      "en": "museum",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pharmacie",
+      "text": "la pharmacie",
+      "en": "pharmacy",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.supermarche",
+      "text": "le supermarché",
+      "en": "supermarket",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.boulangerie",
+      "text": "la boulangerie",
+      "en": "bakery",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.eglise",
+      "text": "l'église",
+      "en": "church (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.restaurant",
+      "text": "le restaurant",
+      "en": "restaurant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.parc",
+      "text": "le parc",
+      "en": "park",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aller",
+      "text": "aller",
+      "en": "to go",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.venir",
+      "text": "venir",
+      "en": "to come",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ou",
+      "text": "où",
+      "en": "where",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.quand",
+      "text": "quand",
+      "en": "when",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.pourquoi",
+      "text": "pourquoi",
+      "en": "why",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.parce_que",
+      "text": "parce que",
+      "en": "because",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.a_gauche",
+      "text": "à gauche",
+      "en": "on the left",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_droite",
+      "text": "à droite",
+      "en": "on the right",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tout_droit",
+      "text": "tout droit",
+      "en": "straight ahead",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tourner",
+      "text": "tourner",
+      "en": "to turn",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.traverser",
+      "text": "traverser",
+      "en": "to cross",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.continuer",
+      "text": "continuer",
+      "en": "to carry on, to continue",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.carrefour",
+      "text": "le carrefour",
+      "en": "crossroads",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.place",
+      "text": "la place",
+      "en": "square (in a town)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pont",
+      "text": "le pont",
+      "en": "bridge",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.feu",
+      "text": "le feu",
+      "en": "traffic light",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plan",
+      "text": "le plan",
+      "en": "map (of a town)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quartier",
+      "text": "le quartier",
+      "en": "neighbourhood",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.metro",
+      "text": "le métro",
+      "en": "underground, metro",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.train",
+      "text": "le train",
+      "en": "train",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.voiture",
+      "text": "la voiture",
+      "en": "car",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.velo",
+      "text": "le vélo",
+      "en": "bike",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avion",
+      "text": "l'avion",
+      "en": "plane (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.a_pied",
+      "text": "à pied",
+      "en": "on foot",
+      "pos": "phrase"
+    }
+  ]
+}

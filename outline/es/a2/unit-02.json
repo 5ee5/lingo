@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-02",
+  "lang": "es",
+  "level": "A2",
+  "index": 14,
+  "title": "At the market",
+  "topic": "Shopping for food at markets and supermarkets, quantities, weights and containers, asking for products",
+  "grammar": [
+    "Direct object pronouns lo, la, los, las: ¿Las manzanas? Las quiero rojas",
+    "Quantities and containers with de: un kilo de tomates, medio litro de leche, una bolsa de papas",
+    "Indefinite and negative words: algo, nada, alguien, nadie; double negative: no quiero nada",
+    "alguno / ninguno: ¿Tienes algún mango? No, no tengo ninguno"
+  ],
+  "words": [
+    {
+      "id": "es.fresa",
+      "text": "la fresa",
+      "en": "strawberry",
+      "pos": "noun"
+    },
+    {
+      "id": "es.uva",
+      "text": "la uva",
+      "en": "grape",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mango",
+      "text": "el mango",
+      "en": "mango",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pina",
+      "text": "la piña",
+      "en": "pineapple",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sandia",
+      "text": "la sandía",
+      "en": "watermelon",
+      "pos": "noun"
+    },
+    {
+      "id": "es.limon",
+      "text": "el limón",
+      "en": "lime, lemon",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cebolla",
+      "text": "la cebolla",
+      "en": "onion",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ajo",
+      "text": "el ajo",
+      "en": "garlic",
+      "pos": "noun"
+    },
+    {
+      "id": "es.zanahoria",
+      "text": "la zanahoria",
+      "en": "carrot",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lechuga",
+      "text": "la lechuga",
+      "en": "lettuce",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aguacate",
+      "text": "el aguacate",
+      "en": "avocado",
+      "pos": "noun"
+    },
+    {
+      "id": "es.kilo",
+      "text": "el kilo",
+      "en": "kilo",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gramo",
+      "text": "el gramo",
+      "en": "gram",
+      "pos": "noun"
+    },
+    {
+      "id": "es.litro",
+      "text": "el litro",
+      "en": "liter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.medio",
+      "text": "medio",
+      "en": "half",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.docena",
+      "text": "la docena",
+      "en": "dozen",
+      "pos": "noun"
+    },
+    {
+      "id": "es.paquete",
+      "text": "el paquete",
+      "en": "package, packet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.botella",
+      "text": "la botella",
+      "en": "bottle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lata",
+      "text": "la lata",
+      "en": "can, tin",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caja",
+      "text": "la caja",
+      "en": "box; checkout",
+      "pos": "noun"
+    },
+    {
+      "id": "es.frasco",
+      "text": "el frasco",
+      "en": "jar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carton",
+      "text": "el cartón",
+      "en": "carton",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pedazo",
+      "text": "el pedazo",
+      "en": "piece, slice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.algo",
+      "text": "algo",
+      "en": "something, anything",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.nada",
+      "text": "nada",
+      "en": "nothing, not anything",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.alguien",
+      "text": "alguien",
+      "en": "someone, anyone",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.nadie",
+      "text": "nadie",
+      "en": "no one, nobody",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.alguno",
+      "text": "alguno",
+      "en": "some, any (one)",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.ninguno",
+      "text": "ninguno",
+      "en": "none, not any",
+      "pos": "determiner"
+    },
+    {
+      "id": "es.mantequilla",
+      "text": "la mantequilla",
+      "en": "butter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.yogur",
+      "text": "el yogur",
+      "en": "yogurt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tortilla",
+      "text": "la tortilla",
+      "en": "tortilla",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aceite",
+      "text": "el aceite",
+      "en": "oil",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sal",
+      "text": "la sal",
+      "en": "salt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pimienta",
+      "text": "la pimienta",
+      "en": "black pepper",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jamon",
+      "text": "el jamón",
+      "en": "ham",
+      "pos": "noun"
+    },
+    {
+      "id": "es.res",
+      "text": "la res",
+      "en": "beef",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cerdo",
+      "text": "el cerdo",
+      "en": "pork, pig",
+      "pos": "noun"
+    },
+    {
+      "id": "es.salchicha",
+      "text": "la salchicha",
+      "en": "sausage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.camaron",
+      "text": "el camarón",
+      "en": "shrimp",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pan_dulce",
+      "text": "el pan dulce",
+      "en": "sweet bread, pastry",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vendedor",
+      "text": "el vendedor",
+      "en": "seller, vendor (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vendedora",
+      "text": "la vendedora",
+      "en": "seller, vendor (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cliente",
+      "text": "el cliente",
+      "en": "customer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.puesto",
+      "text": "el puesto",
+      "en": "market stall",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carrito",
+      "text": "el carrito",
+      "en": "shopping cart",
+      "pos": "noun"
+    },
+    {
+      "id": "es.canasta",
+      "text": "la canasta",
+      "en": "basket",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vender",
+      "text": "vender",
+      "en": "to sell",
+      "pos": "verb"
+    },
+    {
+      "id": "es.necesitar",
+      "text": "necesitar",
+      "en": "to need",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pesar",
+      "text": "pesar",
+      "en": "to weigh",
+      "pos": "verb"
+    },
+    {
+      "id": "es.escoger",
+      "text": "escoger",
+      "en": "to choose, to pick",
+      "pos": "verb"
+    },
+    {
+      "id": "es.probar",
+      "text": "probar",
+      "en": "to taste, to try (food)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.dar",
+      "text": "dar",
+      "en": "to give",
+      "pos": "verb"
+    },
+    {
+      "id": "es.fresco",
+      "text": "fresco",
+      "en": "fresh",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.maduro",
+      "text": "maduro",
+      "en": "ripe",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.organico",
+      "text": "orgánico",
+      "en": "organic",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.congelado",
+      "text": "congelado",
+      "en": "frozen",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.entero",
+      "text": "entero",
+      "en": "whole",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.suficiente",
+      "text": "suficiente",
+      "en": "enough",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.algo_mas",
+      "text": "¿algo más?",
+      "en": "anything else?",
+      "pos": "phrase"
+    }
+  ]
+}

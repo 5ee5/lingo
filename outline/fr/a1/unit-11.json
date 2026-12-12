@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-11",
+  "lang": "fr",
+  "level": "A1",
+  "index": 11,
+  "title": "Weather and plans",
+  "topic": "Weather, seasons, months and dates, holidays and birthdays, making plans",
+  "grammar": [
+    "Weather expressions: il fait beau, il fait froid, il pleut, il neige",
+    "Near future with aller + infinitive: je vais partir, il va pleuvoir",
+    "Months, seasons and dates: le 14 juillet, en hiver, au printemps",
+    "Time markers for the future: demain, ce week-end, la semaine prochaine"
+  ],
+  "words": [
+    {
+      "id": "fr.il_fait_beau",
+      "text": "il fait beau",
+      "en": "it's nice weather",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_fait_froid",
+      "text": "il fait froid",
+      "en": "it's cold",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_fait_chaud",
+      "text": "il fait chaud",
+      "en": "it's hot",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_pleut",
+      "text": "il pleut",
+      "en": "it's raining",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_neige",
+      "text": "il neige",
+      "en": "it's snowing",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.temps",
+      "text": "le temps",
+      "en": "weather",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.soleil",
+      "text": "le soleil",
+      "en": "sun",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pluie",
+      "text": "la pluie",
+      "en": "rain",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.neige",
+      "text": "la neige",
+      "en": "snow",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vent",
+      "text": "le vent",
+      "en": "wind",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nuage",
+      "text": "le nuage",
+      "en": "cloud",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quel_temps_fait_il",
+      "text": "quel temps fait-il ?",
+      "en": "what's the weather like?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.saison",
+      "text": "la saison",
+      "en": "season",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.printemps",
+      "text": "le printemps",
+      "en": "spring",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ete",
+      "text": "l'été",
+      "en": "summer (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.automne",
+      "text": "l'automne",
+      "en": "autumn (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.hiver",
+      "text": "l'hiver",
+      "en": "winter (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mois",
+      "text": "le mois",
+      "en": "month",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.janvier",
+      "text": "janvier",
+      "en": "January",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fevrier",
+      "text": "février",
+      "en": "February",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mars",
+      "text": "mars",
+      "en": "March",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avril",
+      "text": "avril",
+      "en": "April",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mai",
+      "text": "mai",
+      "en": "May",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.juin",
+      "text": "juin",
+      "en": "June",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.juillet",
+      "text": "juillet",
+      "en": "July",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aout",
+      "text": "août",
+      "en": "August",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.septembre",
+      "text": "septembre",
+      "en": "September",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.octobre",
+      "text": "octobre",
+      "en": "October",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.novembre",
+      "text": "novembre",
+      "en": "November",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.decembre",
+      "text": "décembre",
+      "en": "December",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.date",
+      "text": "la date",
+      "en": "date",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.anniversaire",
+      "text": "l'anniversaire",
+      "en": "birthday (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.joyeux_anniversaire",
+      "text": "joyeux anniversaire",
+      "en": "happy birthday",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.vacances",
+      "text": "les vacances",
+      "en": "holidays, vacation (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fete",
+      "text": "la fête",
+      "en": "party, celebration",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.noel",
+      "text": "Noël",
+      "en": "Christmas",
+      "pos": "noun"
+    }
+  ]
+}

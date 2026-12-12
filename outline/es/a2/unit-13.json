@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-13",
+  "lang": "es",
+  "level": "A2",
+  "index": 25,
+  "title": "Let's celebrate!",
+  "topic": "Festivals and traditions, holidays, birthdays and weddings, gifts and congratulations",
+  "grammar": [
+    "Impersonal and passive se: En México se celebra el Día de Muertos; se comen tamales",
+    "Ordinal numbers: primero (primer), segundo, tercero (tercer)… décimo",
+    "Big numbers and years: mil novecientos diez, dos mil veinticinco, un millón de",
+    "por vs. para basics: un regalo para ti, gracias por venir, por la noche"
+  ],
+  "words": [
+    {
+      "id": "es.feliz_cumpleanos",
+      "text": "¡feliz cumpleaños!",
+      "en": "happy birthday!",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.vela",
+      "text": "la vela",
+      "en": "candle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.soplar",
+      "text": "soplar",
+      "en": "to blow (out)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.globo",
+      "text": "el globo",
+      "en": "balloon",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pinata",
+      "text": "la piñata",
+      "en": "piñata",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mananitas",
+      "text": "las mañanitas",
+      "en": "traditional Mexican birthday song",
+      "pos": "noun"
+    },
+    {
+      "id": "es.felicidades",
+      "text": "¡felicidades!",
+      "en": "congratulations!",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.felicitar",
+      "text": "felicitar",
+      "en": "to congratulate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.regalar",
+      "text": "regalar",
+      "en": "to give (as a gift)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.envolver",
+      "text": "envolver",
+      "en": "to wrap",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mono",
+      "text": "el moño",
+      "en": "bow (on a gift)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.detalle",
+      "text": "el detalle",
+      "en": "small gift, kind gesture",
+      "pos": "noun"
+    },
+    {
+      "id": "es.segundo",
+      "text": "segundo",
+      "en": "second",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tercero",
+      "text": "tercero",
+      "en": "third",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.quinto",
+      "text": "quinto",
+      "en": "fifth",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.sexto",
+      "text": "sexto",
+      "en": "sixth",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.septimo",
+      "text": "séptimo",
+      "en": "seventh",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.octavo",
+      "text": "octavo",
+      "en": "eighth",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.noveno",
+      "text": "noveno",
+      "en": "ninth",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.decimo",
+      "text": "décimo",
+      "en": "tenth",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.novecientos",
+      "text": "novecientos",
+      "en": "nine hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.millon",
+      "text": "el millón",
+      "en": "million",
+      "pos": "noun"
+    },
+    {
+      "id": "es.siglo",
+      "text": "el siglo",
+      "en": "century",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fecha",
+      "text": "la fecha",
+      "en": "date (on the calendar)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.doscientos",
+      "text": "doscientos",
+      "en": "two hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.trescientos",
+      "text": "trescientos",
+      "en": "three hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.cuatrocientos",
+      "text": "cuatrocientos",
+      "en": "four hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.seiscientos",
+      "text": "seiscientos",
+      "en": "six hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.setecientos",
+      "text": "setecientos",
+      "en": "seven hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.ochocientos",
+      "text": "ochocientos",
+      "en": "eight hundred",
+      "pos": "number"
+    },
+    {
+      "id": "es.anillo",
+      "text": "el anillo",
+      "en": "ring",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ceremonia",
+      "text": "la ceremonia",
+      "en": "ceremony",
+      "pos": "noun"
+    },
+    {
+      "id": "es.invitado",
+      "text": "el invitado",
+      "en": "guest (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.invitada",
+      "text": "la invitada",
+      "en": "guest (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.luna_de_miel",
+      "text": "la luna de miel",
+      "en": "honeymoon",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.aniversario",
+      "text": "el aniversario",
+      "en": "anniversary",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dia_festivo",
+      "text": "el día festivo",
+      "en": "public holiday",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.navidad",
+      "text": "la Navidad",
+      "en": "Christmas",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ano_nuevo",
+      "text": "el Año Nuevo",
+      "en": "New Year",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nochebuena",
+      "text": "la Nochebuena",
+      "en": "Christmas Eve",
+      "pos": "noun"
+    },
+    {
+      "id": "es.semana_santa",
+      "text": "la Semana Santa",
+      "en": "Holy Week, Easter week",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dia_de_muertos",
+      "text": "el Día de Muertos",
+      "en": "Day of the Dead",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tradicion",
+      "text": "la tradición",
+      "en": "tradition",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dia_de_la_independencia",
+      "text": "el Día de la Independencia",
+      "en": "Independence Day",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ofrenda",
+      "text": "la ofrenda",
+      "en": "offering (Day of the Dead altar display)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.altar",
+      "text": "el altar",
+      "en": "altar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.calavera",
+      "text": "la calavera",
+      "en": "skull (decorative)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.posada",
+      "text": "la posada",
+      "en": "Christmas party (Mexican posada)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desfile",
+      "text": "el desfile",
+      "en": "parade",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fuegos_artificiales",
+      "text": "los fuegos artificiales",
+      "en": "fireworks",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.disfraz",
+      "text": "el disfraz",
+      "en": "costume",
+      "pos": "noun"
+    },
+    {
+      "id": "es.disfrazarse",
+      "text": "disfrazarse",
+      "en": "to dress up (in costume)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mascara",
+      "text": "la máscara",
+      "en": "mask",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tamal",
+      "text": "el tamal",
+      "en": "tamale",
+      "pos": "noun"
+    },
+    {
+      "id": "es.festejar",
+      "text": "festejar",
+      "en": "to celebrate, to party",
+      "pos": "verb"
+    },
+    {
+      "id": "es.divertirse",
+      "text": "divertirse",
+      "en": "to have fun",
+      "pos": "verb"
+    },
+    {
+      "id": "es.brindar",
+      "text": "brindar",
+      "en": "to make a toast",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ponche",
+      "text": "el ponche",
+      "en": "fruit punch (hot, festive)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rosca_de_reyes",
+      "text": "la rosca de reyes",
+      "en": "Three Kings' cake",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.feliz_navidad",
+      "text": "¡Feliz Navidad!",
+      "en": "Merry Christmas!",
+      "pos": "phrase"
+    }
+  ]
+}

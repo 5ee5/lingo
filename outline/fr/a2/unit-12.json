@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-12",
+  "lang": "fr",
+  "level": "A2",
+  "index": 24,
+  "title": "Can you help me?",
+  "topic": "Making polite requests at the bank, post office and town hall, complaining, asking for and giving advice",
+  "grammar": [
+    "Conditional for politeness: pourriez-vous m'aider ? j'aimerais réserver",
+    "Conditional for advice: tu devrais te reposer, vous pourriez essayer",
+    "Questions with inversion: Pouvez-vous répéter ? Où se trouve la poste ?",
+    "Formal register in requests: Excusez-moi de vous déranger, je vous remercie"
+  ],
+  "words": [
+    {
+      "id": "fr.repeter",
+      "text": "répéter",
+      "en": "to repeat",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.remercier",
+      "text": "remercier",
+      "en": "to thank",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.deranger",
+      "text": "déranger",
+      "en": "to disturb, to bother",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_trouver",
+      "text": "se trouver",
+      "en": "to be located",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bien_sur",
+      "text": "bien sûr",
+      "en": "of course",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.volontiers",
+      "text": "volontiers",
+      "en": "gladly, with pleasure",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.renseignement",
+      "text": "le renseignement",
+      "en": "information (a piece of)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_renseigner",
+      "text": "se renseigner",
+      "en": "to ask for information",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.attendre",
+      "text": "attendre",
+      "en": "to wait",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.patienter",
+      "text": "patienter",
+      "en": "to wait patiently, to hold on",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.je_vous_en_prie",
+      "text": "je vous en prie",
+      "en": "you're welcome (formal); please, go ahead",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.veuillez",
+      "text": "veuillez",
+      "en": "please (formal, in instructions)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.retirer",
+      "text": "retirer",
+      "en": "to withdraw (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.deposer",
+      "text": "déposer",
+      "en": "to deposit",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.distributeur",
+      "text": "le distributeur",
+      "en": "cash machine, ATM",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.virement",
+      "text": "le virement",
+      "en": "bank transfer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cheque",
+      "text": "le chèque",
+      "en": "cheque",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.code_secret",
+      "text": "le code secret",
+      "en": "PIN code",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.emprunter",
+      "text": "emprunter",
+      "en": "to borrow",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.preter",
+      "text": "prêter",
+      "en": "to lend",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.somme",
+      "text": "la somme",
+      "en": "sum, amount",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.economiser",
+      "text": "économiser",
+      "en": "to save (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.peser",
+      "text": "peser",
+      "en": "to weigh",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tarif",
+      "text": "le tarif",
+      "en": "rate, price",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.destinataire",
+      "text": "le destinataire",
+      "en": "recipient, addressee",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.expediteur",
+      "text": "l'expéditeur",
+      "en": "sender (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.code_postal",
+      "text": "le code postal",
+      "en": "postcode",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lettre_recommandee",
+      "text": "la lettre recommandée",
+      "en": "registered letter",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.formulaire",
+      "text": "le formulaire",
+      "en": "form (to fill in)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.remplir",
+      "text": "remplir",
+      "en": "to fill in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.document",
+      "text": "le document",
+      "en": "document",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.photocopie",
+      "text": "la photocopie",
+      "en": "photocopy",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.justificatif_de_domicile",
+      "text": "le justificatif de domicile",
+      "en": "proof of address",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.renouveler",
+      "text": "renouveler",
+      "en": "to renew",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_inscrire",
+      "text": "s'inscrire",
+      "en": "to register, to sign up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.inscription",
+      "text": "l'inscription",
+      "en": "registration (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.file_d_attente",
+      "text": "la file d'attente",
+      "en": "queue, line",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.delai",
+      "text": "le délai",
+      "en": "time limit, waiting time",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.valable",
+      "text": "valable",
+      "en": "valid",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ne_quittez_pas",
+      "text": "ne quittez pas",
+      "en": "hold the line",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.probleme",
+      "text": "le problème",
+      "en": "problem",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reclamation",
+      "text": "la réclamation",
+      "en": "complaint (official)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.remboursement",
+      "text": "le remboursement",
+      "en": "refund",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rembourser",
+      "text": "rembourser",
+      "en": "to refund, to pay back",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mecontent",
+      "text": "mécontent",
+      "en": "unhappy, dissatisfied",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.inacceptable",
+      "text": "inacceptable",
+      "en": "unacceptable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.marcher",
+      "text": "marcher",
+      "en": "to work (of a machine)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.abime",
+      "text": "abîmé",
+      "en": "damaged",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.erreur",
+      "text": "l'erreur",
+      "en": "mistake (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.responsable",
+      "text": "le responsable",
+      "en": "person in charge, manager",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.echanger",
+      "text": "échanger",
+      "en": "to exchange",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.normal",
+      "text": "normal",
+      "en": "normal",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.a_ta_place",
+      "text": "à ta place",
+      "en": "in your place, if I were you",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.si_j_etais_toi",
+      "text": "si j'étais toi",
+      "en": "if I were you",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_vaudrait_mieux",
+      "text": "il vaudrait mieux",
+      "en": "it would be better",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.solution",
+      "text": "la solution",
+      "en": "solution",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.proposer",
+      "text": "proposer",
+      "en": "to suggest, to offer",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.recommander",
+      "text": "recommander",
+      "en": "to recommend",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.idee",
+      "text": "l'idée",
+      "en": "idea (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.faire_attention",
+      "text": "faire attention",
+      "en": "to be careful",
+      "pos": "phrase"
+    }
+  ]
+}

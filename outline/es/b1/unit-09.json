@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-09",
+  "lang": "es",
+  "level": "B1",
+  "index": 35,
+  "title": "Books, films and art",
+  "topic": "Literature, cinema and series, painting and museums, music, reviews and recommendations, artists",
+  "grammar": [
+    "Relative pronouns el que, la que, quien, lo cual: la autora de quien te hablé",
+    "lo + adjective: lo mejor, lo más interesante, lo malo es que…",
+    "Absolute superlative -ísimo: buenísima, larguísimo, riquísimo",
+    "Giving opinions on works: me pareció que…, en mi opinión, lo que más me gustó fue…"
+  ],
+  "words": [
+    {
+      "id": "es.novela",
+      "text": "la novela",
+      "en": "novel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuento",
+      "text": "el cuento",
+      "en": "short story",
+      "pos": "noun"
+    },
+    {
+      "id": "es.poema",
+      "text": "el poema",
+      "en": "poem",
+      "pos": "noun"
+    },
+    {
+      "id": "es.poesia",
+      "text": "la poesía",
+      "en": "poetry",
+      "pos": "noun"
+    },
+    {
+      "id": "es.autor",
+      "text": "el autor",
+      "en": "author (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.autora",
+      "text": "la autora",
+      "en": "author (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.capitulo",
+      "text": "el capítulo",
+      "en": "chapter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.personaje",
+      "text": "el personaje",
+      "en": "character (in a story)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.trama",
+      "text": "la trama",
+      "en": "plot",
+      "pos": "noun"
+    },
+    {
+      "id": "es.biografia",
+      "text": "la biografía",
+      "en": "biography",
+      "pos": "noun"
+    },
+    {
+      "id": "es.poeta",
+      "text": "el poeta",
+      "en": "poet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.editorial",
+      "text": "la editorial",
+      "en": "publishing house",
+      "pos": "noun"
+    },
+    {
+      "id": "es.actor",
+      "text": "el actor",
+      "en": "actor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.actriz",
+      "text": "la actriz",
+      "en": "actress",
+      "pos": "noun"
+    },
+    {
+      "id": "es.protagonista",
+      "text": "el protagonista",
+      "en": "main character, lead",
+      "pos": "noun"
+    },
+    {
+      "id": "es.guion",
+      "text": "el guion",
+      "en": "script, screenplay",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escena",
+      "text": "la escena",
+      "en": "scene",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comedia",
+      "text": "la comedia",
+      "en": "comedy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.drama",
+      "text": "el drama",
+      "en": "drama",
+      "pos": "noun"
+    },
+    {
+      "id": "es.documental",
+      "text": "el documental",
+      "en": "documentary",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pelicula_de_terror",
+      "text": "la película de terror",
+      "en": "horror movie",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ciencia_ficcion",
+      "text": "la ciencia ficción",
+      "en": "science fiction",
+      "pos": "noun"
+    },
+    {
+      "id": "es.animacion",
+      "text": "la animación",
+      "en": "animation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cartelera",
+      "text": "la cartelera",
+      "en": "listings, what's showing",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estreno",
+      "text": "el estreno",
+      "en": "premiere, release",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estrenar",
+      "text": "estrenar",
+      "en": "to release, to premiere",
+      "pos": "verb"
+    },
+    {
+      "id": "es.palomitas",
+      "text": "las palomitas",
+      "en": "popcorn",
+      "pos": "noun"
+    },
+    {
+      "id": "es.subtitulos",
+      "text": "los subtítulos",
+      "en": "subtitles",
+      "pos": "noun"
+    },
+    {
+      "id": "es.doblado",
+      "text": "doblado",
+      "en": "dubbed",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.temporada",
+      "text": "la temporada",
+      "en": "season (of a series)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.secuela",
+      "text": "la secuela",
+      "en": "sequel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.plataforma_de_streaming",
+      "text": "la plataforma de streaming",
+      "en": "streaming platform",
+      "pos": "noun"
+    },
+    {
+      "id": "es.espectador",
+      "text": "el espectador",
+      "en": "viewer, spectator",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tratarse_de",
+      "text": "tratarse de",
+      "en": "to be about",
+      "pos": "verb"
+    },
+    {
+      "id": "es.estar_basado_en",
+      "text": "estar basado en",
+      "en": "to be based on",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.arte",
+      "text": "el arte",
+      "en": "art",
+      "pos": "noun"
+    },
+    {
+      "id": "es.artista",
+      "text": "el artista",
+      "en": "artist",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pintura",
+      "text": "la pintura",
+      "en": "painting (art form)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuadro",
+      "text": "el cuadro",
+      "en": "painting, picture",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pintor",
+      "text": "el pintor",
+      "en": "painter (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pintora",
+      "text": "la pintora",
+      "en": "painter (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escultura",
+      "text": "la escultura",
+      "en": "sculpture",
+      "pos": "noun"
+    },
+    {
+      "id": "es.galeria",
+      "text": "la galería",
+      "en": "gallery",
+      "pos": "noun"
+    },
+    {
+      "id": "es.obra_de_arte",
+      "text": "la obra de arte",
+      "en": "work of art",
+      "pos": "noun"
+    },
+    {
+      "id": "es.retrato",
+      "text": "el retrato",
+      "en": "portrait",
+      "pos": "noun"
+    },
+    {
+      "id": "es.paisaje",
+      "text": "el paisaje",
+      "en": "landscape",
+      "pos": "noun"
+    },
+    {
+      "id": "es.coleccion",
+      "text": "la colección",
+      "en": "collection",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cancion",
+      "text": "la canción",
+      "en": "song",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cantante",
+      "text": "el cantante",
+      "en": "singer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.banda",
+      "text": "la banda",
+      "en": "band",
+      "pos": "noun"
+    },
+    {
+      "id": "es.musico",
+      "text": "el músico",
+      "en": "musician",
+      "pos": "noun"
+    },
+    {
+      "id": "es.disco",
+      "text": "el disco",
+      "en": "album, record",
+      "pos": "noun"
+    },
+    {
+      "id": "es.letra",
+      "text": "la letra",
+      "en": "lyrics",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ritmo",
+      "text": "el ritmo",
+      "en": "rhythm",
+      "pos": "noun"
+    },
+    {
+      "id": "es.orquesta",
+      "text": "la orquesta",
+      "en": "orchestra",
+      "pos": "noun"
+    },
+    {
+      "id": "es.genero",
+      "text": "el género",
+      "en": "genre",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aplaudir",
+      "text": "aplaudir",
+      "en": "to applaud",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aplauso",
+      "text": "el aplauso",
+      "en": "applause",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gira",
+      "text": "la gira",
+      "en": "tour",
+      "pos": "noun"
+    },
+    {
+      "id": "es.en_mi_opinion",
+      "text": "en mi opinión",
+      "en": "in my opinion",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.me_parecio_que",
+      "text": "me pareció que",
+      "en": "I thought that, it seemed to me that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lo_mejor",
+      "text": "lo mejor",
+      "en": "the best thing",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lo_peor",
+      "text": "lo peor",
+      "en": "the worst thing",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lo_malo_es_que",
+      "text": "lo malo es que",
+      "en": "the bad thing is that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lo_que_mas_me_gusto_fue",
+      "text": "lo que más me gustó fue",
+      "en": "what I liked most was",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.opinar",
+      "text": "opinar",
+      "en": "to give an opinion, to think",
+      "pos": "verb"
+    },
+    {
+      "id": "es.opinion",
+      "text": "la opinión",
+      "en": "opinion",
+      "pos": "noun"
+    },
+    {
+      "id": "es.punto_de_vista",
+      "text": "el punto de vista",
+      "en": "point of view",
+      "pos": "noun"
+    },
+    {
+      "id": "es.quien",
+      "text": "quien",
+      "en": "who, whom (relative)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.lo_cual",
+      "text": "lo cual",
+      "en": "which (referring to a whole idea)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.critica",
+      "text": "la crítica",
+      "en": "review, criticism",
+      "pos": "noun"
+    },
+    {
+      "id": "es.emocionante",
+      "text": "emocionante",
+      "en": "exciting",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.entretenido",
+      "text": "entretenido",
+      "en": "entertaining",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.conmovedor",
+      "text": "conmovedor",
+      "en": "moving, touching",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.predecible",
+      "text": "predecible",
+      "en": "predictable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.impresionante",
+      "text": "impresionante",
+      "en": "impressive",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.decepcionante",
+      "text": "decepcionante",
+      "en": "disappointing",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.buenisimo",
+      "text": "buenísimo",
+      "en": "really good, excellent",
+      "pos": "adjective"
+    }
+  ]
+}

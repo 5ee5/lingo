@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-11",
+  "lang": "fr",
+  "level": "A2",
+  "index": 23,
+  "title": "Moving house",
+  "topic": "Looking for a flat, renting, moving in, neighbours and the neighbourhood, local services",
+  "grammar": [
+    "The relative pronoun où: la ville où j'habite, le jour où nous sommes arrivés",
+    "Tout, toute, tous, toutes: tous les jours, toute la journée",
+    "Adverbs ending in -ment: lentement, facilement, vraiment",
+    "Ordinal numbers: le premier étage, la troisième rue"
+  ],
+  "words": [
+    {
+      "id": "fr.premier",
+      "text": "premier",
+      "en": "first",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.deuxieme",
+      "text": "deuxième",
+      "en": "second",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.troisieme",
+      "text": "troisième",
+      "en": "third",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.quatrieme",
+      "text": "quatrième",
+      "en": "fourth",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.cinquieme",
+      "text": "cinquième",
+      "en": "fifth",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.rez_de_chaussee",
+      "text": "le rez-de-chaussée",
+      "en": "ground floor",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.studio",
+      "text": "le studio",
+      "en": "studio flat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.proprietaire",
+      "text": "le propriétaire",
+      "en": "landlord, owner",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.locataire",
+      "text": "le locataire",
+      "en": "tenant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meuble",
+      "text": "meublé",
+      "en": "furnished",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.metre_carre",
+      "text": "le mètre carré",
+      "en": "square metre",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.agence_immobiliere",
+      "text": "l'agence immobilière",
+      "en": "estate agency (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.location",
+      "text": "la location",
+      "en": "rental, renting",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.caution",
+      "text": "la caution",
+      "en": "deposit",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.charges",
+      "text": "les charges",
+      "en": "service charges, bills (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.signer",
+      "text": "signer",
+      "en": "to sign",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.dossier",
+      "text": "le dossier",
+      "en": "application file",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chauffage",
+      "text": "le chauffage",
+      "en": "heating",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lumineux",
+      "text": "lumineux",
+      "en": "bright, full of light",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.spacieux",
+      "text": "spacieux",
+      "en": "spacious",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ensoleille",
+      "text": "ensoleillé",
+      "en": "sunny",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.couloir",
+      "text": "le couloir",
+      "en": "corridor, hallway",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cave",
+      "text": "la cave",
+      "en": "cellar",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sous_sol",
+      "text": "le sous-sol",
+      "en": "basement",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.demenagement",
+      "text": "le déménagement",
+      "en": "move, removal",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carton",
+      "text": "le carton",
+      "en": "cardboard box",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.camion",
+      "text": "le camion",
+      "en": "lorry, truck",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meubles",
+      "text": "les meubles",
+      "en": "furniture (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.porter",
+      "text": "porter",
+      "en": "to carry",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.lourd",
+      "text": "lourd",
+      "en": "heavy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.s_installer",
+      "text": "s'installer",
+      "en": "to settle in, move in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ranger",
+      "text": "ranger",
+      "en": "to tidy, put away",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.emballer",
+      "text": "emballer",
+      "en": "to pack, wrap",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.deballer",
+      "text": "déballer",
+      "en": "to unpack",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.fragile",
+      "text": "fragile",
+      "en": "fragile",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.aider",
+      "text": "aider",
+      "en": "to help",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tout",
+      "text": "tout",
+      "en": "all, the whole",
+      "pos": "determiner"
+    },
+    {
+      "id": "fr.tout_le_monde",
+      "text": "tout le monde",
+      "en": "everybody",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.toute_la_journee",
+      "text": "toute la journée",
+      "en": "all day long",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tout_de_suite",
+      "text": "tout de suite",
+      "en": "right away",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pas_du_tout",
+      "text": "pas du tout",
+      "en": "not at all",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.partout",
+      "text": "partout",
+      "en": "everywhere",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.lentement",
+      "text": "lentement",
+      "en": "slowly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.facilement",
+      "text": "facilement",
+      "en": "easily",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.rapidement",
+      "text": "rapidement",
+      "en": "quickly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.heureusement",
+      "text": "heureusement",
+      "en": "fortunately",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.malheureusement",
+      "text": "malheureusement",
+      "en": "unfortunately",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.seulement",
+      "text": "seulement",
+      "en": "only",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.voisine",
+      "text": "la voisine",
+      "en": "neighbour (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gardien",
+      "text": "le gardien",
+      "en": "caretaker, building warden",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.palier",
+      "text": "le palier",
+      "en": "landing (of stairs)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.interphone",
+      "text": "l'interphone",
+      "en": "intercom (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_plaindre",
+      "text": "se plaindre",
+      "en": "to complain",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.frapper",
+      "text": "frapper",
+      "en": "to knock",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mairie",
+      "text": "la mairie",
+      "en": "town hall",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bibliotheque",
+      "text": "la bibliothèque",
+      "en": "library",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.commissariat",
+      "text": "le commissariat",
+      "en": "police station",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.laverie",
+      "text": "la laverie",
+      "en": "launderette",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.arret_de_bus",
+      "text": "l'arrêt de bus",
+      "en": "bus stop (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.creche",
+      "text": "la crèche",
+      "en": "nursery, daycare",
+      "pos": "noun"
+    }
+  ]
+}

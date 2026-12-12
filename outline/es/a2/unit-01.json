@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-01",
+  "lang": "es",
+  "level": "A2",
+  "index": 13,
+  "title": "How are you feeling?",
+  "topic": "The body, common illnesses and symptoms, at the doctor and pharmacy, giving health advice",
+  "grammar": [
+    "estar + adjective for temporary states: estoy cansado, está enferma",
+    "doler like gustar: me duele la cabeza, me duelen los pies",
+    "Obligation and advice: tener que, deber, hay que + infinitive",
+    "Definite article with body parts: me lavo las manos, se rompió el brazo (set phrase)"
+  ],
+  "words": [
+    {
+      "id": "es.cabeza",
+      "text": "la cabeza",
+      "en": "head",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ojo",
+      "text": "el ojo",
+      "en": "eye",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nariz",
+      "text": "la nariz",
+      "en": "nose",
+      "pos": "noun"
+    },
+    {
+      "id": "es.boca",
+      "text": "la boca",
+      "en": "mouth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oreja",
+      "text": "la oreja",
+      "en": "ear (outer)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diente",
+      "text": "el diente",
+      "en": "tooth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.brazo",
+      "text": "el brazo",
+      "en": "arm",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mano",
+      "text": "la mano",
+      "en": "hand",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dedo",
+      "text": "el dedo",
+      "en": "finger",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pierna",
+      "text": "la pierna",
+      "en": "leg",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pie",
+      "text": "el pie",
+      "en": "foot",
+      "pos": "noun"
+    },
+    {
+      "id": "es.espalda",
+      "text": "la espalda",
+      "en": "back (body part)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuerpo",
+      "text": "el cuerpo",
+      "en": "body",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estomago",
+      "text": "el estómago",
+      "en": "stomach",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuello",
+      "text": "el cuello",
+      "en": "neck",
+      "pos": "noun"
+    },
+    {
+      "id": "es.garganta",
+      "text": "la garganta",
+      "en": "throat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.corazon",
+      "text": "el corazón",
+      "en": "heart",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rodilla",
+      "text": "la rodilla",
+      "en": "knee",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enfermo",
+      "text": "enfermo",
+      "en": "sick, ill",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.sano",
+      "text": "sano",
+      "en": "healthy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.triste",
+      "text": "triste",
+      "en": "sad",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.contento",
+      "text": "contento",
+      "en": "happy, pleased",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.nervioso",
+      "text": "nervioso",
+      "en": "nervous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.preocupado",
+      "text": "preocupado",
+      "en": "worried",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.doler",
+      "text": "doler",
+      "en": "to hurt, to ache",
+      "pos": "verb"
+    },
+    {
+      "id": "es.me_duele",
+      "text": "me duele",
+      "en": "my ... hurts",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dolor",
+      "text": "el dolor",
+      "en": "pain, ache",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fiebre",
+      "text": "la fiebre",
+      "en": "fever",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gripa",
+      "text": "la gripa",
+      "en": "flu",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tos",
+      "text": "la tos",
+      "en": "cough",
+      "pos": "noun"
+    },
+    {
+      "id": "es.resfriado",
+      "text": "el resfriado",
+      "en": "cold (illness)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.toser",
+      "text": "toser",
+      "en": "to cough",
+      "pos": "verb"
+    },
+    {
+      "id": "es.estornudar",
+      "text": "estornudar",
+      "en": "to sneeze",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mareado",
+      "text": "mareado",
+      "en": "dizzy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.alergia",
+      "text": "la alergia",
+      "en": "allergy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vomitar",
+      "text": "vomitar",
+      "en": "to vomit, to throw up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.doctor",
+      "text": "el doctor",
+      "en": "doctor (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.doctora",
+      "text": "la doctora",
+      "en": "doctor (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enfermero",
+      "text": "el enfermero",
+      "en": "nurse (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enfermera",
+      "text": "la enfermera",
+      "en": "nurse (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cita",
+      "text": "la cita",
+      "en": "appointment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.paciente",
+      "text": "el paciente",
+      "en": "patient",
+      "pos": "noun"
+    },
+    {
+      "id": "es.que_le_pasa",
+      "text": "¿qué le pasa?",
+      "en": "what's wrong? (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sentirse",
+      "text": "sentirse",
+      "en": "to feel",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mejor",
+      "text": "mejor",
+      "en": "better",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.peor",
+      "text": "peor",
+      "en": "worse",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.grave",
+      "text": "grave",
+      "en": "serious (illness)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.salud",
+      "text": "la salud",
+      "en": "health",
+      "pos": "noun"
+    },
+    {
+      "id": "es.receta",
+      "text": "la receta",
+      "en": "prescription",
+      "pos": "noun"
+    },
+    {
+      "id": "es.medicina",
+      "text": "la medicina",
+      "en": "medicine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pastilla",
+      "text": "la pastilla",
+      "en": "pill",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jarabe",
+      "text": "el jarabe",
+      "en": "cough syrup",
+      "pos": "noun"
+    },
+    {
+      "id": "es.crema",
+      "text": "la crema",
+      "en": "cream, ointment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.farmaceutico",
+      "text": "el farmacéutico",
+      "en": "pharmacist",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tener_que",
+      "text": "tener que",
+      "en": "to have to",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.deber",
+      "text": "deber",
+      "en": "should, must",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hay_que",
+      "text": "hay que",
+      "en": "one has to, you need to",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.consejo",
+      "text": "el consejo",
+      "en": "piece of advice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.evitar",
+      "text": "evitar",
+      "en": "to avoid",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cuidarse",
+      "text": "cuidarse",
+      "en": "to take care of oneself",
+      "pos": "verb"
+    }
+  ]
+}

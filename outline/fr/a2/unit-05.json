@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-05",
+  "lang": "fr",
+  "level": "A2",
+  "index": 17,
+  "title": "At the shops",
+  "topic": "Shopping in stores and online, choosing between items, trying on, returning and exchanging goods",
+  "grammar": [
+    "Direct object pronouns: le, la, l', les: je le prends",
+    "Position of object pronouns in the negative and with infinitives: je ne la veux pas, je vais les acheter",
+    "Demonstrative pronouns: celui-ci, celle-là, ceux, celles",
+    "Interrogative lequel, laquelle, lesquels, lesquelles: Laquelle préférez-vous ?"
+  ],
+  "words": [
+    {
+      "id": "fr.vendeur",
+      "text": "le vendeur",
+      "en": "shop assistant (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vendeuse",
+      "text": "la vendeuse",
+      "en": "shop assistant (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.client",
+      "text": "le client",
+      "en": "customer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.caisse",
+      "text": "la caisse",
+      "en": "checkout, till",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vendre",
+      "text": "vendre",
+      "en": "to sell",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.payer",
+      "text": "payer",
+      "en": "to pay",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.boutique",
+      "text": "la boutique",
+      "en": "shop, boutique",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.centre_commercial",
+      "text": "le centre commercial",
+      "en": "shopping centre",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.librairie",
+      "text": "la librairie",
+      "en": "bookshop",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.boucherie",
+      "text": "la boucherie",
+      "en": "butcher's shop",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.epicerie",
+      "text": "l'épicerie",
+      "en": "grocer's shop (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rayon",
+      "text": "le rayon",
+      "en": "department, aisle (in a store)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.veste",
+      "text": "la veste",
+      "en": "jacket",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.manteau",
+      "text": "le manteau",
+      "en": "coat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tee_shirt",
+      "text": "le tee-shirt",
+      "en": "T-shirt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jean",
+      "text": "le jean",
+      "en": "jeans",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chaussette",
+      "text": "la chaussette",
+      "en": "sock",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ceinture",
+      "text": "la ceinture",
+      "en": "belt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chapeau",
+      "text": "le chapeau",
+      "en": "hat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.echarpe",
+      "text": "l'écharpe",
+      "en": "scarf (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bottes",
+      "text": "les bottes",
+      "en": "boots (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cravate",
+      "text": "la cravate",
+      "en": "tie",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sac_a_main",
+      "text": "le sac à main",
+      "en": "handbag",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.baskets",
+      "text": "les baskets",
+      "en": "trainers, sneakers (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.couleur",
+      "text": "la couleur",
+      "en": "colour",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gris",
+      "text": "gris",
+      "en": "grey",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.rose",
+      "text": "rose",
+      "en": "pink",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.marron",
+      "text": "marron",
+      "en": "brown",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.clair",
+      "text": "clair",
+      "en": "light (colour)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.fonce",
+      "text": "foncé",
+      "en": "dark (colour)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.essayer",
+      "text": "essayer",
+      "en": "to try on",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.cabine_d_essayage",
+      "text": "la cabine d'essayage",
+      "en": "fitting room",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.taille",
+      "text": "la taille",
+      "en": "size (clothes)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pointure",
+      "text": "la pointure",
+      "en": "shoe size",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aller_bien_a",
+      "text": "aller bien à",
+      "en": "to suit (someone)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.miroir",
+      "text": "le miroir",
+      "en": "mirror",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.large",
+      "text": "large",
+      "en": "loose, wide",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.serre",
+      "text": "serré",
+      "en": "tight",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.confortable",
+      "text": "confortable",
+      "en": "comfortable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.a_la_mode",
+      "text": "à la mode",
+      "en": "fashionable, in fashion",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.elegant",
+      "text": "élégant",
+      "en": "elegant, smart",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.modele",
+      "text": "le modèle",
+      "en": "model, style (of item)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.choisir",
+      "text": "choisir",
+      "en": "to choose",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.choix",
+      "text": "le choix",
+      "en": "choice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.hesiter",
+      "text": "hésiter",
+      "en": "to hesitate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.marque",
+      "text": "la marque",
+      "en": "brand",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cuir",
+      "text": "le cuir",
+      "en": "leather",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.coton",
+      "text": "le coton",
+      "en": "cotton",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carte_bancaire",
+      "text": "la carte bancaire",
+      "en": "bank card",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.en_especes",
+      "text": "en espèces",
+      "en": "in cash",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.monnaie",
+      "text": "la monnaie",
+      "en": "change (coins)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ticket_de_caisse",
+      "text": "le ticket de caisse",
+      "en": "receipt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reduction",
+      "text": "la réduction",
+      "en": "discount",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.soldes",
+      "text": "les soldes",
+      "en": "the sales (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.en_ligne",
+      "text": "en ligne",
+      "en": "online",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.site",
+      "text": "le site",
+      "en": "website",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.commander",
+      "text": "commander",
+      "en": "to order",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.commande",
+      "text": "la commande",
+      "en": "order",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.panier",
+      "text": "le panier",
+      "en": "basket (shopping, online)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.livraison",
+      "text": "la livraison",
+      "en": "delivery",
+      "pos": "noun"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-12",
+  "lang": "es",
+  "level": "A2",
+  "index": 24,
+  "title": "Plans and dreams",
+  "topic": "Future plans, goals and wishes, studies and careers, predictions about life and the world",
+  "grammar": [
+    "Regular simple future: viajaré, vivirás, estudiaremos",
+    "Irregular futures: tendré, haré, podré, saldré, diré, vendré, querré, sabré",
+    "Real conditions: si + present + future: Si ahorro, compraré una casa",
+    "Future time expressions: el próximo año, dentro de cinco años, algún día"
+  ],
+  "words": [
+    {
+      "id": "es.futuro",
+      "text": "el futuro",
+      "en": "future",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vida",
+      "text": "la vida",
+      "en": "life",
+      "pos": "noun"
+    },
+    {
+      "id": "es.algun_dia",
+      "text": "algún día",
+      "en": "someday, one day",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dentro_de_poco",
+      "text": "dentro de poco",
+      "en": "soon, before long",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.para_siempre",
+      "text": "para siempre",
+      "en": "forever",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.decada",
+      "text": "la década",
+      "en": "decade",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sueno",
+      "text": "el sueño",
+      "en": "dream (goal, also while sleeping)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.meta",
+      "text": "la meta",
+      "en": "goal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.deseo",
+      "text": "el deseo",
+      "en": "wish",
+      "pos": "noun"
+    },
+    {
+      "id": "es.objetivo",
+      "text": "el objetivo",
+      "en": "objective, aim",
+      "pos": "noun"
+    },
+    {
+      "id": "es.planear",
+      "text": "planear",
+      "en": "to plan",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sonar_con",
+      "text": "soñar con",
+      "en": "to dream of/about",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.desear",
+      "text": "desear",
+      "en": "to wish, to desire",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ahorrar",
+      "text": "ahorrar",
+      "en": "to save (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mudarse",
+      "text": "mudarse",
+      "en": "to move (house)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.casarse",
+      "text": "casarse",
+      "en": "to get married",
+      "pos": "verb"
+    },
+    {
+      "id": "es.jubilarse",
+      "text": "jubilarse",
+      "en": "to retire",
+      "pos": "verb"
+    },
+    {
+      "id": "es.independizarse",
+      "text": "independizarse",
+      "en": "to become independent, to move out",
+      "pos": "verb"
+    },
+    {
+      "id": "es.lograr",
+      "text": "lograr",
+      "en": "to achieve",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cumplir",
+      "text": "cumplir",
+      "en": "to fulfill, to accomplish",
+      "pos": "verb"
+    },
+    {
+      "id": "es.intentar",
+      "text": "intentar",
+      "en": "to try",
+      "pos": "verb"
+    },
+    {
+      "id": "es.esfuerzo",
+      "text": "el esfuerzo",
+      "en": "effort",
+      "pos": "noun"
+    },
+    {
+      "id": "es.exito",
+      "text": "el éxito",
+      "en": "success",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tener_exito",
+      "text": "tener éxito",
+      "en": "to be successful",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.licenciatura",
+      "text": "la licenciatura",
+      "en": "bachelor's degree",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maestria",
+      "text": "la maestría",
+      "en": "master's degree",
+      "pos": "noun"
+    },
+    {
+      "id": "es.doctorado",
+      "text": "el doctorado",
+      "en": "doctorate, PhD",
+      "pos": "noun"
+    },
+    {
+      "id": "es.beca",
+      "text": "la beca",
+      "en": "scholarship",
+      "pos": "noun"
+    },
+    {
+      "id": "es.graduarse",
+      "text": "graduarse",
+      "en": "to graduate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.inscribirse",
+      "text": "inscribirse",
+      "en": "to enroll, to sign up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.preparatoria",
+      "text": "la preparatoria",
+      "en": "high school",
+      "pos": "noun"
+    },
+    {
+      "id": "es.semestre",
+      "text": "el semestre",
+      "en": "semester",
+      "pos": "noun"
+    },
+    {
+      "id": "es.curso",
+      "text": "el curso",
+      "en": "course",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aprobar",
+      "text": "aprobar",
+      "en": "to pass (an exam, a class)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reprobar",
+      "text": "reprobar",
+      "en": "to fail (an exam, a class)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.calificacion",
+      "text": "la calificación",
+      "en": "grade, mark",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cientifico",
+      "text": "el científico",
+      "en": "scientist (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cientifica",
+      "text": "la científica",
+      "en": "scientist (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.veterinario",
+      "text": "el veterinario",
+      "en": "veterinarian",
+      "pos": "noun"
+    },
+    {
+      "id": "es.piloto",
+      "text": "el piloto",
+      "en": "pilot",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escritor",
+      "text": "el escritor",
+      "en": "writer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.empresario",
+      "text": "el empresario",
+      "en": "businessman, entrepreneur",
+      "pos": "noun"
+    },
+    {
+      "id": "es.famoso",
+      "text": "famoso",
+      "en": "famous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.exitoso",
+      "text": "exitoso",
+      "en": "successful",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.fracaso",
+      "text": "el fracaso",
+      "en": "failure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oportunidad",
+      "text": "la oportunidad",
+      "en": "opportunity",
+      "pos": "noun"
+    },
+    {
+      "id": "es.profesion",
+      "text": "la profesión",
+      "en": "profession",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ascenso",
+      "text": "el ascenso",
+      "en": "promotion (at work)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mundo",
+      "text": "el mundo",
+      "en": "world",
+      "pos": "noun"
+    },
+    {
+      "id": "es.planeta",
+      "text": "el planeta",
+      "en": "planet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.medio_ambiente",
+      "text": "el medio ambiente",
+      "en": "environment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tecnologia",
+      "text": "la tecnología",
+      "en": "technology",
+      "pos": "noun"
+    },
+    {
+      "id": "es.robot",
+      "text": "el robot",
+      "en": "robot",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cambio_climatico",
+      "text": "el cambio climático",
+      "en": "climate change",
+      "pos": "noun"
+    },
+    {
+      "id": "es.probablemente",
+      "text": "probablemente",
+      "en": "probably",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.seguramente",
+      "text": "seguramente",
+      "en": "surely, most likely",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.quizas",
+      "text": "quizás",
+      "en": "maybe, perhaps",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.posible",
+      "text": "posible",
+      "en": "possible",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.imposible",
+      "text": "imposible",
+      "en": "impossible",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.seguro",
+      "text": "seguro",
+      "en": "sure, certain",
+      "pos": "adjective"
+    }
+  ]
+}

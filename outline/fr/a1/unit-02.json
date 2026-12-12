@@ -1,0 +1,233 @@
+{
+  "id": "fr-a1-02",
+  "lang": "fr",
+  "level": "A1",
+  "index": 2,
+  "title": "Things around me",
+  "topic": "Naming everyday objects, things in a classroom or bag, saying what there is and what you have",
+  "grammar": [
+    "Noun gender and indefinite articles: un livre, une table, des stylos",
+    "Definite articles: le, la, l', les",
+    "Regular plural of nouns: un sac → des sacs",
+    "Present tense of avoir: j'ai, tu as, il a, nous avons",
+    "Presenting things: c'est un stylo, ce sont des clés, il y a une chaise"
+  ],
+  "words": [
+    {
+      "id": "fr.livre",
+      "text": "le livre",
+      "en": "book",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.stylo",
+      "text": "le stylo",
+      "en": "pen",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.crayon",
+      "text": "le crayon",
+      "en": "pencil",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cahier",
+      "text": "le cahier",
+      "en": "notebook",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gomme",
+      "text": "la gomme",
+      "en": "eraser",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.regle",
+      "text": "la règle",
+      "en": "ruler",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avoir",
+      "text": "avoir",
+      "en": "to have",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.il_y_a",
+      "text": "il y a",
+      "en": "there is, there are",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.c_est",
+      "text": "c'est",
+      "en": "it is, this is",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ce_sont",
+      "text": "ce sont",
+      "en": "they are, these are",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.qu_est_ce_que_c_est",
+      "text": "qu'est-ce que c'est ?",
+      "en": "what is it?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.voici",
+      "text": "voici",
+      "en": "here is, here are",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.table",
+      "text": "la table",
+      "en": "table",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chaise",
+      "text": "la chaise",
+      "en": "chair",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bureau",
+      "text": "le bureau",
+      "en": "desk",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.porte",
+      "text": "la porte",
+      "en": "door",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fenetre",
+      "text": "la fenêtre",
+      "en": "window",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tableau",
+      "text": "le tableau",
+      "en": "board (in a classroom)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sac",
+      "text": "le sac",
+      "en": "bag",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cle",
+      "text": "la clé",
+      "en": "key",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.telephone",
+      "text": "le téléphone",
+      "en": "phone",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.portefeuille",
+      "text": "le portefeuille",
+      "en": "wallet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.argent",
+      "text": "l'argent",
+      "en": "money (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lunettes",
+      "text": "les lunettes",
+      "en": "glasses (f), spectacles",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ordinateur",
+      "text": "l'ordinateur",
+      "en": "computer (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lampe",
+      "text": "la lampe",
+      "en": "lamp",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.papier",
+      "text": "le papier",
+      "en": "paper",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.feuille",
+      "text": "la feuille",
+      "en": "sheet of paper",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bouteille",
+      "text": "la bouteille",
+      "en": "bottle",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.parapluie",
+      "text": "le parapluie",
+      "en": "umbrella",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.montre",
+      "text": "la montre",
+      "en": "watch",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dictionnaire",
+      "text": "le dictionnaire",
+      "en": "dictionary",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.trousse",
+      "text": "la trousse",
+      "en": "pencil case",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mouchoir",
+      "text": "le mouchoir",
+      "en": "tissue, handkerchief",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.photo",
+      "text": "la photo",
+      "en": "photo",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.boite",
+      "text": "la boîte",
+      "en": "box",
+      "pos": "noun"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-04",
+  "lang": "fr",
+  "level": "A1",
+  "index": 4,
+  "title": "My family",
+  "topic": "Family members, describing people's appearance and personality, jobs, where people live and work",
+  "grammar": [
+    "Present tense of regular -er verbs: j'habite, tu travailles, nous parlons",
+    "Possessive adjectives: mon frère, ma sœur, mes parents, ton, ta, tes, son, sa, ses",
+    "Adjective agreement in gender and number: grand, grande, grands, grandes",
+    "Basic negation ne... pas: je ne travaille pas"
+  ],
+  "words": [
+    {
+      "id": "fr.famille",
+      "text": "la famille",
+      "en": "family",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pere",
+      "text": "le père",
+      "en": "father",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mere",
+      "text": "la mère",
+      "en": "mother",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.parents",
+      "text": "les parents",
+      "en": "parents (m pl)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.frere",
+      "text": "le frère",
+      "en": "brother",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sur",
+      "text": "la sœur",
+      "en": "sister",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mari",
+      "text": "le mari",
+      "en": "husband",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.femme",
+      "text": "la femme",
+      "en": "wife; woman",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fils",
+      "text": "le fils",
+      "en": "son",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fille",
+      "text": "la fille",
+      "en": "daughter; girl",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enfant",
+      "text": "l'enfant",
+      "en": "child (m/f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bebe",
+      "text": "le bébé",
+      "en": "baby",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.grand_pere",
+      "text": "le grand-père",
+      "en": "grandfather",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.grand_mere",
+      "text": "la grand-mère",
+      "en": "grandmother",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.oncle",
+      "text": "l'oncle",
+      "en": "uncle (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tante",
+      "text": "la tante",
+      "en": "aunt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cousin",
+      "text": "le cousin",
+      "en": "cousin (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cousine",
+      "text": "la cousine",
+      "en": "cousin (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.grand",
+      "text": "grand",
+      "en": "tall; big",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.petit",
+      "text": "petit",
+      "en": "short; small",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.jeune",
+      "text": "jeune",
+      "en": "young",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vieux",
+      "text": "vieux",
+      "en": "old",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.blond",
+      "text": "blond",
+      "en": "blond, fair-haired",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.brun",
+      "text": "brun",
+      "en": "dark-haired, brown-haired",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.gentil",
+      "text": "gentil",
+      "en": "kind, nice",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sympathique",
+      "text": "sympathique",
+      "en": "friendly, pleasant",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.drole",
+      "text": "drôle",
+      "en": "funny",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.timide",
+      "text": "timide",
+      "en": "shy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.intelligent",
+      "text": "intelligent",
+      "en": "intelligent, clever",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.serieux",
+      "text": "sérieux",
+      "en": "serious",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.travailler",
+      "text": "travailler",
+      "en": "to work",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.metier",
+      "text": "le métier",
+      "en": "job, occupation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.medecin",
+      "text": "le médecin",
+      "en": "doctor",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.professeur",
+      "text": "le professeur",
+      "en": "teacher",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etudiant",
+      "text": "l'étudiant",
+      "en": "student (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ingenieur",
+      "text": "l'ingénieur",
+      "en": "engineer (m)",
+      "pos": "noun"
+    }
+  ]
+}

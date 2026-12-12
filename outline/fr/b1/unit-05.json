@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-05",
+  "lang": "fr",
+  "level": "B1",
+  "index": 31,
+  "title": "Dreams and what-ifs",
+  "topic": "Dreams and wishes, imaginary situations, winning the lottery, ideal life, hypothetical choices",
+  "grammar": [
+    "Conditional present review with irregular stems: je serais, j'aurais, je ferais, j'irais, je pourrais",
+    "Si + imparfait + conditional: si j'avais de l'argent, je ferais le tour du monde",
+    "Giving advice with à ta place and si j'étais toi: à ta place, je partirais",
+    "Imagining with au cas où + conditional: au cas où il pleuvrait"
+  ],
+  "words": [
+    {
+      "id": "fr.gagner",
+      "text": "gagner",
+      "en": "to win",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.loto",
+      "text": "le loto",
+      "en": "lottery",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gros_lot",
+      "text": "le gros lot",
+      "en": "jackpot",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.million",
+      "text": "le million",
+      "en": "million",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fortune",
+      "text": "la fortune",
+      "en": "fortune",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.millionnaire",
+      "text": "le millionnaire",
+      "en": "millionaire",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ile",
+      "text": "l'île",
+      "en": "island (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.luxe",
+      "text": "le luxe",
+      "en": "luxury",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.luxueux",
+      "text": "luxueux",
+      "en": "luxurious",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.villa",
+      "text": "la villa",
+      "en": "villa",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.yacht",
+      "text": "le yacht",
+      "en": "yacht",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jet_prive",
+      "text": "le jet privé",
+      "en": "private jet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.parfait",
+      "text": "parfait",
+      "en": "perfect",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ideal",
+      "text": "idéal",
+      "en": "ideal",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.realisable",
+      "text": "réalisable",
+      "en": "achievable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.impossible",
+      "text": "impossible",
+      "en": "impossible",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.realiste",
+      "text": "réaliste",
+      "en": "realistic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.fou",
+      "text": "fou",
+      "en": "crazy, mad",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.imaginer",
+      "text": "imaginer",
+      "en": "to imagine",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.imagination",
+      "text": "l'imagination",
+      "en": "imagination (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.imaginaire",
+      "text": "imaginaire",
+      "en": "imaginary",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.supposer",
+      "text": "supposer",
+      "en": "to suppose",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.au_cas_ou",
+      "text": "au cas où",
+      "en": "in case",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.situation",
+      "text": "la situation",
+      "en": "situation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quitter",
+      "text": "quitter",
+      "en": "to leave (a job, a place, a person)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.demissionner",
+      "text": "démissionner",
+      "en": "to resign",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.changer_de_vie",
+      "text": "changer de vie",
+      "en": "to change one's life",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tout_laisser_tomber",
+      "text": "tout laisser tomber",
+      "en": "to give everything up",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.faire_le_tour_du_monde",
+      "text": "faire le tour du monde",
+      "en": "to travel around the world",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.prendre_une_annee_sabbatique",
+      "text": "prendre une année sabbatique",
+      "en": "to take a gap year",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.depenser",
+      "text": "dépenser",
+      "en": "to spend (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.investir",
+      "text": "investir",
+      "en": "to invest",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.faire_un_don",
+      "text": "faire un don",
+      "en": "to make a donation",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.association",
+      "text": "l'association",
+      "en": "charity, association (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bonne_cause",
+      "text": "la bonne cause",
+      "en": "good cause",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gaspiller",
+      "text": "gaspiller",
+      "en": "to waste",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tirage",
+      "text": "le tirage",
+      "en": "draw (lottery)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ticket_a_gratter",
+      "text": "le ticket à gratter",
+      "en": "scratch card",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.impot",
+      "text": "l'impôt",
+      "en": "tax (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cagnotte",
+      "text": "la cagnotte",
+      "en": "jackpot, kitty",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.numero_gagnant",
+      "text": "le numéro gagnant",
+      "en": "winning number",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tenter_sa_chance",
+      "text": "tenter sa chance",
+      "en": "to try one's luck",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.liberte",
+      "text": "la liberté",
+      "en": "freedom",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.independant",
+      "text": "indépendant",
+      "en": "independent",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.celebrite",
+      "text": "la célébrité",
+      "en": "fame",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.richesse",
+      "text": "la richesse",
+      "en": "wealth",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pauvrete",
+      "text": "la pauvreté",
+      "en": "poverty",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.securite",
+      "text": "la sécurité",
+      "en": "security",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.super_pouvoir",
+      "text": "le super-pouvoir",
+      "en": "superpower",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.invisible",
+      "text": "invisible",
+      "en": "invisible",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.genie",
+      "text": "le génie",
+      "en": "genie",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.magique",
+      "text": "magique",
+      "en": "magic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.baguette_magique",
+      "text": "la baguette magique",
+      "en": "magic wand",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.remonter_le_temps",
+      "text": "remonter le temps",
+      "en": "to go back in time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_votre_place",
+      "text": "à votre place",
+      "en": "if I were you (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.si_j_etais_vous",
+      "text": "si j'étais vous",
+      "en": "if I were you (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_faudrait",
+      "text": "il faudrait",
+      "en": "one would have to, it would be necessary",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ca_vaut_la_peine",
+      "text": "ça vaut la peine",
+      "en": "it's worth it",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.si_seulement",
+      "text": "si seulement",
+      "en": "if only",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.peu_importe",
+      "text": "peu importe",
+      "en": "whatever, it doesn't matter",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.dilemme",
+      "text": "le dilemme",
+      "en": "dilemma",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.option",
+      "text": "l'option",
+      "en": "option (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.possibilite",
+      "text": "la possibilité",
+      "en": "possibility",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.risque",
+      "text": "le risque",
+      "en": "risk",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.risquer",
+      "text": "risquer",
+      "en": "to risk",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.oser",
+      "text": "oser",
+      "en": "to dare",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ambition",
+      "text": "l'ambition",
+      "en": "ambition (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.passion",
+      "text": "la passion",
+      "en": "passion",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.passionne",
+      "text": "passionné",
+      "en": "passionate",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vocation",
+      "text": "la vocation",
+      "en": "vocation, calling",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.talent",
+      "text": "le talent",
+      "en": "talent",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_consacrer_a",
+      "text": "se consacrer à",
+      "en": "to devote oneself to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.meme_si",
+      "text": "même si",
+      "en": "even if",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.sinon",
+      "text": "sinon",
+      "en": "otherwise",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.dans_ce_cas",
+      "text": "dans ce cas",
+      "en": "in that case",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_condition_de",
+      "text": "à condition de",
+      "en": "on condition of, provided",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.sauf_si",
+      "text": "sauf si",
+      "en": "unless",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.au_lieu_de",
+      "text": "au lieu de",
+      "en": "instead of",
+      "pos": "phrase"
+    }
+  ]
+}

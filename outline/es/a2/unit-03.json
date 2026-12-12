@@ -1,0 +1,377 @@
+{
+  "id": "es-a2-03",
+  "lang": "es",
+  "level": "A2",
+  "index": 15,
+  "title": "Last weekend",
+  "topic": "Talking about what you did yesterday and last weekend, outings, simple past events",
+  "grammar": [
+    "Regular preterite of -ar verbs: hablé, hablaste, habló, hablamos, hablaron",
+    "Regular preterite of -er/-ir verbs: comí, comiste, comió, vivimos, vivieron",
+    "Spelling changes in the yo form: llegué, busqué, empecé",
+    "Preterite of ir and ser (same forms): fui, fuiste, fue, fuimos, fueron",
+    "Past time expressions: ayer, anoche, el sábado pasado, la semana pasada"
+  ],
+  "words": [
+    {
+      "id": "es.anoche",
+      "text": "anoche",
+      "en": "last night",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.anteayer",
+      "text": "anteayer",
+      "en": "the day before yesterday",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.pasado",
+      "text": "pasado",
+      "en": "last (as in last week), past",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.semana_pasada",
+      "text": "la semana pasada",
+      "en": "last week",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.fin_de_semana_pasado",
+      "text": "el fin de semana pasado",
+      "en": "last weekend",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ano_pasado",
+      "text": "el año pasado",
+      "en": "last year",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.visitar",
+      "text": "visitar",
+      "en": "to visit",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pasear",
+      "text": "pasear",
+      "en": "to go for a walk, to stroll",
+      "pos": "verb"
+    },
+    {
+      "id": "es.invitar",
+      "text": "invitar",
+      "en": "to invite",
+      "pos": "verb"
+    },
+    {
+      "id": "es.celebrar",
+      "text": "celebrar",
+      "en": "to celebrate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.terminar",
+      "text": "terminar",
+      "en": "to finish",
+      "pos": "verb"
+    },
+    {
+      "id": "es.regresar",
+      "text": "regresar",
+      "en": "to return, to go back",
+      "pos": "verb"
+    },
+    {
+      "id": "es.que_hiciste",
+      "text": "¿qué hiciste?",
+      "en": "what did you do?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.como_te_fue",
+      "text": "¿cómo te fue?",
+      "en": "how did it go?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.me_fue_bien",
+      "text": "me fue bien",
+      "en": "it went well",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.adonde_fuiste",
+      "text": "¿adónde fuiste?",
+      "en": "where did you go?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.que_tal_el_fin_de_semana",
+      "text": "¿qué tal el fin de semana?",
+      "en": "how was the weekend?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.nada_especial",
+      "text": "nada especial",
+      "en": "nothing special",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.concierto",
+      "text": "el concierto",
+      "en": "concert",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bar",
+      "text": "el bar",
+      "en": "bar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.antro",
+      "text": "el antro",
+      "en": "nightclub",
+      "pos": "noun"
+    },
+    {
+      "id": "es.centro_comercial",
+      "text": "el centro comercial",
+      "en": "shopping mall",
+      "pos": "noun"
+    },
+    {
+      "id": "es.zoologico",
+      "text": "el zoológico",
+      "en": "zoo",
+      "pos": "noun"
+    },
+    {
+      "id": "es.exposicion",
+      "text": "la exposición",
+      "en": "exhibition",
+      "pos": "noun"
+    },
+    {
+      "id": "es.empezar",
+      "text": "empezar",
+      "en": "to begin, to start",
+      "pos": "verb"
+    },
+    {
+      "id": "es.practicar",
+      "text": "practicar",
+      "en": "to practice",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sacar_fotos",
+      "text": "sacar fotos",
+      "en": "to take photos",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.foto",
+      "text": "la foto",
+      "en": "photo",
+      "pos": "noun"
+    },
+    {
+      "id": "es.platicar",
+      "text": "platicar",
+      "en": "to chat",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pasarla_bien",
+      "text": "pasarla bien",
+      "en": "to have a good time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.conocer",
+      "text": "conocer",
+      "en": "to meet (for the first time), to get to know",
+      "pos": "verb"
+    },
+    {
+      "id": "es.recibir",
+      "text": "recibir",
+      "en": "to receive",
+      "pos": "verb"
+    },
+    {
+      "id": "es.escribir",
+      "text": "escribir",
+      "en": "to write",
+      "pos": "verb"
+    },
+    {
+      "id": "es.abrir",
+      "text": "abrir",
+      "en": "to open",
+      "pos": "verb"
+    },
+    {
+      "id": "es.decidir",
+      "text": "decidir",
+      "en": "to decide",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aprender",
+      "text": "aprender",
+      "en": "to learn",
+      "pos": "verb"
+    },
+    {
+      "id": "es.boda",
+      "text": "la boda",
+      "en": "wedding",
+      "pos": "noun"
+    },
+    {
+      "id": "es.regalo",
+      "text": "el regalo",
+      "en": "gift, present",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carne_asada",
+      "text": "la carne asada",
+      "en": "barbecue (grilled meat)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pastel",
+      "text": "el pastel",
+      "en": "cake",
+      "pos": "noun"
+    },
+    {
+      "id": "es.invitacion",
+      "text": "la invitación",
+      "en": "invitation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reunion",
+      "text": "la reunión",
+      "en": "get-together, meeting",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mes_pasado",
+      "text": "el mes pasado",
+      "en": "last month",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hace_una_semana",
+      "text": "hace una semana",
+      "en": "a week ago",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.otro_dia",
+      "text": "el otro día",
+      "en": "the other day",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ultima_vez",
+      "text": "la última vez",
+      "en": "the last time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.entonces",
+      "text": "entonces",
+      "en": "then, so",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.al_final",
+      "text": "al final",
+      "en": "in the end, finally",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.excursion",
+      "text": "la excursión",
+      "en": "excursion, day trip",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pueblo",
+      "text": "el pueblo",
+      "en": "small town, village",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lago",
+      "text": "el lago",
+      "en": "lake",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rio",
+      "text": "el río",
+      "en": "river",
+      "pos": "noun"
+    },
+    {
+      "id": "es.paseo",
+      "text": "el paseo",
+      "en": "walk, outing",
+      "pos": "noun"
+    },
+    {
+      "id": "es.viaje",
+      "text": "el viaje",
+      "en": "trip",
+      "pos": "noun"
+    },
+    {
+      "id": "es.llamar",
+      "text": "llamar",
+      "en": "to call (on the phone)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mensaje",
+      "text": "el mensaje",
+      "en": "message",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mandar",
+      "text": "mandar",
+      "en": "to send",
+      "pos": "verb"
+    },
+    {
+      "id": "es.contestar",
+      "text": "contestar",
+      "en": "to answer",
+      "pos": "verb"
+    },
+    {
+      "id": "es.olvidar",
+      "text": "olvidar",
+      "en": "to forget",
+      "pos": "verb"
+    },
+    {
+      "id": "es.quedarse",
+      "text": "quedarse",
+      "en": "to stay",
+      "pos": "verb"
+    }
+  ]
+}

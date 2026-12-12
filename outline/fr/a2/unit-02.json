@@ -1,0 +1,377 @@
+{
+  "id": "fr-a2-02",
+  "lang": "fr",
+  "level": "A2",
+  "index": 14,
+  "title": "When I was young",
+  "topic": "Childhood memories, school days, describing people and places in the past, how life used to be",
+  "grammar": [
+    "Imparfait formation from the nous stem: nous parlons → je parlais",
+    "Irregular imparfait of être: j'étais, nous étions",
+    "Imparfait for past habits: le dimanche, nous allions chez ma grand-mère",
+    "Imparfait for descriptions in the past: il faisait beau, la maison était grande",
+    "Quand + imparfait: quand j'étais petit, j'habitais à la campagne"
+  ],
+  "words": [
+    {
+      "id": "fr.enfance",
+      "text": "l'enfance",
+      "en": "childhood (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.souvenir",
+      "text": "le souvenir",
+      "en": "memory, souvenir",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_souvenir_de",
+      "text": "se souvenir de",
+      "en": "to remember",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.quand_j_etais_petit",
+      "text": "quand j'étais petit",
+      "en": "when I was little",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.autrefois",
+      "text": "autrefois",
+      "en": "in the past, formerly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.a_l_epoque",
+      "text": "à l'époque",
+      "en": "back then, at the time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ecole",
+      "text": "l'école",
+      "en": "school (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.college",
+      "text": "le collège",
+      "en": "middle school",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lycee",
+      "text": "le lycée",
+      "en": "high school",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.eleve",
+      "text": "l'élève",
+      "en": "pupil (m/f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.classe",
+      "text": "la classe",
+      "en": "class, classroom",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cour",
+      "text": "la cour",
+      "en": "playground, schoolyard",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maitre",
+      "text": "le maître",
+      "en": "primary school teacher (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maitresse",
+      "text": "la maîtresse",
+      "en": "primary school teacher (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.recreation",
+      "text": "la récréation",
+      "en": "break, recess",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.devoirs",
+      "text": "les devoirs",
+      "en": "homework (m pl)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lecon",
+      "text": "la leçon",
+      "en": "lesson",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.note",
+      "text": "la note",
+      "en": "grade, mark",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.apprendre",
+      "text": "apprendre",
+      "en": "to learn",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.comprendre",
+      "text": "comprendre",
+      "en": "to understand",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.oublier",
+      "text": "oublier",
+      "en": "to forget",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ecrire",
+      "text": "écrire",
+      "en": "to write",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.dessiner",
+      "text": "dessiner",
+      "en": "to draw",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.compter",
+      "text": "compter",
+      "en": "to count",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.jouet",
+      "text": "le jouet",
+      "en": "toy",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poupee",
+      "text": "la poupée",
+      "en": "doll",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ballon",
+      "text": "le ballon",
+      "en": "ball",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jeu",
+      "text": "le jeu",
+      "en": "game",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.copain",
+      "text": "le copain",
+      "en": "friend, pal (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.copine",
+      "text": "la copine",
+      "en": "friend, pal (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cheveux",
+      "text": "les cheveux",
+      "en": "hair (m pl)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.long",
+      "text": "long",
+      "en": "long",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.court",
+      "text": "court",
+      "en": "short",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.mince",
+      "text": "mince",
+      "en": "thin, slim",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.gros",
+      "text": "gros",
+      "en": "fat, big",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sage",
+      "text": "sage",
+      "en": "well-behaved, good (child)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.mechant",
+      "text": "méchant",
+      "en": "mean, naughty",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bavard",
+      "text": "bavard",
+      "en": "talkative",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.severe",
+      "text": "sévère",
+      "en": "strict",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.heureux",
+      "text": "heureux",
+      "en": "happy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.triste",
+      "text": "triste",
+      "en": "sad",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.curieux",
+      "text": "curieux",
+      "en": "curious",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.village",
+      "text": "le village",
+      "en": "village",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ferme",
+      "text": "la ferme",
+      "en": "farm",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.animal",
+      "text": "l'animal",
+      "en": "animal (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chien",
+      "text": "le chien",
+      "en": "dog",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chat",
+      "text": "le chat",
+      "en": "cat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vache",
+      "text": "la vache",
+      "en": "cow",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ancien",
+      "text": "ancien",
+      "en": "old, former",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.propre",
+      "text": "propre",
+      "en": "clean",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sale",
+      "text": "sale",
+      "en": "dirty",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.tranquille",
+      "text": "tranquille",
+      "en": "quiet, peaceful",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bruyant",
+      "text": "bruyant",
+      "en": "noisy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.riche",
+      "text": "riche",
+      "en": "rich",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vie",
+      "text": "la vie",
+      "en": "life",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maintenant",
+      "text": "maintenant",
+      "en": "now",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.de_nos_jours",
+      "text": "de nos jours",
+      "en": "nowadays",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.changer",
+      "text": "changer",
+      "en": "to change",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.d_habitude",
+      "text": "d'habitude",
+      "en": "usually",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.chaque",
+      "text": "chaque",
+      "en": "each, every",
+      "pos": "determiner"
+    }
+  ]
+}

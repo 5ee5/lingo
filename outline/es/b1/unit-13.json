@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-13",
+  "lang": "es",
+  "level": "B1",
+  "index": 39,
+  "title": "Let's discuss it",
+  "topic": "Debates and discussions, agreeing and disagreeing, persuading, workplace and family negotiations, giving arguments",
+  "grammar": [
+    "Reported requests and commands: me pide que + present subjunctive; me pidió que + imperfect subjunctive: Me dijo que llamara",
+    "decir que + indicative (information) vs. subjunctive (order): Dice que viene / Dice que vengas",
+    "Agreeing and disagreeing: estoy de acuerdo en que…, tienes razón, no estoy de acuerdo con…",
+    "Softening and emphasizing: lo que pasa es que…, es que…, la verdad es que…"
+  ],
+  "words": [
+    {
+      "id": "es.tener_razon",
+      "text": "tener razón",
+      "en": "to be right",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.estar_a_favor_de",
+      "text": "estar a favor de",
+      "en": "to be in favor of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.estar_en_contra_de",
+      "text": "estar en contra de",
+      "en": "to be against",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.desacuerdo",
+      "text": "el desacuerdo",
+      "en": "disagreement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.coincidir",
+      "text": "coincidir",
+      "en": "to agree (share a view), to coincide",
+      "pos": "verb"
+    },
+    {
+      "id": "es.por_supuesto",
+      "text": "por supuesto",
+      "en": "of course",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lo_que_pasa_es_que",
+      "text": "lo que pasa es que",
+      "en": "the thing is that…",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.es_que",
+      "text": "es que",
+      "en": "it's just that…",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.verdad_es_que",
+      "text": "la verdad es que",
+      "en": "the truth is that…",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.al_contrario",
+      "text": "al contrario",
+      "en": "on the contrary",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.para_nada",
+      "text": "para nada",
+      "en": "not at all",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.exactamente",
+      "text": "exactamente",
+      "en": "exactly",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.debate",
+      "text": "el debate",
+      "en": "debate",
+      "pos": "noun"
+    },
+    {
+      "id": "es.argumento",
+      "text": "el argumento",
+      "en": "argument (reason given)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.razon",
+      "text": "la razón",
+      "en": "reason",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tema",
+      "text": "el tema",
+      "en": "topic, subject",
+      "pos": "noun"
+    },
+    {
+      "id": "es.postura",
+      "text": "la postura",
+      "en": "stance, position",
+      "pos": "noun"
+    },
+    {
+      "id": "es.conclusion",
+      "text": "la conclusión",
+      "en": "conclusion",
+      "pos": "noun"
+    },
+    {
+      "id": "es.debatir",
+      "text": "debatir",
+      "en": "to debate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.argumentar",
+      "text": "argumentar",
+      "en": "to argue (give reasons)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.defender",
+      "text": "defender",
+      "en": "to defend",
+      "pos": "verb"
+    },
+    {
+      "id": "es.convencer",
+      "text": "convencer",
+      "en": "to convince",
+      "pos": "verb"
+    },
+    {
+      "id": "es.persuadir",
+      "text": "persuadir",
+      "en": "to persuade",
+      "pos": "verb"
+    },
+    {
+      "id": "es.insistir_en",
+      "text": "insistir en",
+      "en": "to insist on",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pedir",
+      "text": "pedir",
+      "en": "to ask for, to request",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ordenar",
+      "text": "ordenar",
+      "en": "to order, to command",
+      "pos": "verb"
+    },
+    {
+      "id": "es.rogar",
+      "text": "rogar",
+      "en": "to beg",
+      "pos": "verb"
+    },
+    {
+      "id": "es.permitir",
+      "text": "permitir",
+      "en": "to allow",
+      "pos": "verb"
+    },
+    {
+      "id": "es.prohibir",
+      "text": "prohibir",
+      "en": "to forbid",
+      "pos": "verb"
+    },
+    {
+      "id": "es.advertir",
+      "text": "advertir",
+      "en": "to warn",
+      "pos": "verb"
+    },
+    {
+      "id": "es.interrumpir",
+      "text": "interrumpir",
+      "en": "to interrupt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.turno",
+      "text": "el turno",
+      "en": "turn (to speak)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aclarar",
+      "text": "aclarar",
+      "en": "to clarify",
+      "pos": "verb"
+    },
+    {
+      "id": "es.repetir",
+      "text": "repetir",
+      "en": "to repeat",
+      "pos": "verb"
+    },
+    {
+      "id": "es.en_resumen",
+      "text": "en resumen",
+      "en": "in summary",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mencionar",
+      "text": "mencionar",
+      "en": "to mention",
+      "pos": "verb"
+    },
+    {
+      "id": "es.por_un_lado",
+      "text": "por un lado",
+      "en": "on the one hand",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.por_otro_lado",
+      "text": "por otro lado",
+      "en": "on the other hand",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.en_primer_lugar",
+      "text": "en primer lugar",
+      "en": "in the first place, firstly",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ademas",
+      "text": "además",
+      "en": "besides, in addition",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.por_ejemplo",
+      "text": "por ejemplo",
+      "en": "for example",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.en_conclusion",
+      "text": "en conclusión",
+      "en": "in conclusion",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.negociacion",
+      "text": "la negociación",
+      "en": "negotiation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.negociar",
+      "text": "negociar",
+      "en": "to negotiate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.acuerdo",
+      "text": "el acuerdo",
+      "en": "agreement, deal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ceder",
+      "text": "ceder",
+      "en": "to give in, to yield",
+      "pos": "verb"
+    },
+    {
+      "id": "es.llegar_a_un_acuerdo",
+      "text": "llegar a un acuerdo",
+      "en": "to reach an agreement",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.trato",
+      "text": "el trato",
+      "en": "deal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aumento",
+      "text": "el aumento",
+      "en": "raise (pay increase)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.condicion",
+      "text": "la condición",
+      "en": "condition",
+      "pos": "noun"
+    },
+    {
+      "id": "es.prestaciones",
+      "text": "las prestaciones",
+      "en": "job benefits",
+      "pos": "noun"
+    },
+    {
+      "id": "es.flexible",
+      "text": "flexible",
+      "en": "flexible",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.colega",
+      "text": "el colega",
+      "en": "colleague",
+      "pos": "noun"
+    },
+    {
+      "id": "es.a_cambio",
+      "text": "a cambio",
+      "en": "in exchange",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.permiso",
+      "text": "el permiso",
+      "en": "permission",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dar_permiso",
+      "text": "dar permiso",
+      "en": "to give permission",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.regla",
+      "text": "la regla",
+      "en": "rule",
+      "pos": "noun"
+    },
+    {
+      "id": "es.castigo",
+      "text": "el castigo",
+      "en": "punishment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.castigar",
+      "text": "castigar",
+      "en": "to punish",
+      "pos": "verb"
+    },
+    {
+      "id": "es.limite",
+      "text": "el límite",
+      "en": "limit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.razonable",
+      "text": "razonable",
+      "en": "reasonable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.convincente",
+      "text": "convincente",
+      "en": "convincing",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.valido",
+      "text": "válido",
+      "en": "valid",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.absurdo",
+      "text": "absurdo",
+      "en": "absurd",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.logico",
+      "text": "lógico",
+      "en": "logical",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ridiculo",
+      "text": "ridículo",
+      "en": "ridiculous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.punto",
+      "text": "el punto",
+      "en": "point (in an argument)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ejemplo",
+      "text": "el ejemplo",
+      "en": "example",
+      "pos": "noun"
+    },
+    {
+      "id": "es.evidencia",
+      "text": "la evidencia",
+      "en": "evidence",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hecho",
+      "text": "el hecho",
+      "en": "fact",
+      "pos": "noun"
+    },
+    {
+      "id": "es.demostrar",
+      "text": "demostrar",
+      "en": "to show, to prove",
+      "pos": "verb"
+    },
+    {
+      "id": "es.justificar",
+      "text": "justificar",
+      "en": "to justify",
+      "pos": "verb"
+    },
+    {
+      "id": "es.de_hecho",
+      "text": "de hecho",
+      "en": "in fact",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sin_duda",
+      "text": "sin duda",
+      "en": "without a doubt",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.desde_luego",
+      "text": "desde luego",
+      "en": "certainly, of course",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.reconocer",
+      "text": "reconocer",
+      "en": "to acknowledge, to admit",
+      "pos": "verb"
+    },
+    {
+      "id": "es.admitir",
+      "text": "admitir",
+      "en": "to admit",
+      "pos": "verb"
+    },
+    {
+      "id": "es.estar_dispuesto_a",
+      "text": "estar dispuesto a",
+      "en": "to be willing to",
+      "pos": "phrase"
+    }
+  ]
+}

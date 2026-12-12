@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-13",
+  "lang": "fr",
+  "level": "B1",
+  "index": 39,
+  "title": "If only...",
+  "topic": "Regrets and mistakes, apologies and excuses, missed opportunities, imagining a different past",
+  "grammar": [
+    "Past conditional: j'aurais aimé, nous serions venus",
+    "Expressing regret and reproach: j'aurais dû, tu aurais pu me prévenir",
+    "Si + plus-que-parfait + past conditional: si j'avais su, je serais resté",
+    "Apologising and justifying: je regrette de, excuse-moi de ne pas avoir appelé"
+  ],
+  "words": [
+    {
+      "id": "fr.navre",
+      "text": "navré",
+      "en": "very sorry",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ce_n_est_pas_grave",
+      "text": "ce n'est pas grave",
+      "en": "it's no big deal",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ce_n_est_rien",
+      "text": "ce n'est rien",
+      "en": "it's nothing",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ca_arrive",
+      "text": "ça arrive",
+      "en": "it happens",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_n_y_a_pas_de_mal",
+      "text": "il n'y a pas de mal",
+      "en": "no harm done",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.helas",
+      "text": "hélas",
+      "en": "alas, unfortunately",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.trop_tard",
+      "text": "trop tard",
+      "en": "too late",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_temps",
+      "text": "à temps",
+      "en": "in time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_un_empechement",
+      "text": "avoir un empêchement",
+      "en": "to be unable to make it",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.contretemps",
+      "text": "le contretemps",
+      "en": "hitch, unexpected setback",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etre_retenu",
+      "text": "être retenu",
+      "en": "to be held up",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ca_m_est_sorti_de_la_tete",
+      "text": "ça m'est sorti de la tête",
+      "en": "it slipped my mind",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.betise",
+      "text": "la bêtise",
+      "en": "silly mistake, stupid thing",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gaffe",
+      "text": "la gaffe",
+      "en": "blunder, gaffe",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maladresse",
+      "text": "la maladresse",
+      "en": "clumsiness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maladroit",
+      "text": "maladroit",
+      "en": "clumsy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.par_erreur",
+      "text": "par erreur",
+      "en": "by mistake",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.expres",
+      "text": "exprès",
+      "en": "on purpose",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.distrait",
+      "text": "distrait",
+      "en": "absent-minded",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.etourdi",
+      "text": "étourdi",
+      "en": "scatterbrained",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.imprudent",
+      "text": "imprudent",
+      "en": "careless, reckless",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.prudent",
+      "text": "prudent",
+      "en": "careful",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.negliger",
+      "text": "négliger",
+      "en": "to neglect",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.avoir_un_trou_de_memoire",
+      "text": "avoir un trou de mémoire",
+      "en": "to have a memory lapse",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.remords",
+      "text": "le remords",
+      "en": "remorse",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.culpabilite",
+      "text": "la culpabilité",
+      "en": "guilt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.coupable",
+      "text": "coupable",
+      "en": "guilty",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.se_sentir_coupable",
+      "text": "se sentir coupable",
+      "en": "to feel guilty",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.s_en_vouloir",
+      "text": "s'en vouloir",
+      "en": "to be angry with oneself",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.regrettable",
+      "text": "regrettable",
+      "en": "regrettable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.reprocher",
+      "text": "reprocher",
+      "en": "to reproach, to blame",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reproche",
+      "text": "le reproche",
+      "en": "reproach",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_reprocher",
+      "text": "se reprocher",
+      "en": "to blame oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.en_vouloir_a",
+      "text": "en vouloir à",
+      "en": "to hold it against someone",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.poser_un_lapin",
+      "text": "poser un lapin",
+      "en": "to stand someone up",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.faire_faux_bond",
+      "text": "faire faux bond",
+      "en": "to let someone down (not turn up)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.offenser",
+      "text": "offenser",
+      "en": "to offend",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.froisser",
+      "text": "froisser",
+      "en": "to hurt (someone's feelings)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.faire_de_la_peine_a",
+      "text": "faire de la peine à",
+      "en": "to upset, to hurt",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.rancune",
+      "text": "la rancune",
+      "en": "grudge, resentment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rancunier",
+      "text": "rancunier",
+      "en": "resentful, holding grudges",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.inexcusable",
+      "text": "inexcusable",
+      "en": "inexcusable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.se_faire_pardonner",
+      "text": "se faire pardonner",
+      "en": "to make amends, to be forgiven",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.rattraper",
+      "text": "rattraper",
+      "en": "to catch up, to make up for",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_rattraper",
+      "text": "se rattraper",
+      "en": "to make up for it, to recover",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.assumer",
+      "text": "assumer",
+      "en": "to take responsibility for",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.responsabilite",
+      "text": "la responsabilité",
+      "en": "responsibility",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sincere",
+      "text": "sincère",
+      "en": "sincere",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.tourner_la_page",
+      "text": "tourner la page",
+      "en": "to move on, to turn the page",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.passer_l_eponge",
+      "text": "passer l'éponge",
+      "en": "to let bygones be bygones",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.faire_la_paix",
+      "text": "faire la paix",
+      "en": "to make peace",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.seconde_chance",
+      "text": "la seconde chance",
+      "en": "second chance",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sincerement",
+      "text": "sincèrement",
+      "en": "sincerely",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.profondement",
+      "text": "profondément",
+      "en": "deeply",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.opportunite",
+      "text": "l'opportunité",
+      "en": "opportunity (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.saisir",
+      "text": "saisir",
+      "en": "to seize, to grab",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.laisser_passer",
+      "text": "laisser passer",
+      "en": "to let slip, to let go by",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.passer_a_cote_de",
+      "text": "passer à côté de",
+      "en": "to miss out on",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.louper",
+      "text": "louper",
+      "en": "to miss, to mess up (informal)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rattraper_le_temps_perdu",
+      "text": "rattraper le temps perdu",
+      "en": "to make up for lost time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.revenir_en_arriere",
+      "text": "revenir en arrière",
+      "en": "to go back (in time)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.refaire",
+      "text": "refaire",
+      "en": "to redo, to do again",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.recommencer",
+      "text": "recommencer",
+      "en": "to start again",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.autrement",
+      "text": "autrement",
+      "en": "otherwise, in another way",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.differemment",
+      "text": "différemment",
+      "en": "differently",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.si_c_etait_a_refaire",
+      "text": "si c'était à refaire",
+      "en": "if I had to do it again",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avec_le_recul",
+      "text": "avec le recul",
+      "en": "with hindsight",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.apres_coup",
+      "text": "après coup",
+      "en": "afterwards, after the event",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tirer_les_lecons_de",
+      "text": "tirer les leçons de",
+      "en": "to learn the lessons from",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.s_apercevoir",
+      "text": "s'apercevoir",
+      "en": "to notice, to realise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.empecher",
+      "text": "empêcher",
+      "en": "to prevent",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.a_l_avance",
+      "text": "à l'avance",
+      "en": "in advance",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pretexte",
+      "text": "le prétexte",
+      "en": "pretext, excuse",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.raison",
+      "text": "la raison",
+      "en": "reason, cause",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aveu",
+      "text": "l'aveu",
+      "en": "confession, admission (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etre_oblige_de",
+      "text": "être obligé de",
+      "en": "to be forced to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avertissement",
+      "text": "l'avertissement",
+      "en": "warning (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_lamenter",
+      "text": "se lamenter",
+      "en": "to moan, to lament",
+      "pos": "verb"
+    }
+  ]
+}

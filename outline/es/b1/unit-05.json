@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-05",
+  "lang": "es",
+  "level": "B1",
+  "index": 31,
+  "title": "Back to school",
+  "topic": "The education system, university life, studying and exams, learning languages, courses and certificates",
+  "grammar": [
+    "cuando + subjunctive for the future: Cuando termine la carrera, buscaré trabajo",
+    "Time conjunctions: en cuanto, hasta que, antes de que + subjunctive; después de + infinitive",
+    "llevar + time + gerund: Llevo dos años estudiando español",
+    "seguir / continuar + gerund: Sigo practicando todos los días"
+  ],
+  "words": [
+    {
+      "id": "es.facil",
+      "text": "fácil",
+      "en": "easy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.dificil",
+      "text": "difícil",
+      "en": "difficult",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.pregunta",
+      "text": "la pregunta",
+      "en": "question",
+      "pos": "noun"
+    },
+    {
+      "id": "es.respuesta",
+      "text": "la respuesta",
+      "en": "answer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.palabra",
+      "text": "la palabra",
+      "en": "word",
+      "pos": "noun"
+    },
+    {
+      "id": "es.entender",
+      "text": "entender",
+      "en": "to understand",
+      "pos": "verb"
+    },
+    {
+      "id": "es.matematicas",
+      "text": "las matemáticas",
+      "en": "math",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fisica",
+      "text": "la física",
+      "en": "physics",
+      "pos": "noun"
+    },
+    {
+      "id": "es.quimica",
+      "text": "la química",
+      "en": "chemistry",
+      "pos": "noun"
+    },
+    {
+      "id": "es.biologia",
+      "text": "la biología",
+      "en": "biology",
+      "pos": "noun"
+    },
+    {
+      "id": "es.geografia",
+      "text": "la geografía",
+      "en": "geography",
+      "pos": "noun"
+    },
+    {
+      "id": "es.literatura",
+      "text": "la literatura",
+      "en": "literature",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alumno",
+      "text": "el alumno",
+      "en": "pupil, student (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alumna",
+      "text": "la alumna",
+      "en": "pupil, student (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.director",
+      "text": "el director",
+      "en": "principal, director (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.directora",
+      "text": "la directora",
+      "en": "principal, director (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rector",
+      "text": "el rector",
+      "en": "university president, rector",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tutor",
+      "text": "el tutor",
+      "en": "tutor, academic advisor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.biblioteca",
+      "text": "la biblioteca",
+      "en": "library",
+      "pos": "noun"
+    },
+    {
+      "id": "es.laboratorio",
+      "text": "el laboratorio",
+      "en": "laboratory",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aula",
+      "text": "el aula",
+      "en": "classroom (formal)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.facultad",
+      "text": "la facultad",
+      "en": "faculty, school (of a university)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.campus",
+      "text": "el campus",
+      "en": "campus",
+      "pos": "noun"
+    },
+    {
+      "id": "es.auditorio",
+      "text": "el auditorio",
+      "en": "auditorium",
+      "pos": "noun"
+    },
+    {
+      "id": "es.apuntes",
+      "text": "los apuntes",
+      "en": "class notes",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tomar_apuntes",
+      "text": "tomar apuntes",
+      "en": "to take notes",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.conferencia",
+      "text": "la conferencia",
+      "en": "lecture, talk",
+      "pos": "noun"
+    },
+    {
+      "id": "es.taller",
+      "text": "el taller",
+      "en": "workshop",
+      "pos": "noun"
+    },
+    {
+      "id": "es.proyecto",
+      "text": "el proyecto",
+      "en": "project",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tesis",
+      "text": "la tesis",
+      "en": "thesis",
+      "pos": "noun"
+    },
+    {
+      "id": "es.repasar",
+      "text": "repasar",
+      "en": "to review, to go over",
+      "pos": "verb"
+    },
+    {
+      "id": "es.memorizar",
+      "text": "memorizar",
+      "en": "to memorize",
+      "pos": "verb"
+    },
+    {
+      "id": "es.concentrarse",
+      "text": "concentrarse",
+      "en": "to concentrate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.asistir_a",
+      "text": "asistir a",
+      "en": "to attend",
+      "pos": "verb"
+    },
+    {
+      "id": "es.faltar_a_clase",
+      "text": "faltar a clase",
+      "en": "to miss class",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.entregar",
+      "text": "entregar",
+      "en": "to hand in",
+      "pos": "verb"
+    },
+    {
+      "id": "es.prueba",
+      "text": "la prueba",
+      "en": "test, quiz",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presentar_un_examen",
+      "text": "presentar un examen",
+      "en": "to take an exam",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.resultado",
+      "text": "el resultado",
+      "en": "result",
+      "pos": "noun"
+    },
+    {
+      "id": "es.promedio",
+      "text": "el promedio",
+      "en": "grade point average",
+      "pos": "noun"
+    },
+    {
+      "id": "es.corregir",
+      "text": "corregir",
+      "en": "to correct, to grade",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hacer_trampa",
+      "text": "hacer trampa",
+      "en": "to cheat",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.en_cuanto",
+      "text": "en cuanto",
+      "en": "as soon as",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.hasta_que",
+      "text": "hasta que",
+      "en": "until",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.antes_de_que",
+      "text": "antes de que",
+      "en": "before (+ clause)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.tan_pronto_como",
+      "text": "tan pronto como",
+      "en": "as soon as (formal)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.vez_que",
+      "text": "una vez que",
+      "en": "once (+ clause)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.continuar",
+      "text": "continuar",
+      "en": "to continue",
+      "pos": "verb"
+    },
+    {
+      "id": "es.vocabulario",
+      "text": "el vocabulario",
+      "en": "vocabulary",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gramatica",
+      "text": "la gramática",
+      "en": "grammar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pronunciacion",
+      "text": "la pronunciación",
+      "en": "pronunciation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.acento",
+      "text": "el acento",
+      "en": "accent",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diccionario",
+      "text": "el diccionario",
+      "en": "dictionary",
+      "pos": "noun"
+    },
+    {
+      "id": "es.traducir",
+      "text": "traducir",
+      "en": "to translate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.principiante",
+      "text": "principiante",
+      "en": "beginner",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.intermedio",
+      "text": "intermedio",
+      "en": "intermediate",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.avanzado",
+      "text": "avanzado",
+      "en": "advanced",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.con_fluidez",
+      "text": "con fluidez",
+      "en": "fluently",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hablante_nativo",
+      "text": "el hablante nativo",
+      "en": "native speaker",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bilingue",
+      "text": "bilingüe",
+      "en": "bilingual",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.certificado",
+      "text": "el certificado",
+      "en": "certificate",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diploma",
+      "text": "el diploma",
+      "en": "diploma",
+      "pos": "noun"
+    },
+    {
+      "id": "es.constancia",
+      "text": "la constancia",
+      "en": "official proof, certificate of attendance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.requisito",
+      "text": "el requisito",
+      "en": "requirement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fecha_limite",
+      "text": "la fecha límite",
+      "en": "deadline",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inscripcion",
+      "text": "la inscripción",
+      "en": "enrollment, registration",
+      "pos": "noun"
+    },
+    {
+      "id": "es.publico",
+      "text": "público",
+      "en": "public",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.privado",
+      "text": "privado",
+      "en": "private",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.gratuito",
+      "text": "gratuito",
+      "en": "free (of charge)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.obligatorio",
+      "text": "obligatorio",
+      "en": "compulsory",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.colegiatura",
+      "text": "la colegiatura",
+      "en": "tuition fees",
+      "pos": "noun"
+    },
+    {
+      "id": "es.examen_de_admision",
+      "text": "el examen de admisión",
+      "en": "entrance exam",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presencial",
+      "text": "presencial",
+      "en": "in person (classes)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.a_distancia",
+      "text": "a distancia",
+      "en": "remote, by distance learning",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.titularse",
+      "text": "titularse",
+      "en": "to get one's degree",
+      "pos": "verb"
+    },
+    {
+      "id": "es.egresado",
+      "text": "el egresado",
+      "en": "graduate, alumnus",
+      "pos": "noun"
+    },
+    {
+      "id": "es.posgrado",
+      "text": "el posgrado",
+      "en": "postgraduate studies",
+      "pos": "noun"
+    },
+    {
+      "id": "es.intercambio",
+      "text": "el intercambio",
+      "en": "exchange (program)",
+      "pos": "noun"
+    }
+  ]
+}

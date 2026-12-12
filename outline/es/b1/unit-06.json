@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-06",
+  "lang": "es",
+  "level": "B1",
+  "index": 32,
+  "title": "Money matters",
+  "topic": "Banks and accounts, budgets and saving, bills and payments, online shopping, returns and complaints",
+  "grammar": [
+    "Relative clauses with subjunctive for unknown things: Busco una cuenta que no cobre comisiones",
+    "Indicative vs. subjunctive in relative clauses: Tengo una tarjeta que funciona / ¿Hay alguna que funcione?",
+    "lo que: Lo que necesito es un préstamo",
+    "por vs. para extended: pagar por, cambiar pesos por dólares, para el lunes, para mí"
+  ],
+  "words": [
+    {
+      "id": "es.cajero_automatico",
+      "text": "el cajero automático",
+      "en": "ATM, cash machine",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.retirar",
+      "text": "retirar",
+      "en": "to withdraw (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.depositar",
+      "text": "depositar",
+      "en": "to deposit",
+      "pos": "verb"
+    },
+    {
+      "id": "es.saldo",
+      "text": "el saldo",
+      "en": "balance (of an account)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sucursal",
+      "text": "la sucursal",
+      "en": "branch (of a bank)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuenta_bancaria",
+      "text": "la cuenta bancaria",
+      "en": "bank account",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.billete",
+      "text": "el billete",
+      "en": "bill, banknote",
+      "pos": "noun"
+    },
+    {
+      "id": "es.moneda",
+      "text": "la moneda",
+      "en": "coin; currency",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dolar",
+      "text": "el dólar",
+      "en": "dollar",
+      "pos": "noun"
+    },
+    {
+      "id": "es.transferencia",
+      "text": "la transferencia",
+      "en": "bank transfer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.transferir",
+      "text": "transferir",
+      "en": "to transfer (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.estado_de_cuenta",
+      "text": "el estado de cuenta",
+      "en": "bank statement",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tarjeta_de_credito",
+      "text": "la tarjeta de crédito",
+      "en": "credit card",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tarjeta_de_debito",
+      "text": "la tarjeta de débito",
+      "en": "debit card",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.comision",
+      "text": "la comisión",
+      "en": "fee, commission",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cobrar",
+      "text": "cobrar",
+      "en": "to charge (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.interes",
+      "text": "el interés",
+      "en": "interest (on money)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.prestamo",
+      "text": "el préstamo",
+      "en": "loan",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presupuesto",
+      "text": "el presupuesto",
+      "en": "budget",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gastar",
+      "text": "gastar",
+      "en": "to spend (money)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.gasto",
+      "text": "el gasto",
+      "en": "expense",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ingreso",
+      "text": "el ingreso",
+      "en": "income",
+      "pos": "noun"
+    },
+    {
+      "id": "es.deuda",
+      "text": "la deuda",
+      "en": "debt",
+      "pos": "noun"
+    },
+    {
+      "id": "es.quincena",
+      "text": "la quincena",
+      "en": "fortnight; biweekly pay",
+      "pos": "noun"
+    },
+    {
+      "id": "es.valer",
+      "text": "valer",
+      "en": "to be worth",
+      "pos": "verb"
+    },
+    {
+      "id": "es.valer_la_pena",
+      "text": "valer la pena",
+      "en": "to be worth it",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.gratis",
+      "text": "gratis",
+      "en": "free (of charge)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.impuesto",
+      "text": "el impuesto",
+      "en": "tax",
+      "pos": "noun"
+    },
+    {
+      "id": "es.propina",
+      "text": "la propina",
+      "en": "tip (for service)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lo_que",
+      "text": "lo que",
+      "en": "what, the thing that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.invertir",
+      "text": "invertir",
+      "en": "to invest",
+      "pos": "verb"
+    },
+    {
+      "id": "es.inversion",
+      "text": "la inversión",
+      "en": "investment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alcancia",
+      "text": "la alcancía",
+      "en": "piggy bank",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pedir_prestado",
+      "text": "pedir prestado",
+      "en": "to borrow",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.endeudarse",
+      "text": "endeudarse",
+      "en": "to get into debt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tasa_de_interes",
+      "text": "la tasa de interés",
+      "en": "interest rate",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.recibo",
+      "text": "el recibo",
+      "en": "receipt; utility bill",
+      "pos": "noun"
+    },
+    {
+      "id": "es.factura",
+      "text": "la factura",
+      "en": "invoice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vencer",
+      "text": "vencer",
+      "en": "to be due, to expire",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pago",
+      "text": "el pago",
+      "en": "payment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mensualidad",
+      "text": "la mensualidad",
+      "en": "monthly payment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.a_meses_sin_intereses",
+      "text": "a meses sin intereses",
+      "en": "interest-free monthly installments",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cargo",
+      "text": "el cargo",
+      "en": "charge (on an account)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.multa",
+      "text": "la multa",
+      "en": "fine, penalty",
+      "pos": "noun"
+    },
+    {
+      "id": "es.atrasado",
+      "text": "atrasado",
+      "en": "overdue, late",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.plazo",
+      "text": "el plazo",
+      "en": "term, deadline; installment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.domiciliar",
+      "text": "domiciliar",
+      "en": "to set up automatic payment",
+      "pos": "verb"
+    },
+    {
+      "id": "es.fecha_de_vencimiento",
+      "text": "la fecha de vencimiento",
+      "en": "due date",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cheque",
+      "text": "el cheque",
+      "en": "check (bank)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aguinaldo",
+      "text": "el aguinaldo",
+      "en": "Christmas bonus",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuota",
+      "text": "la cuota",
+      "en": "fee, dues",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pension",
+      "text": "la pensión",
+      "en": "pension",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cajero",
+      "text": "el cajero",
+      "en": "cashier, teller",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comprobante",
+      "text": "el comprobante",
+      "en": "proof (of payment)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.compra",
+      "text": "la compra",
+      "en": "purchase",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pedido",
+      "text": "el pedido",
+      "en": "order (online, in a store)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.producto",
+      "text": "el producto",
+      "en": "product",
+      "pos": "noun"
+    },
+    {
+      "id": "es.envio",
+      "text": "el envío",
+      "en": "shipping",
+      "pos": "noun"
+    },
+    {
+      "id": "es.entrega",
+      "text": "la entrega",
+      "en": "delivery",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rastrear",
+      "text": "rastrear",
+      "en": "to track (a package)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.descuento",
+      "text": "el descuento",
+      "en": "discount",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oferta",
+      "text": "la oferta",
+      "en": "special offer, sale",
+      "pos": "noun"
+    },
+    {
+      "id": "es.promocion",
+      "text": "la promoción",
+      "en": "promotion, deal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.resena",
+      "text": "la reseña",
+      "en": "review (of a product)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comparar",
+      "text": "comparar",
+      "en": "to compare",
+      "pos": "verb"
+    },
+    {
+      "id": "es.comprador",
+      "text": "el comprador",
+      "en": "buyer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.devolver",
+      "text": "devolver",
+      "en": "to return (an item)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.devolucion",
+      "text": "la devolución",
+      "en": "return (of an item)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reembolso",
+      "text": "el reembolso",
+      "en": "refund",
+      "pos": "noun"
+    },
+    {
+      "id": "es.defectuoso",
+      "text": "defectuoso",
+      "en": "defective, faulty",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.garantia",
+      "text": "la garantía",
+      "en": "warranty, guarantee",
+      "pos": "noun"
+    },
+    {
+      "id": "es.etiqueta",
+      "text": "la etiqueta",
+      "en": "label, tag",
+      "pos": "noun"
+    },
+    {
+      "id": "es.queja",
+      "text": "la queja",
+      "en": "complaint",
+      "pos": "noun"
+    },
+    {
+      "id": "es.quejarse_de",
+      "text": "quejarse de",
+      "en": "to complain about",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reclamo",
+      "text": "el reclamo",
+      "en": "claim, formal complaint",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reclamar",
+      "text": "reclamar",
+      "en": "to demand, to file a claim",
+      "pos": "verb"
+    },
+    {
+      "id": "es.servicio_al_cliente",
+      "text": "el servicio al cliente",
+      "en": "customer service",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.resolver",
+      "text": "resolver",
+      "en": "to solve, to resolve",
+      "pos": "verb"
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-03",
+  "lang": "fr",
+  "level": "B1",
+  "index": 29,
+  "title": "How do you feel about it?",
+  "topic": "Expressing joy, fear, surprise, disappointment and regret, reacting to news, supporting a friend",
+  "grammar": [
+    "Subjunctive after emotions: je suis content que tu viennes, j'ai peur qu'il soit en retard",
+    "Subjunctive after wishes and will: je veux que, je préfère que, j'aimerais que",
+    "Subjunctive vs infinitive with the same subject: je veux partir / je veux que tu partes",
+    "Expressing emotions with de + infinitive: je suis désolé d'être en retard"
+  ],
+  "words": [
+    {
+      "id": "fr.bonheur",
+      "text": "le bonheur",
+      "en": "happiness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tristesse",
+      "text": "la tristesse",
+      "en": "sadness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.deception",
+      "text": "la déception",
+      "en": "disappointment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.honte",
+      "text": "la honte",
+      "en": "shame",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plaisir",
+      "text": "le plaisir",
+      "en": "pleasure",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.crainte",
+      "text": "la crainte",
+      "en": "fear, dread (formal)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ravi",
+      "text": "ravi",
+      "en": "delighted",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.etonne",
+      "text": "étonné",
+      "en": "astonished",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.emu",
+      "text": "ému",
+      "en": "moved (emotionally)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.enthousiaste",
+      "text": "enthousiaste",
+      "en": "enthusiastic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.reconnaissant",
+      "text": "reconnaissant",
+      "en": "grateful",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.touche",
+      "text": "touché",
+      "en": "touched (by a gesture)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.malheureux",
+      "text": "malheureux",
+      "en": "unhappy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.deprime",
+      "text": "déprimé",
+      "en": "depressed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.furieux",
+      "text": "furieux",
+      "en": "furious",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.enerve",
+      "text": "énervé",
+      "en": "irritated, wound up",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.effraye",
+      "text": "effrayé",
+      "en": "frightened",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vexe",
+      "text": "vexé",
+      "en": "offended, hurt",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.quelle_bonne_nouvelle",
+      "text": "quelle bonne nouvelle !",
+      "en": "what good news!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.c_est_dommage",
+      "text": "c'est dommage",
+      "en": "it's a pity",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tant_mieux",
+      "text": "tant mieux",
+      "en": "so much the better",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tant_pis",
+      "text": "tant pis",
+      "en": "too bad, never mind",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.quelle_horreur",
+      "text": "quelle horreur !",
+      "en": "how awful!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ca_alors",
+      "text": "ça alors !",
+      "en": "well I never!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.sans_blague",
+      "text": "sans blague ?",
+      "en": "no kidding?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.je_n_en_reviens_pas",
+      "text": "je n'en reviens pas",
+      "en": "I can't get over it",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ce_n_est_pas_possible",
+      "text": "ce n'est pas possible !",
+      "en": "that can't be true!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ca_m_est_egal",
+      "text": "ça m'est égal",
+      "en": "I don't mind, it's all the same to me",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.j_en_ai_marre",
+      "text": "j'en ai marre",
+      "en": "I'm fed up",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.quel_soulagement",
+      "text": "quel soulagement !",
+      "en": "what a relief!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_rejouir",
+      "text": "se réjouir",
+      "en": "to be delighted, to rejoice",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.craindre",
+      "text": "craindre",
+      "en": "to fear",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.decevoir",
+      "text": "décevoir",
+      "en": "to disappoint",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.surprendre",
+      "text": "surprendre",
+      "en": "to surprise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_etonner",
+      "text": "s'étonner",
+      "en": "to be surprised",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.avoir_honte",
+      "text": "avoir honte",
+      "en": "to be ashamed",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.desirer",
+      "text": "désirer",
+      "en": "to wish for, to desire",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.accepter",
+      "text": "accepter",
+      "en": "to accept, to agree",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.refuser",
+      "text": "refuser",
+      "en": "to refuse",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.permettre",
+      "text": "permettre",
+      "en": "to allow",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.interdire",
+      "text": "interdire",
+      "en": "to forbid",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tenir_a",
+      "text": "tenir à",
+      "en": "to be keen on, to insist on",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_excuser",
+      "text": "s'excuser",
+      "en": "to apologize",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.excuses",
+      "text": "les excuses",
+      "en": "apology (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.faute",
+      "text": "la faute",
+      "en": "fault",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.c_est_de_ma_faute",
+      "text": "c'est de ma faute",
+      "en": "it's my fault",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_tort",
+      "text": "avoir tort",
+      "en": "to be wrong",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_raison",
+      "text": "avoir raison",
+      "en": "to be right",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.consoler",
+      "text": "consoler",
+      "en": "to comfort",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rassurer",
+      "text": "rassurer",
+      "en": "to reassure",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.encourager",
+      "text": "encourager",
+      "en": "to encourage",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.soutenir",
+      "text": "soutenir",
+      "en": "to support",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.soutien",
+      "text": "le soutien",
+      "en": "support",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.compter_sur",
+      "text": "compter sur",
+      "en": "to count on",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ne_t_inquiete_pas",
+      "text": "ne t'inquiète pas",
+      "en": "don't worry",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ca_va_aller",
+      "text": "ça va aller",
+      "en": "it'll be okay",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.courage",
+      "text": "courage !",
+      "en": "hang in there!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.je_suis_la_pour_toi",
+      "text": "je suis là pour toi",
+      "en": "I'm here for you",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_confier",
+      "text": "se confier",
+      "en": "to confide",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.calmer",
+      "text": "calmer",
+      "en": "to calm (someone)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.chagrin",
+      "text": "le chagrin",
+      "en": "grief, sorrow",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.larme",
+      "text": "la larme",
+      "en": "tear (from crying)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.souffrir",
+      "text": "souffrir",
+      "en": "to suffer",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.moral",
+      "text": "le moral",
+      "en": "morale, spirits",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avoir_le_moral",
+      "text": "avoir le moral",
+      "en": "to be in good spirits",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.solitude",
+      "text": "la solitude",
+      "en": "loneliness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.paniquer",
+      "text": "paniquer",
+      "en": "to panic",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.trembler",
+      "text": "trembler",
+      "en": "to tremble",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.faire_peur",
+      "text": "faire peur",
+      "en": "to frighten",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.effrayant",
+      "text": "effrayant",
+      "en": "frightening",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.terrifie",
+      "text": "terrifié",
+      "en": "terrified",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.panique",
+      "text": "la panique",
+      "en": "panic",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.surprenant",
+      "text": "surprenant",
+      "en": "surprising",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.etonnant",
+      "text": "étonnant",
+      "en": "astonishing",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.inattendu",
+      "text": "inattendu",
+      "en": "unexpected",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.decevant",
+      "text": "décevant",
+      "en": "disappointing",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.choque",
+      "text": "choqué",
+      "en": "shocked",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bouleverse",
+      "text": "bouleversé",
+      "en": "deeply upset, shattered",
+      "pos": "adjective"
+    }
+  ]
+}

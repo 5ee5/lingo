@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-06",
+  "lang": "es",
+  "level": "A2",
+  "index": 18,
+  "title": "When I was a child",
+  "topic": "Childhood memories, school days, games and toys, how things used to be",
+  "grammar": [
+    "Regular imperfect: -ar → jugaba, jugabas; -er/-ir → comía, vivíamos",
+    "Irregular imperfects: ser (era), ir (iba), ver (veía)",
+    "Imperfect for habits and descriptions in the past: De niño vivía en Puebla",
+    "soler + infinitive and frequency in the past: solía, todos los veranos, antes"
+  ],
+  "words": [
+    {
+      "id": "es.infancia",
+      "text": "la infancia",
+      "en": "childhood",
+      "pos": "noun"
+    },
+    {
+      "id": "es.de_nino",
+      "text": "de niño",
+      "en": "as a child",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.juguete",
+      "text": "el juguete",
+      "en": "toy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.muneca",
+      "text": "la muñeca",
+      "en": "doll",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pelota",
+      "text": "la pelota",
+      "en": "ball",
+      "pos": "noun"
+    },
+    {
+      "id": "es.soler",
+      "text": "soler",
+      "en": "to usually do, to be in the habit of",
+      "pos": "verb"
+    },
+    {
+      "id": "es.antes",
+      "text": "antes",
+      "en": "before, in the past",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.cuando_era_nino",
+      "text": "cuando era niño",
+      "en": "when I was a child",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.de_pequeno",
+      "text": "de pequeño",
+      "en": "when I was little",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mientras",
+      "text": "mientras",
+      "en": "while",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.todos_los_veranos",
+      "text": "todos los veranos",
+      "en": "every summer",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cada_ano",
+      "text": "cada año",
+      "en": "every year",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_menudo",
+      "text": "a menudo",
+      "en": "often",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.casi_siempre",
+      "text": "casi siempre",
+      "en": "almost always",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.casi_nunca",
+      "text": "casi nunca",
+      "en": "hardly ever",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.de_vez_en_cuando",
+      "text": "de vez en cuando",
+      "en": "from time to time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ya_no",
+      "text": "ya no",
+      "en": "no longer, not anymore",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.todavia",
+      "text": "todavía",
+      "en": "still",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.primaria",
+      "text": "la primaria",
+      "en": "elementary school",
+      "pos": "noun"
+    },
+    {
+      "id": "es.secundaria",
+      "text": "la secundaria",
+      "en": "middle school",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maestro",
+      "text": "el maestro",
+      "en": "teacher (male, school)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maestra",
+      "text": "la maestra",
+      "en": "teacher (female, school)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.salon",
+      "text": "el salón",
+      "en": "classroom",
+      "pos": "noun"
+    },
+    {
+      "id": "es.recreo",
+      "text": "el recreo",
+      "en": "recess",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuaderno",
+      "text": "el cuaderno",
+      "en": "notebook",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lapiz",
+      "text": "el lápiz",
+      "en": "pencil",
+      "pos": "noun"
+    },
+    {
+      "id": "es.uniforme",
+      "text": "el uniforme",
+      "en": "uniform",
+      "pos": "noun"
+    },
+    {
+      "id": "es.examen",
+      "text": "el examen",
+      "en": "exam, test",
+      "pos": "noun"
+    },
+    {
+      "id": "es.materia",
+      "text": "la materia",
+      "en": "school subject",
+      "pos": "noun"
+    },
+    {
+      "id": "es.clase",
+      "text": "la clase",
+      "en": "class, lesson",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dibujar",
+      "text": "dibujar",
+      "en": "to draw",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pintar",
+      "text": "pintar",
+      "en": "to paint",
+      "pos": "verb"
+    },
+    {
+      "id": "es.saltar",
+      "text": "saltar",
+      "en": "to jump",
+      "pos": "verb"
+    },
+    {
+      "id": "es.esconderse",
+      "text": "esconderse",
+      "en": "to hide",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pelearse",
+      "text": "pelearse",
+      "en": "to fight, to argue",
+      "pos": "verb"
+    },
+    {
+      "id": "es.compartir",
+      "text": "compartir",
+      "en": "to share",
+      "pos": "verb"
+    },
+    {
+      "id": "es.escondidas",
+      "text": "las escondidas",
+      "en": "hide-and-seek",
+      "pos": "noun"
+    },
+    {
+      "id": "es.canica",
+      "text": "la canica",
+      "en": "marble (toy)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.columpio",
+      "text": "el columpio",
+      "en": "swing",
+      "pos": "noun"
+    },
+    {
+      "id": "es.resbaladilla",
+      "text": "la resbaladilla",
+      "en": "slide (playground)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.trompo",
+      "text": "el trompo",
+      "en": "spinning top",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuerda",
+      "text": "la cuerda",
+      "en": "jump rope, rope",
+      "pos": "noun"
+    },
+    {
+      "id": "es.muneco",
+      "text": "el muñeco",
+      "en": "doll, action figure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.peluche",
+      "text": "el peluche",
+      "en": "stuffed animal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rompecabezas",
+      "text": "el rompecabezas",
+      "en": "puzzle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.juego_de_mesa",
+      "text": "el juego de mesa",
+      "en": "board game",
+      "pos": "noun"
+    },
+    {
+      "id": "es.papalote",
+      "text": "el papalote",
+      "en": "kite",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caricaturas",
+      "text": "las caricaturas",
+      "en": "cartoons",
+      "pos": "noun"
+    },
+    {
+      "id": "es.recordar",
+      "text": "recordar",
+      "en": "to remember",
+      "pos": "verb"
+    },
+    {
+      "id": "es.acordarse_de",
+      "text": "acordarse de",
+      "en": "to remember (something)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.extranar",
+      "text": "extrañar",
+      "en": "to miss (someone, something)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.crecer",
+      "text": "crecer",
+      "en": "to grow up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.nacer",
+      "text": "nacer",
+      "en": "to be born",
+      "pos": "verb"
+    },
+    {
+      "id": "es.portarse_bien",
+      "text": "portarse bien",
+      "en": "to behave well",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.travieso",
+      "text": "travieso",
+      "en": "naughty, mischievous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.obediente",
+      "text": "obediente",
+      "en": "obedient",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.feliz",
+      "text": "feliz",
+      "en": "happy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.consentido",
+      "text": "consentido",
+      "en": "spoiled",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.miedoso",
+      "text": "miedoso",
+      "en": "fearful, easily scared",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.curioso",
+      "text": "curioso",
+      "en": "curious",
+      "pos": "adjective"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-03",
+  "lang": "fr",
+  "level": "A1",
+  "index": 3,
+  "title": "Numbers and personal details",
+  "topic": "Age, phone numbers, addresses, email, spelling your name, filling in a simple form",
+  "grammar": [
+    "Numbers 0 to 69",
+    "Saying your age with avoir: j'ai trente ans",
+    "Yes/no questions with intonation and est-ce que: Tu parles anglais ? / Est-ce que tu habites ici ?",
+    "Quel/quelle for questions: Quel est ton numéro ? Quelle est ton adresse ?"
+  ],
+  "words": [
+    {
+      "id": "fr.zero",
+      "text": "zéro",
+      "en": "zero",
+      "pos": "number"
+    },
+    {
+      "id": "fr.un",
+      "text": "un",
+      "en": "one (number)",
+      "pos": "number"
+    },
+    {
+      "id": "fr.deux",
+      "text": "deux",
+      "en": "two",
+      "pos": "number"
+    },
+    {
+      "id": "fr.trois",
+      "text": "trois",
+      "en": "three",
+      "pos": "number"
+    },
+    {
+      "id": "fr.quatre",
+      "text": "quatre",
+      "en": "four",
+      "pos": "number"
+    },
+    {
+      "id": "fr.cinq",
+      "text": "cinq",
+      "en": "five",
+      "pos": "number"
+    },
+    {
+      "id": "fr.six",
+      "text": "six",
+      "en": "six",
+      "pos": "number"
+    },
+    {
+      "id": "fr.sept",
+      "text": "sept",
+      "en": "seven",
+      "pos": "number"
+    },
+    {
+      "id": "fr.huit",
+      "text": "huit",
+      "en": "eight",
+      "pos": "number"
+    },
+    {
+      "id": "fr.neuf",
+      "text": "neuf",
+      "en": "nine",
+      "pos": "number"
+    },
+    {
+      "id": "fr.dix",
+      "text": "dix",
+      "en": "ten",
+      "pos": "number"
+    },
+    {
+      "id": "fr.vingt",
+      "text": "vingt",
+      "en": "twenty",
+      "pos": "number"
+    },
+    {
+      "id": "fr.trente",
+      "text": "trente",
+      "en": "thirty",
+      "pos": "number"
+    },
+    {
+      "id": "fr.quarante",
+      "text": "quarante",
+      "en": "forty",
+      "pos": "number"
+    },
+    {
+      "id": "fr.cinquante",
+      "text": "cinquante",
+      "en": "fifty",
+      "pos": "number"
+    },
+    {
+      "id": "fr.soixante",
+      "text": "soixante",
+      "en": "sixty",
+      "pos": "number"
+    },
+    {
+      "id": "fr.age",
+      "text": "l'âge",
+      "en": "age (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.an",
+      "text": "l'an",
+      "en": "year (as in years old) (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.numero",
+      "text": "le numéro",
+      "en": "number (phone, house)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.numero_de_telephone",
+      "text": "le numéro de téléphone",
+      "en": "phone number",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.adresse",
+      "text": "l'adresse",
+      "en": "address (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rue",
+      "text": "la rue",
+      "en": "street",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ville",
+      "text": "la ville",
+      "en": "city, town",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.habiter",
+      "text": "habiter",
+      "en": "to live (somewhere)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.e_mail",
+      "text": "l'e-mail",
+      "en": "email (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.arobase",
+      "text": "l'arobase",
+      "en": "at sign @ (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.point",
+      "text": "le point",
+      "en": "dot, full stop",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.epeler",
+      "text": "épeler",
+      "en": "to spell",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.nom",
+      "text": "le nom",
+      "en": "name, surname",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nom_de_famille",
+      "text": "le nom de famille",
+      "en": "family name, surname",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.quel",
+      "text": "quel",
+      "en": "which, what (in questions)",
+      "pos": "determiner"
+    },
+    {
+      "id": "fr.est_ce_que",
+      "text": "est-ce que",
+      "en": "question marker (is it that…)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.parler",
+      "text": "parler",
+      "en": "to speak",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.anglais",
+      "text": "anglais",
+      "en": "English (language, adjective)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.francais",
+      "text": "français",
+      "en": "French (language, adjective)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ici",
+      "text": "ici",
+      "en": "here",
+      "pos": "adverb"
+    }
+  ]
+}

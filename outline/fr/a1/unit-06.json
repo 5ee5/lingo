@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-06",
+  "lang": "fr",
+  "level": "A1",
+  "index": 6,
+  "title": "At the café",
+  "topic": "Food and drinks, breakfast, ordering in a café or restaurant, likes and dislikes about food",
+  "grammar": [
+    "Partitive articles: du pain, de la confiture, de l'eau",
+    "Negation with de: je ne mange pas de viande",
+    "Polite requests with vouloir: je voudrais un café, vous voulez du sucre ?",
+    "Present tense of manger, boire and vouloir"
+  ],
+  "words": [
+    {
+      "id": "fr.manger",
+      "text": "manger",
+      "en": "to eat",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.boire",
+      "text": "boire",
+      "en": "to drink",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.vouloir",
+      "text": "vouloir",
+      "en": "to want",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.cafe",
+      "text": "le café",
+      "en": "coffee; café",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.the",
+      "text": "le thé",
+      "en": "tea",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.eau",
+      "text": "l'eau",
+      "en": "water (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pain",
+      "text": "le pain",
+      "en": "bread",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.beurre",
+      "text": "le beurre",
+      "en": "butter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.confiture",
+      "text": "la confiture",
+      "en": "jam",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lait",
+      "text": "le lait",
+      "en": "milk",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sucre",
+      "text": "le sucre",
+      "en": "sugar",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.croissant",
+      "text": "le croissant",
+      "en": "croissant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jus_d_orange",
+      "text": "le jus d'orange",
+      "en": "orange juice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chocolat_chaud",
+      "text": "le chocolat chaud",
+      "en": "hot chocolate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vin",
+      "text": "le vin",
+      "en": "wine",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.biere",
+      "text": "la bière",
+      "en": "beer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.verre",
+      "text": "le verre",
+      "en": "glass",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tasse",
+      "text": "la tasse",
+      "en": "cup",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.viande",
+      "text": "la viande",
+      "en": "meat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poisson",
+      "text": "le poisson",
+      "en": "fish",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poulet",
+      "text": "le poulet",
+      "en": "chicken",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fromage",
+      "text": "le fromage",
+      "en": "cheese",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salade",
+      "text": "la salade",
+      "en": "salad; lettuce",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.frites",
+      "text": "les frites",
+      "en": "fries, chips (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fruit",
+      "text": "le fruit",
+      "en": "fruit",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pomme",
+      "text": "la pomme",
+      "en": "apple",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.uf",
+      "text": "l'œuf",
+      "en": "egg (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gateau",
+      "text": "le gâteau",
+      "en": "cake",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.soupe",
+      "text": "la soupe",
+      "en": "soup",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.legumes",
+      "text": "les légumes",
+      "en": "vegetables (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aimer",
+      "text": "aimer",
+      "en": "to like, to love",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.adorer",
+      "text": "adorer",
+      "en": "to love, to adore",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.detester",
+      "text": "détester",
+      "en": "to hate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.preferer",
+      "text": "préférer",
+      "en": "to prefer",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bon",
+      "text": "bon",
+      "en": "good",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.delicieux",
+      "text": "délicieux",
+      "en": "delicious",
+      "pos": "adjective"
+    }
+  ]
+}

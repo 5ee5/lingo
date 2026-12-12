@@ -1,0 +1,377 @@
+{
+  "id": "fr-a2-03",
+  "lang": "fr",
+  "level": "A2",
+  "index": 15,
+  "title": "What happened?",
+  "topic": "Telling a story, recounting an incident or a trip, unexpected events, describing the setting of past events",
+  "grammar": [
+    "Passé composé vs imparfait: il pleuvait quand je suis sorti",
+    "Reflexive verbs in the passé composé: je me suis levé, elle s'est habillée",
+    "Past participle agreement with être: elles sont arrivées",
+    "Pendant for duration: j'ai dormi pendant deux heures",
+    "Sequencing a story: d'abord, ensuite, puis, enfin, tout à coup"
+  ],
+  "words": [
+    {
+      "id": "fr.raconter",
+      "text": "raconter",
+      "en": "to tell (a story)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.histoire",
+      "text": "l'histoire",
+      "en": "story (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_passer",
+      "text": "se passer",
+      "en": "to happen",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.qu_est_ce_qui_s_est_passe",
+      "text": "qu'est-ce qui s'est passé ?",
+      "en": "what happened?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.moment",
+      "text": "le moment",
+      "en": "moment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aventure",
+      "text": "l'aventure",
+      "en": "adventure (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tout_a_coup",
+      "text": "tout à coup",
+      "en": "suddenly, all of a sudden",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.soudain",
+      "text": "soudain",
+      "en": "suddenly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.pendant",
+      "text": "pendant",
+      "en": "during, for (duration)",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.finalement",
+      "text": "finalement",
+      "en": "in the end, finally",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.a_ce_moment_la",
+      "text": "à ce moment-là",
+      "en": "at that moment",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.au_debut",
+      "text": "au début",
+      "en": "at the beginning",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.veille",
+      "text": "la veille",
+      "en": "the day before",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lendemain",
+      "text": "le lendemain",
+      "en": "the next day",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plus_tard",
+      "text": "plus tard",
+      "en": "later",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tot",
+      "text": "tôt",
+      "en": "early",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.tard",
+      "text": "tard",
+      "en": "late",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.deja",
+      "text": "déjà",
+      "en": "already",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.avoir_peur",
+      "text": "avoir peur",
+      "en": "to be afraid",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.surpris",
+      "text": "surpris",
+      "en": "surprised",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.content",
+      "text": "content",
+      "en": "happy, pleased",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.inquiet",
+      "text": "inquiet",
+      "en": "worried",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.en_colere",
+      "text": "en colère",
+      "en": "angry",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.soulage",
+      "text": "soulagé",
+      "en": "relieved",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.perdre",
+      "text": "perdre",
+      "en": "to lose",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.trouver",
+      "text": "trouver",
+      "en": "to find",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tomber",
+      "text": "tomber",
+      "en": "to fall",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.voler",
+      "text": "voler",
+      "en": "to steal",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.voleur",
+      "text": "le voleur",
+      "en": "thief",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.policier",
+      "text": "le policier",
+      "en": "police officer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_endormir",
+      "text": "s'endormir",
+      "en": "to fall asleep",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_depecher",
+      "text": "se dépêcher",
+      "en": "to hurry",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_tromper",
+      "text": "se tromper",
+      "en": "to make a mistake",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_arreter",
+      "text": "s'arrêter",
+      "en": "to stop (oneself)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_rendre_compte",
+      "text": "se rendre compte",
+      "en": "to realize",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.s_amuser",
+      "text": "s'amuser",
+      "en": "to have fun",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.billet",
+      "text": "le billet",
+      "en": "ticket",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vol",
+      "text": "le vol",
+      "en": "flight",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.retard",
+      "text": "le retard",
+      "en": "delay",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.en_retard",
+      "text": "en retard",
+      "en": "late (not on time)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_l_heure",
+      "text": "à l'heure",
+      "en": "on time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.rater",
+      "text": "rater",
+      "en": "to miss (a train, bus)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.paysage",
+      "text": "le paysage",
+      "en": "landscape, scenery",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.randonnee",
+      "text": "la randonnée",
+      "en": "hike",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.camping",
+      "text": "le camping",
+      "en": "campsite, camping",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tente",
+      "text": "la tente",
+      "en": "tent",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.touriste",
+      "text": "le touriste",
+      "en": "tourist",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carte_postale",
+      "text": "la carte postale",
+      "en": "postcard",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ciel",
+      "text": "le ciel",
+      "en": "sky",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lumiere",
+      "text": "la lumière",
+      "en": "light (noun)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sombre",
+      "text": "sombre",
+      "en": "dark",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bruit",
+      "text": "le bruit",
+      "en": "noise",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.foule",
+      "text": "la foule",
+      "en": "crowd",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vide",
+      "text": "vide",
+      "en": "empty",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.panne",
+      "text": "la panne",
+      "en": "breakdown",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tomber_en_panne",
+      "text": "tomber en panne",
+      "en": "to break down",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.orage",
+      "text": "l'orage",
+      "en": "thunderstorm (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tempete",
+      "text": "la tempête",
+      "en": "storm",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.embouteillage",
+      "text": "l'embouteillage",
+      "en": "traffic jam (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.brouillard",
+      "text": "le brouillard",
+      "en": "fog",
+      "pos": "noun"
+    }
+  ]
+}

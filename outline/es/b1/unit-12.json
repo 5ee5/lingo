@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-12",
+  "lang": "es",
+  "level": "B1",
+  "index": 38,
+  "title": "Science and technology",
+  "topic": "Inventions and discoveries, innovation, artificial intelligence, the future of technology, health science, space",
+  "grammar": [
+    "Future perfect: habrá + participle: Para 2050 habremos llegado a Marte",
+    "Present perfect subjunctive: Espero que hayas guardado el archivo; no creo que lo hayan inventado",
+    "Conditions with subjunctive: a menos que, con tal de que, sin que, en caso de que",
+    "Passive and impersonal se with inventions: se inventó, se usa, fue diseñado por"
+  ],
+  "words": [
+    {
+      "id": "es.ciencia",
+      "text": "la ciencia",
+      "en": "science",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inventor",
+      "text": "el inventor",
+      "en": "inventor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maquina",
+      "text": "la máquina",
+      "en": "machine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aparato",
+      "text": "el aparato",
+      "en": "device, appliance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rueda",
+      "text": "la rueda",
+      "en": "wheel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.imprenta",
+      "text": "la imprenta",
+      "en": "printing press",
+      "pos": "noun"
+    },
+    {
+      "id": "es.innovacion",
+      "text": "la innovación",
+      "en": "innovation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.innovador",
+      "text": "innovador",
+      "en": "innovative",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.avance",
+      "text": "el avance",
+      "en": "advance, breakthrough",
+      "pos": "noun"
+    },
+    {
+      "id": "es.avanzar",
+      "text": "avanzar",
+      "en": "to advance, to make progress",
+      "pos": "verb"
+    },
+    {
+      "id": "es.desarrollo",
+      "text": "el desarrollo",
+      "en": "development",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desarrollar",
+      "text": "desarrollar",
+      "en": "to develop",
+      "pos": "verb"
+    },
+    {
+      "id": "es.experimento",
+      "text": "el experimento",
+      "en": "experiment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.experimentar",
+      "text": "experimentar",
+      "en": "to experiment",
+      "pos": "verb"
+    },
+    {
+      "id": "es.disenar",
+      "text": "diseñar",
+      "en": "to design",
+      "pos": "verb"
+    },
+    {
+      "id": "es.diseno",
+      "text": "el diseño",
+      "en": "design",
+      "pos": "noun"
+    },
+    {
+      "id": "es.crear",
+      "text": "crear",
+      "en": "to create",
+      "pos": "verb"
+    },
+    {
+      "id": "es.patente",
+      "text": "la patente",
+      "en": "patent",
+      "pos": "noun"
+    },
+    {
+      "id": "es.brujula",
+      "text": "la brújula",
+      "en": "compass",
+      "pos": "noun"
+    },
+    {
+      "id": "es.polvora",
+      "text": "la pólvora",
+      "en": "gunpowder",
+      "pos": "noun"
+    },
+    {
+      "id": "es.microscopio",
+      "text": "el microscopio",
+      "en": "microscope",
+      "pos": "noun"
+    },
+    {
+      "id": "es.telescopio",
+      "text": "el telescopio",
+      "en": "telescope",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maquina_de_vapor",
+      "text": "la máquina de vapor",
+      "en": "steam engine",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.telefono_inteligente",
+      "text": "el teléfono inteligente",
+      "en": "smartphone",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.inteligencia_artificial",
+      "text": "la inteligencia artificial",
+      "en": "artificial intelligence",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.algoritmo",
+      "text": "el algoritmo",
+      "en": "algorithm",
+      "pos": "noun"
+    },
+    {
+      "id": "es.datos",
+      "text": "los datos",
+      "en": "data",
+      "pos": "noun"
+    },
+    {
+      "id": "es.programar",
+      "text": "programar",
+      "en": "to program (code)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.automatico",
+      "text": "automático",
+      "en": "automatic",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.automatizacion",
+      "text": "la automatización",
+      "en": "automation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.usuario",
+      "text": "el usuario",
+      "en": "user",
+      "pos": "noun"
+    },
+    {
+      "id": "es.realidad_virtual",
+      "text": "la realidad virtual",
+      "en": "virtual reality",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.asistente_virtual",
+      "text": "el asistente virtual",
+      "en": "virtual assistant",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.digital",
+      "text": "digital",
+      "en": "digital",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.privacidad",
+      "text": "la privacidad",
+      "en": "privacy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dispositivo",
+      "text": "el dispositivo",
+      "en": "device (electronic)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dron",
+      "text": "el dron",
+      "en": "drone",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carro_electrico",
+      "text": "el carro eléctrico",
+      "en": "electric car",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.impresora_3d",
+      "text": "la impresora 3D",
+      "en": "3D printer",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sensor",
+      "text": "el sensor",
+      "en": "sensor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inalambrico",
+      "text": "inalámbrico",
+      "en": "wireless",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.reemplazar",
+      "text": "reemplazar",
+      "en": "to replace",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ventaja",
+      "text": "la ventaja",
+      "en": "advantage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desventaja",
+      "text": "la desventaja",
+      "en": "disadvantage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.util",
+      "text": "útil",
+      "en": "useful",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.inutil",
+      "text": "inútil",
+      "en": "useless",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.eficiente",
+      "text": "eficiente",
+      "en": "efficient",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.amenaza",
+      "text": "la amenaza",
+      "en": "threat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vacuna",
+      "text": "la vacuna",
+      "en": "vaccine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vacunar",
+      "text": "vacunar",
+      "en": "to vaccinate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.enfermedad",
+      "text": "la enfermedad",
+      "en": "disease, illness",
+      "pos": "noun"
+    },
+    {
+      "id": "es.curar",
+      "text": "curar",
+      "en": "to cure",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cura",
+      "text": "la cura",
+      "en": "cure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tratamiento",
+      "text": "el tratamiento",
+      "en": "treatment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bacteria",
+      "text": "la bacteria",
+      "en": "bacterium, bacteria",
+      "pos": "noun"
+    },
+    {
+      "id": "es.celula",
+      "text": "la célula",
+      "en": "cell (biology)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gen",
+      "text": "el gen",
+      "en": "gene",
+      "pos": "noun"
+    },
+    {
+      "id": "es.adn",
+      "text": "el ADN",
+      "en": "DNA",
+      "pos": "noun"
+    },
+    {
+      "id": "es.penicilina",
+      "text": "la penicilina",
+      "en": "penicillin",
+      "pos": "noun"
+    },
+    {
+      "id": "es.antibiotico",
+      "text": "el antibiótico",
+      "en": "antibiotic",
+      "pos": "noun"
+    },
+    {
+      "id": "es.trasplante",
+      "text": "el trasplante",
+      "en": "transplant",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cirugia",
+      "text": "la cirugía",
+      "en": "surgery",
+      "pos": "noun"
+    },
+    {
+      "id": "es.organo",
+      "text": "el órgano",
+      "en": "organ (body)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.esperanza_de_vida",
+      "text": "la esperanza de vida",
+      "en": "life expectancy",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ensayo_clinico",
+      "text": "el ensayo clínico",
+      "en": "clinical trial",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cerebro",
+      "text": "el cerebro",
+      "en": "brain",
+      "pos": "noun"
+    },
+    {
+      "id": "es.espacio",
+      "text": "el espacio",
+      "en": "outer space",
+      "pos": "noun"
+    },
+    {
+      "id": "es.universo",
+      "text": "el universo",
+      "en": "universe",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estrella",
+      "text": "la estrella",
+      "en": "star",
+      "pos": "noun"
+    },
+    {
+      "id": "es.luna",
+      "text": "la luna",
+      "en": "moon",
+      "pos": "noun"
+    },
+    {
+      "id": "es.astronauta",
+      "text": "el astronauta",
+      "en": "astronaut",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nave_espacial",
+      "text": "la nave espacial",
+      "en": "spaceship",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cohete",
+      "text": "el cohete",
+      "en": "rocket",
+      "pos": "noun"
+    },
+    {
+      "id": "es.satelite",
+      "text": "el satélite",
+      "en": "satellite",
+      "pos": "noun"
+    },
+    {
+      "id": "es.orbita",
+      "text": "la órbita",
+      "en": "orbit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.marte",
+      "text": "Marte",
+      "en": "Mars",
+      "pos": "noun"
+    },
+    {
+      "id": "es.galaxia",
+      "text": "la galaxia",
+      "en": "galaxy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.explorar",
+      "text": "explorar",
+      "en": "to explore",
+      "pos": "verb"
+    }
+  ]
+}

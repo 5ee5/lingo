@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-07",
+  "lang": "fr",
+  "level": "B1",
+  "index": 33,
+  "title": "In the news",
+  "topic": "News and current events, newspapers, TV and radio, headlines, describing incidents and their causes",
+  "grammar": [
+    "The passive voice in the present and passé composé: le musée est fermé, le voleur a été arrêté",
+    "Par vs de in the passive: écrit par un journaliste, aimé de tous",
+    "Alternatives to the passive with on and se: on a construit un pont, ça se vend bien",
+    "Indefinite pronouns: quelqu'un, quelque chose, chacun, plusieurs, certains"
+  ],
+  "words": [
+    {
+      "id": "fr.journal",
+      "text": "le journal",
+      "en": "newspaper",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.actualite",
+      "text": "l'actualité",
+      "en": "current events, the news (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.journal_televise",
+      "text": "le journal télévisé",
+      "en": "TV news bulletin",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.radio",
+      "text": "la radio",
+      "en": "radio",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.presse",
+      "text": "la presse",
+      "en": "the press",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.magazine",
+      "text": "le magazine",
+      "en": "magazine",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.article",
+      "text": "l'article",
+      "en": "article (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.une",
+      "text": "la une",
+      "en": "front page",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gros_titre",
+      "text": "le gros titre",
+      "en": "headline",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.emission",
+      "text": "l'émission",
+      "en": "programme, show (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chaine",
+      "text": "la chaîne",
+      "en": "TV channel",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reportage",
+      "text": "le reportage",
+      "en": "news report",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.presentateur",
+      "text": "le présentateur",
+      "en": "newsreader, presenter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lecteur",
+      "text": "le lecteur",
+      "en": "reader",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.auditeur",
+      "text": "l'auditeur",
+      "en": "listener (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.telespectateur",
+      "text": "le téléspectateur",
+      "en": "TV viewer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.envoye_special",
+      "text": "l'envoyé spécial",
+      "en": "special correspondent (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.temoin",
+      "text": "le témoin",
+      "en": "witness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meteo",
+      "text": "la météo",
+      "en": "weather forecast",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.en_direct",
+      "text": "en direct",
+      "en": "live (on air)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.publicite",
+      "text": "la publicité",
+      "en": "advertising, advert",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sondage",
+      "text": "le sondage",
+      "en": "opinion poll",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fausse_nouvelle",
+      "text": "la fausse nouvelle",
+      "en": "fake news",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fait_divers",
+      "text": "le fait divers",
+      "en": "news item, minor incident",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.annoncer",
+      "text": "annoncer",
+      "en": "to announce",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.diffuser",
+      "text": "diffuser",
+      "en": "to broadcast",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.interview",
+      "text": "l'interview",
+      "en": "interview (in the media) (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_abonner_a",
+      "text": "s'abonner à",
+      "en": "to subscribe to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.abonnement",
+      "text": "l'abonnement",
+      "en": "subscription (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.hebdomadaire",
+      "text": "l'hebdomadaire",
+      "en": "weekly magazine (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chacun",
+      "text": "chacun",
+      "en": "each one, everyone",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.plusieurs",
+      "text": "plusieurs",
+      "en": "several",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.certains",
+      "text": "certains",
+      "en": "some, certain people",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.quelque_part",
+      "text": "quelque part",
+      "en": "somewhere",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.n_importe_quoi",
+      "text": "n'importe quoi",
+      "en": "anything, nonsense",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.d_autres",
+      "text": "d'autres",
+      "en": "others",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.incendie",
+      "text": "l'incendie",
+      "en": "fire (blaze) (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.explosion",
+      "text": "l'explosion",
+      "en": "explosion (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.inondation",
+      "text": "l'inondation",
+      "en": "flood (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cambriolage",
+      "text": "le cambriolage",
+      "en": "burglary",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.agression",
+      "text": "l'agression",
+      "en": "assault, mugging (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.catastrophe",
+      "text": "la catastrophe",
+      "en": "disaster",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.detruire",
+      "text": "détruire",
+      "en": "to destroy",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.evacuer",
+      "text": "évacuer",
+      "en": "to evacuate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.sauver",
+      "text": "sauver",
+      "en": "to save, to rescue",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.endommager",
+      "text": "endommager",
+      "en": "to damage",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bruler",
+      "text": "brûler",
+      "en": "to burn",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.eclater",
+      "text": "éclater",
+      "en": "to break out, to burst",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pompier",
+      "text": "le pompier",
+      "en": "firefighter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.victime",
+      "text": "la victime",
+      "en": "victim",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.suspect",
+      "text": "le suspect",
+      "en": "suspect",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.secours",
+      "text": "les secours",
+      "en": "emergency services (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enquete",
+      "text": "l'enquête",
+      "en": "investigation (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.police",
+      "text": "la police",
+      "en": "police",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enqueter",
+      "text": "enquêter",
+      "en": "to investigate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.interroger",
+      "text": "interroger",
+      "en": "to question, to interrogate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tribunal",
+      "text": "le tribunal",
+      "en": "court",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.proces",
+      "text": "le procès",
+      "en": "trial",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.condamner",
+      "text": "condamner",
+      "en": "to sentence, to convict",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.prison",
+      "text": "la prison",
+      "en": "prison",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cause",
+      "text": "la cause",
+      "en": "cause",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.consequence",
+      "text": "la conséquence",
+      "en": "consequence",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.a_cause_de",
+      "text": "à cause de",
+      "en": "because of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.grace_a",
+      "text": "grâce à",
+      "en": "thanks to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.provoquer",
+      "text": "provoquer",
+      "en": "to cause, to provoke",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.entrainer",
+      "text": "entraîner",
+      "en": "to lead to, to result in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.avoir_lieu",
+      "text": "avoir lieu",
+      "en": "to take place",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_produire",
+      "text": "se produire",
+      "en": "to happen, to occur",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.declarer",
+      "text": "déclarer",
+      "en": "to declare, to state",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.confirmer",
+      "text": "confirmer",
+      "en": "to confirm",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.source",
+      "text": "la source",
+      "en": "source (of information)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rumeur",
+      "text": "la rumeur",
+      "en": "rumour",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gouvernement",
+      "text": "le gouvernement",
+      "en": "government",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.president",
+      "text": "le président",
+      "en": "president",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ministre",
+      "text": "le ministre",
+      "en": "minister",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.election",
+      "text": "l'élection",
+      "en": "election (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.voter",
+      "text": "voter",
+      "en": "to vote",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.greve",
+      "text": "la grève",
+      "en": "strike",
+      "pos": "noun"
+    }
+  ]
+}

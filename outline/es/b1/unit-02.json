@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-02",
+  "lang": "es",
+  "level": "B1",
+  "index": 28,
+  "title": "Friends and relationships",
+  "topic": "Friendship, love and dating, emotions, arguments and making up, keeping in touch",
+  "grammar": [
+    "Emotions + que + subjunctive: Me alegra que vengas; me preocupa que no llame",
+    "ojalá (que) + present subjunctive: Ojalá que todo salga bien",
+    "Reciprocal verbs with se / nos: Nos conocimos en la prepa; se quieren mucho",
+    "Pronominal emotion verbs: enojarse, preocuparse, enamorarse de, llevarse bien con"
+  ],
+  "words": [
+    {
+      "id": "es.amistad",
+      "text": "la amistad",
+      "en": "friendship",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mejor_amigo",
+      "text": "el mejor amigo",
+      "en": "best friend (male)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mejor_amiga",
+      "text": "la mejor amiga",
+      "en": "best friend (female)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.conocido",
+      "text": "el conocido",
+      "en": "acquaintance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.llevarse_bien_con",
+      "text": "llevarse bien con",
+      "en": "to get along well with",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.llevarse_mal_con",
+      "text": "llevarse mal con",
+      "en": "to not get along with",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.confianza",
+      "text": "la confianza",
+      "en": "trust",
+      "pos": "noun"
+    },
+    {
+      "id": "es.confiar_en",
+      "text": "confiar en",
+      "en": "to trust",
+      "pos": "verb"
+    },
+    {
+      "id": "es.apoyar",
+      "text": "apoyar",
+      "en": "to support",
+      "pos": "verb"
+    },
+    {
+      "id": "es.apoyo",
+      "text": "el apoyo",
+      "en": "support",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contar_con",
+      "text": "contar con",
+      "en": "to count on",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.respetar",
+      "text": "respetar",
+      "en": "to respect",
+      "pos": "verb"
+    },
+    {
+      "id": "es.amor",
+      "text": "el amor",
+      "en": "love",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pareja",
+      "text": "la pareja",
+      "en": "couple; partner",
+      "pos": "noun"
+    },
+    {
+      "id": "es.relacion",
+      "text": "la relación",
+      "en": "relationship",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enamorarse_de",
+      "text": "enamorarse de",
+      "en": "to fall in love with",
+      "pos": "verb"
+    },
+    {
+      "id": "es.enamorado",
+      "text": "enamorado",
+      "en": "in love",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.amar",
+      "text": "amar",
+      "en": "to love (deeply)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.abrazo",
+      "text": "el abrazo",
+      "en": "hug",
+      "pos": "noun"
+    },
+    {
+      "id": "es.abrazar",
+      "text": "abrazar",
+      "en": "to hug",
+      "pos": "verb"
+    },
+    {
+      "id": "es.beso",
+      "text": "el beso",
+      "en": "kiss",
+      "pos": "noun"
+    },
+    {
+      "id": "es.besar",
+      "text": "besar",
+      "en": "to kiss",
+      "pos": "verb"
+    },
+    {
+      "id": "es.carino",
+      "text": "el cariño",
+      "en": "affection",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tomarse_de_la_mano",
+      "text": "tomarse de la mano",
+      "en": "to hold hands",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.salir_con",
+      "text": "salir con",
+      "en": "to go out with, to date",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ligar",
+      "text": "ligar",
+      "en": "to hook up, to pick up (someone)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.coquetear",
+      "text": "coquetear",
+      "en": "to flirt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.soltero",
+      "text": "soltero",
+      "en": "single (not in a relationship)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.noviazgo",
+      "text": "el noviazgo",
+      "en": "dating relationship, courtship",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ex",
+      "text": "el ex",
+      "en": "ex (former partner)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.matrimonio",
+      "text": "el matrimonio",
+      "en": "marriage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comprometido",
+      "text": "comprometido",
+      "en": "engaged",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.comprometerse",
+      "text": "comprometerse",
+      "en": "to get engaged",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pedir_matrimonio",
+      "text": "pedir matrimonio",
+      "en": "to propose (marriage)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.vivir_juntos",
+      "text": "vivir juntos",
+      "en": "to live together",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.compromiso",
+      "text": "el compromiso",
+      "en": "engagement; commitment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ojala",
+      "text": "ojalá",
+      "en": "I hope, let's hope",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.alegria",
+      "text": "la alegría",
+      "en": "joy, happiness",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tristeza",
+      "text": "la tristeza",
+      "en": "sadness",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enojo",
+      "text": "el enojo",
+      "en": "anger",
+      "pos": "noun"
+    },
+    {
+      "id": "es.celos",
+      "text": "los celos",
+      "en": "jealousy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sentimiento",
+      "text": "el sentimiento",
+      "en": "feeling",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alegrarse_de",
+      "text": "alegrarse de",
+      "en": "to be glad about",
+      "pos": "verb"
+    },
+    {
+      "id": "es.enojarse_con",
+      "text": "enojarse con",
+      "en": "to get angry with",
+      "pos": "verb"
+    },
+    {
+      "id": "es.preocuparse_por",
+      "text": "preocuparse por",
+      "en": "to worry about",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sentir",
+      "text": "sentir",
+      "en": "to feel (something); to be sorry",
+      "pos": "verb"
+    },
+    {
+      "id": "es.celoso",
+      "text": "celoso",
+      "en": "jealous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.orgulloso",
+      "text": "orgulloso",
+      "en": "proud",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.alegrar",
+      "text": "alegrar",
+      "en": "to make happy",
+      "pos": "verb"
+    },
+    {
+      "id": "es.preocupar",
+      "text": "preocupar",
+      "en": "to worry (someone)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.dar_gusto",
+      "text": "dar gusto",
+      "en": "to be glad, to be pleased (it pleases me)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dar_pena",
+      "text": "dar pena",
+      "en": "to feel embarrassed; to feel sorry (it embarrasses me)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dar_coraje",
+      "text": "dar coraje",
+      "en": "to make angry (it makes me mad)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.soledad",
+      "text": "la soledad",
+      "en": "loneliness",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pelea",
+      "text": "la pelea",
+      "en": "fight, argument",
+      "pos": "noun"
+    },
+    {
+      "id": "es.discutir",
+      "text": "discutir",
+      "en": "to argue",
+      "pos": "verb"
+    },
+    {
+      "id": "es.discusion",
+      "text": "la discusión",
+      "en": "argument, discussion",
+      "pos": "noun"
+    },
+    {
+      "id": "es.malentendido",
+      "text": "el malentendido",
+      "en": "misunderstanding",
+      "pos": "noun"
+    },
+    {
+      "id": "es.culpa",
+      "text": "la culpa",
+      "en": "blame, fault",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tener_la_culpa",
+      "text": "tener la culpa",
+      "en": "to be someone's fault",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mentir",
+      "text": "mentir",
+      "en": "to lie",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mentira",
+      "text": "la mentira",
+      "en": "lie",
+      "pos": "noun"
+    },
+    {
+      "id": "es.traicionar",
+      "text": "traicionar",
+      "en": "to betray",
+      "pos": "verb"
+    },
+    {
+      "id": "es.decepcionar",
+      "text": "decepcionar",
+      "en": "to disappoint",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ofender",
+      "text": "ofender",
+      "en": "to offend",
+      "pos": "verb"
+    },
+    {
+      "id": "es.chisme",
+      "text": "el chisme",
+      "en": "gossip",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pedir_perdon",
+      "text": "pedir perdón",
+      "en": "to apologize, to ask forgiveness",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.perdonar",
+      "text": "perdonar",
+      "en": "to forgive",
+      "pos": "verb"
+    },
+    {
+      "id": "es.disculparse",
+      "text": "disculparse",
+      "en": "to apologize",
+      "pos": "verb"
+    },
+    {
+      "id": "es.disculpa",
+      "text": "la disculpa",
+      "en": "apology",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hacer_las_paces",
+      "text": "hacer las paces",
+      "en": "to make up, to make peace",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.reconciliarse",
+      "text": "reconciliarse",
+      "en": "to get back together, to reconcile",
+      "pos": "verb"
+    },
+    {
+      "id": "es.romper_con",
+      "text": "romper con",
+      "en": "to break up with",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.separarse",
+      "text": "separarse",
+      "en": "to separate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.divorciarse",
+      "text": "divorciarse",
+      "en": "to get divorced",
+      "pos": "verb"
+    },
+    {
+      "id": "es.divorcio",
+      "text": "el divorcio",
+      "en": "divorce",
+      "pos": "noun"
+    },
+    {
+      "id": "es.superar",
+      "text": "superar",
+      "en": "to get over",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aguantar",
+      "text": "aguantar",
+      "en": "to put up with, to stand",
+      "pos": "verb"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-05",
+  "lang": "es",
+  "level": "A2",
+  "index": 17,
+  "title": "What are they like?",
+  "topic": "Personality and appearance, comparing people, family and friends, describing character",
+  "grammar": [
+    "ser vs. estar: es simpático (character) vs. está contento (state)",
+    "Comparatives: más / menos + adjective + que; tan + adjective + como",
+    "Irregular comparatives: mejor, peor, mayor, menor",
+    "Superlatives: el más alto de la familia, la menos seria"
+  ],
+  "words": [
+    {
+      "id": "es.mas",
+      "text": "más",
+      "en": "more",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.menos",
+      "text": "menos",
+      "en": "less, fewer",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.que",
+      "text": "que",
+      "en": "than (in comparisons)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.tan",
+      "text": "tan",
+      "en": "as, so (tan… como = as… as)",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.como",
+      "text": "como",
+      "en": "as, like (tan… como = as… as)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.menor",
+      "text": "menor",
+      "en": "younger",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.gordo",
+      "text": "gordo",
+      "en": "fat (adjective)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.delgado",
+      "text": "delgado",
+      "en": "thin, slim",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.guapo",
+      "text": "guapo",
+      "en": "good-looking, handsome",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.feo",
+      "text": "feo",
+      "en": "ugly",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.viejo",
+      "text": "viejo",
+      "en": "old",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.fuerte",
+      "text": "fuerte",
+      "en": "strong",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.pelo",
+      "text": "el pelo",
+      "en": "hair",
+      "pos": "noun"
+    },
+    {
+      "id": "es.largo",
+      "text": "largo",
+      "en": "long",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.corto",
+      "text": "corto",
+      "en": "short (length, not height)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.rubio",
+      "text": "rubio",
+      "en": "blond",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.moreno",
+      "text": "moreno",
+      "en": "dark-haired, dark-skinned",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.castano",
+      "text": "castaño",
+      "en": "brown (hair)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.rizado",
+      "text": "rizado",
+      "en": "curly",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.lacio",
+      "text": "lacio",
+      "en": "straight (hair)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.barba",
+      "text": "la barba",
+      "en": "beard",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bigote",
+      "text": "el bigote",
+      "en": "mustache",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lentes",
+      "text": "los lentes",
+      "en": "glasses",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cara",
+      "text": "la cara",
+      "en": "face",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caracter",
+      "text": "el carácter",
+      "en": "character, temperament",
+      "pos": "noun"
+    },
+    {
+      "id": "es.personalidad",
+      "text": "la personalidad",
+      "en": "personality",
+      "pos": "noun"
+    },
+    {
+      "id": "es.amable",
+      "text": "amable",
+      "en": "kind, friendly",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.antipatico",
+      "text": "antipático",
+      "en": "unfriendly, unpleasant",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.inteligente",
+      "text": "inteligente",
+      "en": "intelligent",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tonto",
+      "text": "tonto",
+      "en": "silly, stupid",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.trabajador",
+      "text": "trabajador",
+      "en": "hard-working",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.flojo",
+      "text": "flojo",
+      "en": "lazy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.serio",
+      "text": "serio",
+      "en": "serious",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.responsable",
+      "text": "responsable",
+      "en": "responsible",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ordenado",
+      "text": "ordenado",
+      "en": "tidy, organized",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.desordenado",
+      "text": "desordenado",
+      "en": "messy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.timido",
+      "text": "tímido",
+      "en": "shy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.extrovertido",
+      "text": "extrovertido",
+      "en": "outgoing",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.callado",
+      "text": "callado",
+      "en": "quiet (person)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.platicador",
+      "text": "platicador",
+      "en": "chatty, talkative",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.alegre",
+      "text": "alegre",
+      "en": "cheerful (by nature)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.chistoso",
+      "text": "chistoso",
+      "en": "funny",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.generoso",
+      "text": "generoso",
+      "en": "generous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.egoista",
+      "text": "egoísta",
+      "en": "selfish",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.honesto",
+      "text": "honesto",
+      "en": "honest",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.carinoso",
+      "text": "cariñoso",
+      "en": "affectionate",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.educado",
+      "text": "educado",
+      "en": "polite, well-mannered",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.grosero",
+      "text": "grosero",
+      "en": "rude",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.persona",
+      "text": "la persona",
+      "en": "person",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gente",
+      "text": "la gente",
+      "en": "people",
+      "pos": "noun"
+    },
+    {
+      "id": "es.novio",
+      "text": "el novio",
+      "en": "boyfriend",
+      "pos": "noun"
+    },
+    {
+      "id": "es.novia",
+      "text": "la novia",
+      "en": "girlfriend",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vecino",
+      "text": "el vecino",
+      "en": "neighbor (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vecina",
+      "text": "la vecina",
+      "en": "neighbor (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.companero",
+      "text": "el compañero",
+      "en": "classmate, coworker (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.companera",
+      "text": "la compañera",
+      "en": "classmate, coworker (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sobrino",
+      "text": "el sobrino",
+      "en": "nephew",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sobrina",
+      "text": "la sobrina",
+      "en": "niece",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nieto",
+      "text": "el nieto",
+      "en": "grandson",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nieta",
+      "text": "la nieta",
+      "en": "granddaughter",
+      "pos": "noun"
+    }
+  ]
+}

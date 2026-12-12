@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-07",
+  "lang": "es",
+  "level": "A2",
+  "index": 19,
+  "title": "What happened?",
+  "topic": "Telling anecdotes and stories, accidents and surprises, narrating past events in sequence",
+  "grammar": [
+    "Preterite vs. imperfect: background (imperfect) and events (preterite): Llovía cuando salí",
+    "Past progressive estar (imperfect) + gerund: Estaba cocinando cuando sonó el teléfono",
+    "Story connectors: de repente, entonces, mientras, al final, después de + infinitive",
+    "Interrupted actions with cuando and mientras"
+  ],
+  "words": [
+    {
+      "id": "es.de_repente",
+      "text": "de repente",
+      "en": "suddenly",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.despues_de",
+      "text": "después de",
+      "en": "after (+ verb)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.antes_de",
+      "text": "antes de",
+      "en": "before (+ verb)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.al_principio",
+      "text": "al principio",
+      "en": "at first",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.por_fin",
+      "text": "por fin",
+      "en": "finally, at last",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mas_tarde",
+      "text": "más tarde",
+      "en": "later",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.pasar",
+      "text": "pasar",
+      "en": "to happen",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ocurrir",
+      "text": "ocurrir",
+      "en": "to occur",
+      "pos": "verb"
+    },
+    {
+      "id": "es.contar",
+      "text": "contar",
+      "en": "to tell (a story)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.historia",
+      "text": "la historia",
+      "en": "story",
+      "pos": "noun"
+    },
+    {
+      "id": "es.anecdota",
+      "text": "la anécdota",
+      "en": "anecdote",
+      "pos": "noun"
+    },
+    {
+      "id": "es.que_paso",
+      "text": "¿qué pasó?",
+      "en": "what happened?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sorpresa",
+      "text": "la sorpresa",
+      "en": "surprise",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sorprender",
+      "text": "sorprender",
+      "en": "to surprise",
+      "pos": "verb"
+    },
+    {
+      "id": "es.asustarse",
+      "text": "asustarse",
+      "en": "to get scared",
+      "pos": "verb"
+    },
+    {
+      "id": "es.susto",
+      "text": "el susto",
+      "en": "fright, scare",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gritar",
+      "text": "gritar",
+      "en": "to shout, to scream",
+      "pos": "verb"
+    },
+    {
+      "id": "es.que_susto",
+      "text": "¡qué susto!",
+      "en": "what a scare!",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.asustado",
+      "text": "asustado",
+      "en": "scared",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.sorprendido",
+      "text": "sorprendido",
+      "en": "surprised",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.enojado",
+      "text": "enojado",
+      "en": "angry",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.avergonzado",
+      "text": "avergonzado",
+      "en": "embarrassed",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.emocionado",
+      "text": "emocionado",
+      "en": "excited",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tener_miedo",
+      "text": "tener miedo",
+      "en": "to be afraid",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.accidente",
+      "text": "el accidente",
+      "en": "accident",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caerse",
+      "text": "caerse",
+      "en": "to fall down",
+      "pos": "verb"
+    },
+    {
+      "id": "es.romperse",
+      "text": "romperse",
+      "en": "to break (one's arm, etc.)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.chocar",
+      "text": "chocar",
+      "en": "to crash, to collide",
+      "pos": "verb"
+    },
+    {
+      "id": "es.lastimarse",
+      "text": "lastimarse",
+      "en": "to hurt oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "es.herida",
+      "text": "la herida",
+      "en": "wound, injury",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ambulancia",
+      "text": "la ambulancia",
+      "en": "ambulance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.policia",
+      "text": "la policía",
+      "en": "police",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bombero",
+      "text": "el bombero",
+      "en": "firefighter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.incendio",
+      "text": "el incendio",
+      "en": "fire (blaze)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ayudar",
+      "text": "ayudar",
+      "en": "to help",
+      "pos": "verb"
+    },
+    {
+      "id": "es.emergencia",
+      "text": "la emergencia",
+      "en": "emergency",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sonar",
+      "text": "sonar",
+      "en": "to ring, to sound",
+      "pos": "verb"
+    },
+    {
+      "id": "es.timbre",
+      "text": "el timbre",
+      "en": "doorbell",
+      "pos": "noun"
+    },
+    {
+      "id": "es.luz",
+      "text": "la luz",
+      "en": "light",
+      "pos": "noun"
+    },
+    {
+      "id": "es.apagar",
+      "text": "apagar",
+      "en": "to turn off",
+      "pos": "verb"
+    },
+    {
+      "id": "es.prender",
+      "text": "prender",
+      "en": "to turn on",
+      "pos": "verb"
+    },
+    {
+      "id": "es.encontrar",
+      "text": "encontrar",
+      "en": "to find",
+      "pos": "verb"
+    },
+    {
+      "id": "es.robar",
+      "text": "robar",
+      "en": "to steal, to rob",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ladron",
+      "text": "el ladrón",
+      "en": "thief",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cartera",
+      "text": "la cartera",
+      "en": "wallet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bolsillo",
+      "text": "el bolsillo",
+      "en": "pocket",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dejar",
+      "text": "dejar",
+      "en": "to leave (something somewhere)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.darse_cuenta_de",
+      "text": "darse cuenta de",
+      "en": "to realize",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.oscuro",
+      "text": "oscuro",
+      "en": "dark",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ruido",
+      "text": "el ruido",
+      "en": "noise",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tormenta",
+      "text": "la tormenta",
+      "en": "storm",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mojarse",
+      "text": "mojarse",
+      "en": "to get wet",
+      "pos": "verb"
+    },
+    {
+      "id": "es.resbalarse",
+      "text": "resbalarse",
+      "en": "to slip",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hielo",
+      "text": "el hielo",
+      "en": "ice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tirar",
+      "text": "tirar",
+      "en": "to drop, to throw",
+      "pos": "verb"
+    },
+    {
+      "id": "es.quemarse",
+      "text": "quemarse",
+      "en": "to burn oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cortarse",
+      "text": "cortarse",
+      "en": "to cut oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tropezar",
+      "text": "tropezar",
+      "en": "to trip",
+      "pos": "verb"
+    },
+    {
+      "id": "es.golpearse",
+      "text": "golpearse",
+      "en": "to bump oneself, to hit oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sangre",
+      "text": "la sangre",
+      "en": "blood",
+      "pos": "noun"
+    }
+  ]
+}

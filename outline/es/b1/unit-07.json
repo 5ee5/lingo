@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-07",
+  "lang": "es",
+  "level": "B1",
+  "index": 33,
+  "title": "What would you do?",
+  "topic": "Hypothetical situations, moral dilemmas, dream lives, winning the lottery, imagining alternatives",
+  "grammar": [
+    "Conditional, regular and irregular: viajaría, tendría, haría, podría, diría",
+    "Imperfect subjunctive from the preterite stem: hablaran → hablara, tuviera, fuera, pudiera",
+    "Hypothetical conditions: si + imperfect subjunctive + conditional: Si ganara la lotería, dejaría mi trabajo",
+    "Giving advice: yo que tú / yo en tu lugar + conditional"
+  ],
+  "words": [
+    {
+      "id": "es.loteria",
+      "text": "la lotería",
+      "en": "lottery",
+      "pos": "noun"
+    },
+    {
+      "id": "es.premio",
+      "text": "el premio",
+      "en": "prize",
+      "pos": "noun"
+    },
+    {
+      "id": "es.suerte",
+      "text": "la suerte",
+      "en": "luck",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tener_suerte",
+      "text": "tener suerte",
+      "en": "to be lucky",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.millonario",
+      "text": "el millonario",
+      "en": "millionaire",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fortuna",
+      "text": "la fortuna",
+      "en": "fortune (wealth)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mansion",
+      "text": "la mansión",
+      "en": "mansion",
+      "pos": "noun"
+    },
+    {
+      "id": "es.yate",
+      "text": "el yate",
+      "en": "yacht",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lujo",
+      "text": "el lujo",
+      "en": "luxury",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lujoso",
+      "text": "lujoso",
+      "en": "luxurious",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.dar_la_vuelta_al_mundo",
+      "text": "dar la vuelta al mundo",
+      "en": "to go around the world",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.recorrer",
+      "text": "recorrer",
+      "en": "to travel around, to tour",
+      "pos": "verb"
+    },
+    {
+      "id": "es.yo_que_tu",
+      "text": "yo que tú",
+      "en": "if I were you",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.yo_en_tu_lugar",
+      "text": "yo en tu lugar",
+      "en": "in your place, if I were you",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.que_harias",
+      "text": "¿qué harías?",
+      "en": "what would you do?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.depende",
+      "text": "depende",
+      "en": "it depends",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.en_ese_caso",
+      "text": "en ese caso",
+      "en": "in that case",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.depender_de",
+      "text": "depender de",
+      "en": "to depend on",
+      "pos": "verb"
+    },
+    {
+      "id": "es.imaginarse",
+      "text": "imaginarse",
+      "en": "to imagine",
+      "pos": "verb"
+    },
+    {
+      "id": "es.suponer",
+      "text": "suponer",
+      "en": "to suppose",
+      "pos": "verb"
+    },
+    {
+      "id": "es.posibilidad",
+      "text": "la posibilidad",
+      "en": "possibility",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alternativa",
+      "text": "la alternativa",
+      "en": "alternative",
+      "pos": "noun"
+    },
+    {
+      "id": "es.opcion",
+      "text": "la opción",
+      "en": "option",
+      "pos": "noun"
+    },
+    {
+      "id": "es.elegir",
+      "text": "elegir",
+      "en": "to choose",
+      "pos": "verb"
+    },
+    {
+      "id": "es.volar",
+      "text": "volar",
+      "en": "to fly",
+      "pos": "verb"
+    },
+    {
+      "id": "es.invisible",
+      "text": "invisible",
+      "en": "invisible",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.superpoder",
+      "text": "el superpoder",
+      "en": "superpower",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maquina_del_tiempo",
+      "text": "la máquina del tiempo",
+      "en": "time machine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.leer_la_mente",
+      "text": "leer la mente",
+      "en": "to read minds",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.inmortal",
+      "text": "inmortal",
+      "en": "immortal",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ideal",
+      "text": "ideal",
+      "en": "ideal",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.perfecto",
+      "text": "perfecto",
+      "en": "perfect",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.fantasia",
+      "text": "la fantasía",
+      "en": "fantasy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.realidad",
+      "text": "la realidad",
+      "en": "reality",
+      "pos": "noun"
+    },
+    {
+      "id": "es.en_realidad",
+      "text": "en realidad",
+      "en": "actually, in fact",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.realista",
+      "text": "realista",
+      "en": "realistic",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.arriesgarse",
+      "text": "arriesgarse",
+      "en": "to take a risk",
+      "pos": "verb"
+    },
+    {
+      "id": "es.riesgo",
+      "text": "el riesgo",
+      "en": "risk",
+      "pos": "noun"
+    },
+    {
+      "id": "es.atreverse_a",
+      "text": "atreverse a",
+      "en": "to dare to",
+      "pos": "verb"
+    },
+    {
+      "id": "es.valiente",
+      "text": "valiente",
+      "en": "brave",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.cobarde",
+      "text": "cobarde",
+      "en": "cowardly",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.aventura",
+      "text": "la aventura",
+      "en": "adventure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cambiar_de_vida",
+      "text": "cambiar de vida",
+      "en": "to change one's life",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.empezar_de_cero",
+      "text": "empezar de cero",
+      "en": "to start from scratch",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.isla_desierta",
+      "text": "la isla desierta",
+      "en": "desert island",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sobrevivir",
+      "text": "sobrevivir",
+      "en": "to survive",
+      "pos": "verb"
+    },
+    {
+      "id": "es.libertad",
+      "text": "la libertad",
+      "en": "freedom",
+      "pos": "noun"
+    },
+    {
+      "id": "es.irse_a_vivir",
+      "text": "irse a vivir",
+      "en": "to go and live (somewhere)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.donar",
+      "text": "donar",
+      "en": "to donate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.donacion",
+      "text": "la donación",
+      "en": "donation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caridad",
+      "text": "la caridad",
+      "en": "charity",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fundacion",
+      "text": "la fundación",
+      "en": "foundation (charity)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.repartir",
+      "text": "repartir",
+      "en": "to share out, to hand out",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pobre",
+      "text": "pobre",
+      "en": "poor",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.heredar",
+      "text": "heredar",
+      "en": "to inherit",
+      "pos": "verb"
+    },
+    {
+      "id": "es.herencia",
+      "text": "la herencia",
+      "en": "inheritance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.capricho",
+      "text": "el capricho",
+      "en": "whim, treat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mantener",
+      "text": "mantener",
+      "en": "to support (financially)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.riqueza",
+      "text": "la riqueza",
+      "en": "wealth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pobreza",
+      "text": "la pobreza",
+      "en": "poverty",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dilema",
+      "text": "el dilema",
+      "en": "dilemma",
+      "pos": "noun"
+    },
+    {
+      "id": "es.etica",
+      "text": "la ética",
+      "en": "ethics",
+      "pos": "noun"
+    },
+    {
+      "id": "es.correcto",
+      "text": "correcto",
+      "en": "right, correct",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.incorrecto",
+      "text": "incorrecto",
+      "en": "wrong, incorrect",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.justo",
+      "text": "justo",
+      "en": "fair, just",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.injusto",
+      "text": "injusto",
+      "en": "unfair",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.favor",
+      "text": "el favor",
+      "en": "favor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hacer_un_favor",
+      "text": "hacer un favor",
+      "en": "to do a favor",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.prometer",
+      "text": "prometer",
+      "en": "to promise",
+      "pos": "verb"
+    },
+    {
+      "id": "es.promesa",
+      "text": "la promesa",
+      "en": "promise",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fingir",
+      "text": "fingir",
+      "en": "to pretend",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ocultar",
+      "text": "ocultar",
+      "en": "to hide (something)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.denunciar",
+      "text": "denunciar",
+      "en": "to report (to the police)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.callarse",
+      "text": "callarse",
+      "en": "to keep quiet",
+      "pos": "verb"
+    },
+    {
+      "id": "es.guardar_un_secreto",
+      "text": "guardar un secreto",
+      "en": "to keep a secret",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.secreto",
+      "text": "el secreto",
+      "en": "secret",
+      "pos": "noun"
+    },
+    {
+      "id": "es.conciencia",
+      "text": "la conciencia",
+      "en": "conscience",
+      "pos": "noun"
+    },
+    {
+      "id": "es.confesar",
+      "text": "confesar",
+      "en": "to confess",
+      "pos": "verb"
+    }
+  ]
+}

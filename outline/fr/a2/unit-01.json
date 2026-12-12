@@ -1,0 +1,377 @@
+{
+  "id": "fr-a2-01",
+  "lang": "fr",
+  "level": "A2",
+  "index": 13,
+  "title": "How are you feeling?",
+  "topic": "Parts of the body, aches and illnesses, at the doctor's and the pharmacy, giving health advice",
+  "grammar": [
+    "Avoir mal à: j'ai mal à la tête, elle a mal aux dents",
+    "Il faut + infinitive: il faut boire de l'eau",
+    "Imperative of reflexive verbs: reposez-vous, ne te lève pas",
+    "Depuis + present tense: je suis malade depuis lundi",
+    "Negation ne... plus: je ne fume plus"
+  ],
+  "words": [
+    {
+      "id": "fr.tete",
+      "text": "la tête",
+      "en": "head",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nez",
+      "text": "le nez",
+      "en": "nose",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bouche",
+      "text": "la bouche",
+      "en": "mouth",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.oreille",
+      "text": "l'oreille",
+      "en": "ear (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dent",
+      "text": "la dent",
+      "en": "tooth",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.corps",
+      "text": "le corps",
+      "en": "body",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bras",
+      "text": "le bras",
+      "en": "arm",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.main",
+      "text": "la main",
+      "en": "hand",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jambe",
+      "text": "la jambe",
+      "en": "leg",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pied",
+      "text": "le pied",
+      "en": "foot",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dos",
+      "text": "le dos",
+      "en": "back (of the body)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ventre",
+      "text": "le ventre",
+      "en": "stomach, belly",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gorge",
+      "text": "la gorge",
+      "en": "throat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cou",
+      "text": "le cou",
+      "en": "neck",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.doigt",
+      "text": "le doigt",
+      "en": "finger",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.genou",
+      "text": "le genou",
+      "en": "knee",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.epaule",
+      "text": "l'épaule",
+      "en": "shoulder (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avoir_mal_a",
+      "text": "avoir mal à",
+      "en": "to have a pain in, to hurt",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.malade",
+      "text": "malade",
+      "en": "ill, sick",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.fievre",
+      "text": "la fièvre",
+      "en": "fever, temperature",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rhume",
+      "text": "le rhume",
+      "en": "cold (illness)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.grippe",
+      "text": "la grippe",
+      "en": "flu",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.toux",
+      "text": "la toux",
+      "en": "cough",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tousser",
+      "text": "tousser",
+      "en": "to cough",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.eternuer",
+      "text": "éternuer",
+      "en": "to sneeze",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.fatigue",
+      "text": "fatigué",
+      "en": "tired",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.se_sentir",
+      "text": "se sentir",
+      "en": "to feel (well, ill)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.douleur",
+      "text": "la douleur",
+      "en": "pain",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.guerir",
+      "text": "guérir",
+      "en": "to get better, to cure",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.sante",
+      "text": "la santé",
+      "en": "health",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rendez_vous",
+      "text": "le rendez-vous",
+      "en": "appointment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.patient",
+      "text": "le patient",
+      "en": "patient",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ordonnance",
+      "text": "l'ordonnance",
+      "en": "prescription (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.examiner",
+      "text": "examiner",
+      "en": "to examine",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.hopital",
+      "text": "l'hôpital",
+      "en": "hospital (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.medicament",
+      "text": "le médicament",
+      "en": "medicine, drug",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pharmacien",
+      "text": "le pharmacien",
+      "en": "pharmacist",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.comprime",
+      "text": "le comprimé",
+      "en": "tablet, pill",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sirop",
+      "text": "le sirop",
+      "en": "cough syrup, syrup",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.creme",
+      "text": "la crème",
+      "en": "cream, ointment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pansement",
+      "text": "le pansement",
+      "en": "plaster, bandage",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_reposer",
+      "text": "se reposer",
+      "en": "to rest",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_soigner",
+      "text": "se soigner",
+      "en": "to look after oneself, to get treatment",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_inquieter",
+      "text": "s'inquiéter",
+      "en": "to worry",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_blesser",
+      "text": "se blesser",
+      "en": "to hurt oneself, to get injured",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_casser",
+      "text": "se casser",
+      "en": "to break (a bone)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_brosser",
+      "text": "se brosser",
+      "en": "to brush (one's teeth, hair)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.il_faut",
+      "text": "il faut",
+      "en": "it is necessary, you must",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.eviter",
+      "text": "éviter",
+      "en": "to avoid",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.arreter_de",
+      "text": "arrêter de",
+      "en": "to stop (doing)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.fumer",
+      "text": "fumer",
+      "en": "to smoke",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.conseil",
+      "text": "le conseil",
+      "en": "piece of advice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.conseiller",
+      "text": "conseiller",
+      "en": "to advise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.depuis",
+      "text": "depuis",
+      "en": "since, for (time)",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.ne_plus",
+      "text": "ne... plus",
+      "en": "no longer, not any more",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.aller_mieux",
+      "text": "aller mieux",
+      "en": "to feel better",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.grave",
+      "text": "grave",
+      "en": "serious (illness)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.en_bonne_sante",
+      "text": "en bonne santé",
+      "en": "healthy, in good health",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_forme",
+      "text": "en forme",
+      "en": "fit, in good shape",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.accident",
+      "text": "l'accident",
+      "en": "accident (m)",
+      "pos": "noun"
+    }
+  ]
+}

@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-06",
+  "lang": "fr",
+  "level": "A2",
+  "index": 18,
+  "title": "Keeping in touch",
+  "topic": "Phone calls, messages, emails, letters and social media, keeping in contact with friends and family",
+  "grammar": [
+    "Indirect object pronouns: me, te, lui, nous, vous, leur: je lui téléphone",
+    "Verbs with à + person: parler à, écrire à, répondre à, envoyer à",
+    "Stressed pronouns after prepositions: avec moi, chez toi, pour elle",
+    "Present tense of dire, écrire, lire and envoyer"
+  ],
+  "words": [
+    {
+      "id": "fr.portable",
+      "text": "le portable",
+      "en": "mobile phone",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.telephoner",
+      "text": "téléphoner",
+      "en": "to phone",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.appeler",
+      "text": "appeler",
+      "en": "to call",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.allo",
+      "text": "allô",
+      "en": "hello (on the phone)",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.appel",
+      "text": "l'appel",
+      "en": "call (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.raccrocher",
+      "text": "raccrocher",
+      "en": "to hang up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.message",
+      "text": "le message",
+      "en": "message",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.texto",
+      "text": "le texto",
+      "en": "text message",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.envoyer",
+      "text": "envoyer",
+      "en": "to send",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.recevoir",
+      "text": "recevoir",
+      "en": "to receive",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.repondre",
+      "text": "répondre",
+      "en": "to answer, to reply",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reponse",
+      "text": "la réponse",
+      "en": "answer, reply",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.moi",
+      "text": "moi",
+      "en": "me (after a preposition)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.toi",
+      "text": "toi",
+      "en": "you (informal, after a preposition)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.eux",
+      "text": "eux",
+      "en": "them (masc., after a preposition)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.avec",
+      "text": "avec",
+      "en": "with",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.pour",
+      "text": "pour",
+      "en": "for",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.chez",
+      "text": "chez",
+      "en": "at the home of",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.lui",
+      "text": "lui",
+      "en": "to him, to her",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.leur",
+      "text": "leur",
+      "en": "to them",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.dire",
+      "text": "dire",
+      "en": "to say, to tell",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.demander",
+      "text": "demander",
+      "en": "to ask",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.expliquer",
+      "text": "expliquer",
+      "en": "to explain",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.montrer",
+      "text": "montrer",
+      "en": "to show",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.lettre",
+      "text": "la lettre",
+      "en": "letter (mail)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enveloppe",
+      "text": "l'enveloppe",
+      "en": "envelope (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.timbre",
+      "text": "le timbre",
+      "en": "stamp",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.boite_aux_lettres",
+      "text": "la boîte aux lettres",
+      "en": "letterbox, postbox",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.facteur",
+      "text": "le facteur",
+      "en": "postman",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.colis",
+      "text": "le colis",
+      "en": "parcel",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nouvelles",
+      "text": "les nouvelles",
+      "en": "news (about someone)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.donner_des_nouvelles",
+      "text": "donner des nouvelles",
+      "en": "to give news, to keep someone posted",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.prendre_des_nouvelles",
+      "text": "prendre des nouvelles",
+      "en": "to ask how someone is doing",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.garder_le_contact",
+      "text": "garder le contact",
+      "en": "to keep in touch",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.manquer",
+      "text": "manquer",
+      "en": "to be missed (tu me manques: I miss you)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_revoir",
+      "text": "se revoir",
+      "en": "to see each other again",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.repondeur",
+      "text": "le répondeur",
+      "en": "answering machine, voicemail",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.laisser_un_message",
+      "text": "laisser un message",
+      "en": "to leave a message",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.rappeler",
+      "text": "rappeler",
+      "en": "to call back",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.occupe",
+      "text": "occupé",
+      "en": "busy, engaged",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sonner",
+      "text": "sonner",
+      "en": "to ring",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.decrocher",
+      "text": "décrocher",
+      "en": "to pick up (the phone)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reseaux_sociaux",
+      "text": "les réseaux sociaux",
+      "en": "social media",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.partager",
+      "text": "partager",
+      "en": "to share",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.publier",
+      "text": "publier",
+      "en": "to post, to publish",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.commentaire",
+      "text": "le commentaire",
+      "en": "comment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.video",
+      "text": "la vidéo",
+      "en": "video",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.compte",
+      "text": "le compte",
+      "en": "account",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.courriel",
+      "text": "le courriel",
+      "en": "email (formal word)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.piece_jointe",
+      "text": "la pièce jointe",
+      "en": "attachment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.objet",
+      "text": "l'objet",
+      "en": "subject (of an email) (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mot_de_passe",
+      "text": "le mot de passe",
+      "en": "password",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.clavier",
+      "text": "le clavier",
+      "en": "keyboard",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ecran",
+      "text": "l'écran",
+      "en": "screen (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.appel_video",
+      "text": "l'appel vidéo",
+      "en": "video call (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.connexion",
+      "text": "la connexion",
+      "en": "connection",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chargeur",
+      "text": "le chargeur",
+      "en": "charger",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.batterie",
+      "text": "la batterie",
+      "en": "battery",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.couper",
+      "text": "couper",
+      "en": "to cut off",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reseau",
+      "text": "le réseau",
+      "en": "network, signal",
+      "pos": "noun"
+    }
+  ]
+}

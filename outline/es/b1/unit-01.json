@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-01",
+  "lang": "es",
+  "level": "B1",
+  "index": 27,
+  "title": "Healthy living",
+  "topic": "Healthy habits, diet and exercise, stress and sleep, wellbeing, advice from doctors and friends",
+  "grammar": [
+    "Present subjunctive of regular verbs: hable, coma, viva",
+    "recomendar / aconsejar / sugerir que + subjunctive: Te recomiendo que duermas más",
+    "Irregular subjunctives: sea, vaya, haya, esté, sepa, dé; and yo-stem verbs: tenga, haga, salga",
+    "Stem-changing verbs in the subjunctive: pierda, duerma, pida"
+  ],
+  "words": [
+    {
+      "id": "es.habito",
+      "text": "el hábito",
+      "en": "habit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.saludable",
+      "text": "saludable",
+      "en": "healthy (food, habits)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.dieta",
+      "text": "la dieta",
+      "en": "diet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ejercicio",
+      "text": "el ejercicio",
+      "en": "exercise",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hacer_ejercicio",
+      "text": "hacer ejercicio",
+      "en": "to exercise, to work out",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.bienestar",
+      "text": "el bienestar",
+      "en": "wellbeing",
+      "pos": "noun"
+    },
+    {
+      "id": "es.recomendar",
+      "text": "recomendar",
+      "en": "to recommend",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aconsejar",
+      "text": "aconsejar",
+      "en": "to advise",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sugerir",
+      "text": "sugerir",
+      "en": "to suggest",
+      "pos": "verb"
+    },
+    {
+      "id": "es.es_importante_que",
+      "text": "es importante que",
+      "en": "it's important that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.es_necesario_que",
+      "text": "es necesario que",
+      "en": "it's necessary that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.es_mejor_que",
+      "text": "es mejor que",
+      "en": "it's better that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.verdura",
+      "text": "la verdura",
+      "en": "vegetable",
+      "pos": "noun"
+    },
+    {
+      "id": "es.proteina",
+      "text": "la proteína",
+      "en": "protein",
+      "pos": "noun"
+    },
+    {
+      "id": "es.grasa",
+      "text": "la grasa",
+      "en": "fat (in food)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comida_chatarra",
+      "text": "la comida chatarra",
+      "en": "junk food",
+      "pos": "noun"
+    },
+    {
+      "id": "es.refresco",
+      "text": "el refresco",
+      "en": "soda, soft drink",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vitamina",
+      "text": "la vitamina",
+      "en": "vitamin",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gimnasio",
+      "text": "el gimnasio",
+      "en": "gym",
+      "pos": "noun"
+    },
+    {
+      "id": "es.entrenar",
+      "text": "entrenar",
+      "en": "to train",
+      "pos": "verb"
+    },
+    {
+      "id": "es.entrenador",
+      "text": "el entrenador",
+      "en": "trainer, coach",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estirarse",
+      "text": "estirarse",
+      "en": "to stretch",
+      "pos": "verb"
+    },
+    {
+      "id": "es.yoga",
+      "text": "el yoga",
+      "en": "yoga",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caminata",
+      "text": "la caminata",
+      "en": "walk, hike",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fumar",
+      "text": "fumar",
+      "en": "to smoke",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cigarro",
+      "text": "el cigarro",
+      "en": "cigarette",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alcohol",
+      "text": "el alcohol",
+      "en": "alcohol",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dejar_de",
+      "text": "dejar de",
+      "en": "to stop (doing), to quit",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cafeina",
+      "text": "la cafeína",
+      "en": "caffeine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vicio",
+      "text": "el vicio",
+      "en": "vice, bad habit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estres",
+      "text": "el estrés",
+      "en": "stress",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estresado",
+      "text": "estresado",
+      "en": "stressed",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ansiedad",
+      "text": "la ansiedad",
+      "en": "anxiety",
+      "pos": "noun"
+    },
+    {
+      "id": "es.relajarse",
+      "text": "relajarse",
+      "en": "to relax",
+      "pos": "verb"
+    },
+    {
+      "id": "es.presion",
+      "text": "la presión",
+      "en": "pressure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.agotado",
+      "text": "agotado",
+      "en": "exhausted",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.insomnio",
+      "text": "el insomnio",
+      "en": "insomnia",
+      "pos": "noun"
+    },
+    {
+      "id": "es.siesta",
+      "text": "la siesta",
+      "en": "nap",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desvelarse",
+      "text": "desvelarse",
+      "en": "to stay up late",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tener_sueno",
+      "text": "tener sueño",
+      "en": "to be sleepy",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dormirse",
+      "text": "dormirse",
+      "en": "to fall asleep",
+      "pos": "verb"
+    },
+    {
+      "id": "es.roncar",
+      "text": "roncar",
+      "en": "to snore",
+      "pos": "verb"
+    },
+    {
+      "id": "es.peso",
+      "text": "el peso",
+      "en": "weight",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bajar_de_peso",
+      "text": "bajar de peso",
+      "en": "to lose weight",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.subir_de_peso",
+      "text": "subir de peso",
+      "en": "to gain weight",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.adelgazar",
+      "text": "adelgazar",
+      "en": "to slim down",
+      "pos": "verb"
+    },
+    {
+      "id": "es.engordar",
+      "text": "engordar",
+      "en": "to get fat, to be fattening",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ponerse_a_dieta",
+      "text": "ponerse a dieta",
+      "en": "to go on a diet",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.musculo",
+      "text": "el músculo",
+      "en": "muscle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.levantar_pesas",
+      "text": "levantar pesas",
+      "en": "to lift weights",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sudar",
+      "text": "sudar",
+      "en": "to sweat",
+      "pos": "verb"
+    },
+    {
+      "id": "es.rutina",
+      "text": "la rutina",
+      "en": "routine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.en_forma",
+      "text": "en forma",
+      "en": "in shape, fit",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.mantenerse",
+      "text": "mantenerse",
+      "en": "to keep oneself, to stay",
+      "pos": "verb"
+    },
+    {
+      "id": "es.caloria",
+      "text": "la caloría",
+      "en": "calorie",
+      "pos": "noun"
+    },
+    {
+      "id": "es.porcion",
+      "text": "la porción",
+      "en": "portion, serving",
+      "pos": "noun"
+    },
+    {
+      "id": "es.integral",
+      "text": "integral",
+      "en": "whole-grain",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ligero",
+      "text": "ligero",
+      "en": "light (food, meal)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.grasoso",
+      "text": "grasoso",
+      "en": "greasy, fatty",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.hidratarse",
+      "text": "hidratarse",
+      "en": "to stay hydrated",
+      "pos": "verb"
+    },
+    {
+      "id": "es.meditacion",
+      "text": "la meditación",
+      "en": "meditation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.meditar",
+      "text": "meditar",
+      "en": "to meditate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.respirar",
+      "text": "respirar",
+      "en": "to breathe",
+      "pos": "verb"
+    },
+    {
+      "id": "es.respiracion",
+      "text": "la respiración",
+      "en": "breathing",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tranquilizarse",
+      "text": "tranquilizarse",
+      "en": "to calm down",
+      "pos": "verb"
+    },
+    {
+      "id": "es.equilibrio",
+      "text": "el equilibrio",
+      "en": "balance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mejorar",
+      "text": "mejorar",
+      "en": "to improve",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aumentar",
+      "text": "aumentar",
+      "en": "to increase",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reducir",
+      "text": "reducir",
+      "en": "to reduce",
+      "pos": "verb"
+    },
+    {
+      "id": "es.disminuir",
+      "text": "disminuir",
+      "en": "to decrease",
+      "pos": "verb"
+    },
+    {
+      "id": "es.controlar",
+      "text": "controlar",
+      "en": "to control",
+      "pos": "verb"
+    },
+    {
+      "id": "es.prevenir",
+      "text": "prevenir",
+      "en": "to prevent",
+      "pos": "verb"
+    },
+    {
+      "id": "es.chequeo",
+      "text": "el chequeo",
+      "en": "checkup",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presion_arterial",
+      "text": "la presión arterial",
+      "en": "blood pressure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.analisis",
+      "text": "el análisis",
+      "en": "(medical) test",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nutriologo",
+      "text": "el nutriólogo",
+      "en": "nutritionist",
+      "pos": "noun"
+    },
+    {
+      "id": "es.psicologo",
+      "text": "el psicólogo",
+      "en": "psychologist",
+      "pos": "noun"
+    },
+    {
+      "id": "es.terapia",
+      "text": "la terapia",
+      "en": "therapy",
+      "pos": "noun"
+    }
+  ]
+}

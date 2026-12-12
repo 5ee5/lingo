@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-01",
+  "lang": "fr",
+  "level": "B1",
+  "index": 27,
+  "title": "Life stories",
+  "topic": "Life stories and biographies, key life stages, turning points, retelling past events in order",
+  "grammar": [
+    "Plus-que-parfait: j'avais déjà fini, elle était partie",
+    "Plus-que-parfait vs passé composé: quand je suis arrivé, le train était parti",
+    "Après + past infinitive: après avoir mangé, après être rentrée",
+    "Time conjunctions lorsque and au moment où: lorsque j'ai eu vingt ans"
+  ],
+  "words": [
+    {
+      "id": "fr.jeunesse",
+      "text": "la jeunesse",
+      "en": "youth",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.adolescence",
+      "text": "l'adolescence",
+      "en": "adolescence (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.adolescent",
+      "text": "l'adolescent",
+      "en": "teenager (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.adulte",
+      "text": "l'adulte",
+      "en": "adult (m/f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vieillesse",
+      "text": "la vieillesse",
+      "en": "old age",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.retraite",
+      "text": "la retraite",
+      "en": "retirement",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lorsque",
+      "text": "lorsque",
+      "en": "when (formal)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.au_moment_ou",
+      "text": "au moment où",
+      "en": "at the moment when, just as",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_l_age_de",
+      "text": "à l'âge de",
+      "en": "at the age of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.des_que",
+      "text": "dès que",
+      "en": "as soon as",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.fois_que",
+      "text": "une fois que",
+      "en": "once (= after)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.jusqu_a",
+      "text": "jusqu'à",
+      "en": "until",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.apres_avoir",
+      "text": "après avoir",
+      "en": "after having (+ past participle)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.apres_etre",
+      "text": "après être",
+      "en": "after having (+ past participle, with être verbs)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avant_de",
+      "text": "avant de",
+      "en": "before (+ infinitive)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pas_encore",
+      "text": "pas encore",
+      "en": "not yet",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.auparavant",
+      "text": "auparavant",
+      "en": "beforehand, previously",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.au_bout_de",
+      "text": "au bout de",
+      "en": "after (a period of time)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.biographie",
+      "text": "la biographie",
+      "en": "biography",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.recit",
+      "text": "le récit",
+      "en": "account, story",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.passe",
+      "text": "le passé",
+      "en": "the past",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.evenement",
+      "text": "l'événement",
+      "en": "event (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etape",
+      "text": "l'étape",
+      "en": "stage, step (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tournant",
+      "text": "le tournant",
+      "en": "turning point",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enceinte",
+      "text": "enceinte",
+      "en": "pregnant",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.accoucher",
+      "text": "accoucher",
+      "en": "to give birth",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.elever",
+      "text": "élever",
+      "en": "to bring up, to raise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.adopter",
+      "text": "adopter",
+      "en": "to adopt",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.petits_enfants",
+      "text": "les petits-enfants",
+      "en": "grandchildren",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jumeau",
+      "text": "le jumeau",
+      "en": "twin",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.devenir",
+      "text": "devenir",
+      "en": "to become",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.carriere",
+      "text": "la carrière",
+      "en": "career",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.obtenir",
+      "text": "obtenir",
+      "en": "to obtain, to get",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bac",
+      "text": "le bac",
+      "en": "baccalaureate (school-leaving exam)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.abandonner",
+      "text": "abandonner",
+      "en": "to give up, to drop out",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_lancer",
+      "text": "se lancer",
+      "en": "to launch into, to take the plunge",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.succes",
+      "text": "le succès",
+      "en": "success",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reussite",
+      "text": "la réussite",
+      "en": "achievement, success",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.echec",
+      "text": "l'échec",
+      "en": "failure (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.echouer",
+      "text": "échouer",
+      "en": "to fail",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.but",
+      "text": "le but",
+      "en": "goal, aim",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.atteindre",
+      "text": "atteindre",
+      "en": "to reach, to achieve",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.decision",
+      "text": "la décision",
+      "en": "decision",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.decider_de",
+      "text": "décider de",
+      "en": "to decide to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.hasard",
+      "text": "le hasard",
+      "en": "chance, coincidence",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.par_hasard",
+      "text": "par hasard",
+      "en": "by chance",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.chance",
+      "text": "la chance",
+      "en": "luck",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.destin",
+      "text": "le destin",
+      "en": "fate, destiny",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prendre_sa_retraite",
+      "text": "prendre sa retraite",
+      "en": "to retire",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.deces",
+      "text": "le décès",
+      "en": "death (formal)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.veuf",
+      "text": "veuf",
+      "en": "widowed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.enterrement",
+      "text": "l'enterrement",
+      "en": "funeral (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.deuil",
+      "text": "le deuil",
+      "en": "mourning, grief",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.heriter",
+      "text": "hériter",
+      "en": "to inherit",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.guerre",
+      "text": "la guerre",
+      "en": "war",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.paix",
+      "text": "la paix",
+      "en": "peace",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.siecle",
+      "text": "le siècle",
+      "en": "century",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.generation",
+      "text": "la génération",
+      "en": "generation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.emigrer",
+      "text": "émigrer",
+      "en": "to emigrate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.origine",
+      "text": "l'origine",
+      "en": "origin (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.courageux",
+      "text": "courageux",
+      "en": "brave",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ambitieux",
+      "text": "ambitieux",
+      "en": "ambitious",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.doue",
+      "text": "doué",
+      "en": "gifted, talented",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.pauvre",
+      "text": "pauvre",
+      "en": "poor",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.tetu",
+      "text": "têtu",
+      "en": "stubborn",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.modeste",
+      "text": "modeste",
+      "en": "modest",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.difficulte",
+      "text": "la difficulté",
+      "en": "difficulty",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.surmonter",
+      "text": "surmonter",
+      "en": "to overcome",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_battre",
+      "text": "se battre",
+      "en": "to fight",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.crise",
+      "text": "la crise",
+      "en": "crisis",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maladie",
+      "text": "la maladie",
+      "en": "illness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_en_sortir",
+      "text": "s'en sortir",
+      "en": "to pull through, to cope",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.regretter",
+      "text": "regretter",
+      "en": "to regret",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.regret",
+      "text": "le regret",
+      "en": "regret",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fierte",
+      "text": "la fierté",
+      "en": "pride",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.changer_d_avis",
+      "text": "changer d'avis",
+      "en": "to change one's mind",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_rappeler",
+      "text": "se rappeler",
+      "en": "to remember (not: to call back)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.evoquer",
+      "text": "évoquer",
+      "en": "to recall, to mention",
+      "pos": "verb"
+    }
+  ]
+}

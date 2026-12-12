@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-04",
+  "lang": "fr",
+  "level": "B1",
+  "index": 30,
+  "title": "Office life",
+  "topic": "Workplace communication, meetings, colleagues and managers, tasks and deadlines, problems at work",
+  "grammar": [
+    "The relative pronoun dont: le projet dont je parle, le collègue dont le bureau est à côté",
+    "Ce qui and ce que: ce qui m'intéresse, ce que je veux dire",
+    "Ce dont: ce dont nous avons besoin",
+    "Mettre en relief with c'est... qui / c'est... que: c'est Paul qui organise la réunion"
+  ],
+  "words": [
+    {
+      "id": "fr.directeur",
+      "text": "le directeur",
+      "en": "director, manager",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chef",
+      "text": "le chef",
+      "en": "boss, head (of a team)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.stagiaire",
+      "text": "le stagiaire",
+      "en": "intern, trainee",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.service",
+      "text": "le service",
+      "en": "department (in a company)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cadre",
+      "text": "le cadre",
+      "en": "executive, manager",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.personnel",
+      "text": "le personnel",
+      "en": "staff, personnel",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salle_de_reunion",
+      "text": "la salle de réunion",
+      "en": "meeting room",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.imprimante",
+      "text": "l'imprimante",
+      "en": "printer (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.photocopieur",
+      "text": "le photocopieur",
+      "en": "photocopier",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.machine_a_cafe",
+      "text": "la machine à café",
+      "en": "coffee machine",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.agrafeuse",
+      "text": "l'agrafeuse",
+      "en": "stapler (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.badge",
+      "text": "le badge",
+      "en": "ID badge, pass",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tache",
+      "text": "la tâche",
+      "en": "task",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.priorite",
+      "text": "la priorité",
+      "en": "priority",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.urgent",
+      "text": "urgent",
+      "en": "urgent",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.date_limite",
+      "text": "la date limite",
+      "en": "deadline",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.echeance",
+      "text": "l'échéance",
+      "en": "due date, term (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.charge_de_travail",
+      "text": "la charge de travail",
+      "en": "workload",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gerer",
+      "text": "gérer",
+      "en": "to manage, to handle",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_occuper_de",
+      "text": "s'occuper de",
+      "en": "to take care of",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_charger_de",
+      "text": "se charger de",
+      "en": "to take charge of",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.terminer",
+      "text": "terminer",
+      "en": "to finish, to complete",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rendre",
+      "text": "rendre",
+      "en": "to hand in, to submit",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.respecter",
+      "text": "respecter",
+      "en": "to respect, to meet (a deadline)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ordre_du_jour",
+      "text": "l'ordre du jour",
+      "en": "agenda (of a meeting) (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.compte_rendu",
+      "text": "le compte rendu",
+      "en": "minutes, report",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.presentation",
+      "text": "la présentation",
+      "en": "presentation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.participant",
+      "text": "le participant",
+      "en": "participant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.animer",
+      "text": "animer",
+      "en": "to lead, to chair (a meeting)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.prendre_la_parole",
+      "text": "prendre la parole",
+      "en": "to speak up, to take the floor",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.planifier",
+      "text": "planifier",
+      "en": "to plan",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.convoquer",
+      "text": "convoquer",
+      "en": "to call (to a meeting), to summon",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reporter",
+      "text": "reporter",
+      "en": "to postpone",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.fixer",
+      "text": "fixer",
+      "en": "to set (a date)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.assister_a",
+      "text": "assister à",
+      "en": "to attend",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.participer_a",
+      "text": "participer à",
+      "en": "to take part in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.informer",
+      "text": "informer",
+      "en": "to inform",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.prevenir",
+      "text": "prévenir",
+      "en": "to warn, to let know",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.transmettre",
+      "text": "transmettre",
+      "en": "to pass on, to transmit",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.faire_suivre",
+      "text": "faire suivre",
+      "en": "to forward (an email)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.mettre_en_copie",
+      "text": "mettre en copie",
+      "en": "to copy in (an email)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.relancer",
+      "text": "relancer",
+      "en": "to follow up, to chase",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.il_s_agit_de",
+      "text": "il s'agit de",
+      "en": "it's about, it concerns",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_ce_qui_concerne",
+      "text": "en ce qui concerne",
+      "en": "as regards, concerning",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_besoin_de",
+      "text": "avoir besoin de",
+      "en": "to need",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_servir_de",
+      "text": "se servir de",
+      "en": "to use, to make use of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.etre_charge_de",
+      "text": "être chargé de",
+      "en": "to be in charge of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.faire_le_point",
+      "text": "faire le point",
+      "en": "to take stock, to review progress",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.sujet",
+      "text": "le sujet",
+      "en": "subject, topic",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.objectif",
+      "text": "l'objectif",
+      "en": "objective, goal (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.proposition",
+      "text": "la proposition",
+      "en": "proposal",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.point_de_vue",
+      "text": "le point de vue",
+      "en": "point of view",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etre_d_accord_avec",
+      "text": "être d'accord avec",
+      "en": "to agree with",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.desaccord",
+      "text": "le désaccord",
+      "en": "disagreement",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.diriger",
+      "text": "diriger",
+      "en": "to run, to lead",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.deleguer",
+      "text": "déléguer",
+      "en": "to delegate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.confier",
+      "text": "confier",
+      "en": "to entrust",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.superviser",
+      "text": "superviser",
+      "en": "to supervise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.evaluer",
+      "text": "évaluer",
+      "en": "to assess, to evaluate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.resultat",
+      "text": "le résultat",
+      "en": "result",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ambiance",
+      "text": "l'ambiance",
+      "en": "atmosphere (at work) (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.collaborer",
+      "text": "collaborer",
+      "en": "to work together, to collaborate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.entraide",
+      "text": "l'entraide",
+      "en": "mutual help (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.conflit",
+      "text": "le conflit",
+      "en": "conflict",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pression",
+      "text": "la pression",
+      "en": "pressure",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etre_deborde",
+      "text": "être débordé",
+      "en": "to be swamped, overwhelmed",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.souci",
+      "text": "le souci",
+      "en": "worry, problem (informal)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bug",
+      "text": "le bug",
+      "en": "bug (computer)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.resoudre",
+      "text": "résoudre",
+      "en": "to solve",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.regler",
+      "text": "régler",
+      "en": "to sort out, to settle",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.imprevu",
+      "text": "l'imprévu",
+      "en": "unexpected event (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.malentendu",
+      "text": "le malentendu",
+      "en": "misunderstanding",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.heures_supplementaires",
+      "text": "les heures supplémentaires",
+      "en": "overtime",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.conge",
+      "text": "le congé",
+      "en": "leave, time off",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prime",
+      "text": "la prime",
+      "en": "bonus",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.promotion",
+      "text": "la promotion",
+      "en": "promotion (at work)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.augmentation",
+      "text": "l'augmentation",
+      "en": "pay rise (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.teletravail",
+      "text": "le télétravail",
+      "en": "remote working",
+      "pos": "noun"
+    }
+  ]
+}

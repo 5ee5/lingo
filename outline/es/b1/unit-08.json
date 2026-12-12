@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-08",
+  "lang": "es",
+  "level": "B1",
+  "index": 34,
+  "title": "Travel troubles",
+  "topic": "Problems on trips, lost luggage, delays and cancellations, car rental, breakdowns, complaining and asking for help",
+  "grammar": [
+    "Accidental se: se me perdió la maleta, se nos descompuso el carro, se le olvidó el pasaporte",
+    "Future of probability: ¿Dónde estará mi maleta? Estará en otro vuelo",
+    "Conditional of probability in the past: Serían las diez cuando llegamos",
+    "nosotros commands: vamos, pidamos ayuda, no esperemos más"
+  ],
+  "words": [
+    {
+      "id": "es.aerolinea",
+      "text": "la aerolínea",
+      "en": "airline",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mostrador",
+      "text": "el mostrador",
+      "en": "check-in counter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pase_de_abordar",
+      "text": "el pase de abordar",
+      "en": "boarding pass",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.escala",
+      "text": "la escala",
+      "en": "layover, stopover",
+      "pos": "noun"
+    },
+    {
+      "id": "es.terminal",
+      "text": "la terminal",
+      "en": "terminal (airport, bus)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.control_de_seguridad",
+      "text": "el control de seguridad",
+      "en": "security check",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.demora",
+      "text": "la demora",
+      "en": "delay, wait",
+      "pos": "noun"
+    },
+    {
+      "id": "es.demorarse",
+      "text": "demorarse",
+      "en": "to be delayed, to take long",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reprogramar",
+      "text": "reprogramar",
+      "en": "to reschedule",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sobreventa",
+      "text": "la sobreventa",
+      "en": "overbooking",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vale",
+      "text": "el vale",
+      "en": "voucher",
+      "pos": "noun"
+    },
+    {
+      "id": "es.compensacion",
+      "text": "la compensación",
+      "en": "compensation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.documentar",
+      "text": "documentar",
+      "en": "to check (luggage)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.equipaje_de_mano",
+      "text": "el equipaje de mano",
+      "en": "carry-on luggage",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.banda_de_equipaje",
+      "text": "la banda de equipaje",
+      "en": "baggage carousel",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.extraviarse",
+      "text": "extraviarse",
+      "en": "to go missing, to get lost",
+      "pos": "verb"
+    },
+    {
+      "id": "es.formulario",
+      "text": "el formulario",
+      "en": "form (to fill out)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sobrepeso",
+      "text": "el sobrepeso",
+      "en": "excess weight",
+      "pos": "noun"
+    },
+    {
+      "id": "es.descomponerse",
+      "text": "descomponerse",
+      "en": "to break down (machine, car)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.acabarse",
+      "text": "acabarse",
+      "en": "to run out",
+      "pos": "verb"
+    },
+    {
+      "id": "es.poncharse",
+      "text": "poncharse",
+      "en": "to get a flat tire",
+      "pos": "verb"
+    },
+    {
+      "id": "es.atorarse",
+      "text": "atorarse",
+      "en": "to get stuck",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mancharse",
+      "text": "mancharse",
+      "en": "to get stained",
+      "pos": "verb"
+    },
+    {
+      "id": "es.llanta",
+      "text": "la llanta",
+      "en": "tire",
+      "pos": "noun"
+    },
+    {
+      "id": "es.licencia_de_manejo",
+      "text": "la licencia de manejo",
+      "en": "driver's license",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cobertura",
+      "text": "la cobertura",
+      "en": "coverage (insurance)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.kilometraje",
+      "text": "el kilometraje",
+      "en": "mileage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tanque",
+      "text": "el tanque",
+      "en": "tank",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gasolina",
+      "text": "la gasolina",
+      "en": "gasoline, gas",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gasolinera",
+      "text": "la gasolinera",
+      "en": "gas station",
+      "pos": "noun"
+    },
+    {
+      "id": "es.motor",
+      "text": "el motor",
+      "en": "engine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.freno",
+      "text": "el freno",
+      "en": "brake",
+      "pos": "noun"
+    },
+    {
+      "id": "es.arrancar",
+      "text": "arrancar",
+      "en": "to start (a car)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.grua",
+      "text": "la grúa",
+      "en": "tow truck",
+      "pos": "noun"
+    },
+    {
+      "id": "es.llanta_de_refaccion",
+      "text": "la llanta de refacción",
+      "en": "spare tire",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.falla",
+      "text": "la falla",
+      "en": "fault, malfunction",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cajuela",
+      "text": "la cajuela",
+      "en": "trunk (of a car)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cofre",
+      "text": "el cofre",
+      "en": "hood (of a car)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.volante",
+      "text": "el volante",
+      "en": "steering wheel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.parabrisas",
+      "text": "el parabrisas",
+      "en": "windshield",
+      "pos": "noun"
+    },
+    {
+      "id": "es.placa",
+      "text": "la placa",
+      "en": "license plate",
+      "pos": "noun"
+    },
+    {
+      "id": "es.velocidad",
+      "text": "la velocidad",
+      "en": "speed",
+      "pos": "noun"
+    },
+    {
+      "id": "es.autopista",
+      "text": "la autopista",
+      "en": "highway, freeway",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caseta",
+      "text": "la caseta",
+      "en": "toll booth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.trafico",
+      "text": "el tráfico",
+      "en": "traffic",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desviacion",
+      "text": "la desviación",
+      "en": "detour",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tope",
+      "text": "el tope",
+      "en": "speed bump",
+      "pos": "noun"
+    },
+    {
+      "id": "es.parada",
+      "text": "la parada",
+      "en": "stop (bus stop)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.taquilla",
+      "text": "la taquilla",
+      "en": "ticket office",
+      "pos": "noun"
+    },
+    {
+      "id": "es.anden",
+      "text": "el andén",
+      "en": "platform (train)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.central_de_autobuses",
+      "text": "la central de autobuses",
+      "en": "bus station",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.chofer",
+      "text": "el chofer",
+      "en": "driver (bus, taxi)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.transbordar",
+      "text": "transbordar",
+      "en": "to transfer, to change (trains, buses)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.servicio_a_la_habitacion",
+      "text": "el servicio a la habitación",
+      "en": "room service",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.aire_acondicionado",
+      "text": "el aire acondicionado",
+      "en": "air conditioning",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.calefaccion",
+      "text": "la calefacción",
+      "en": "heating",
+      "pos": "noun"
+    },
+    {
+      "id": "es.toalla",
+      "text": "la toalla",
+      "en": "towel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sabana",
+      "text": "la sábana",
+      "en": "sheet (bed)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.almohada",
+      "text": "la almohada",
+      "en": "pillow",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pedir_ayuda",
+      "text": "pedir ayuda",
+      "en": "to ask for help",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.auxilio",
+      "text": "¡auxilio!",
+      "en": "help!",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.asistencia",
+      "text": "la asistencia",
+      "en": "assistance",
+      "pos": "noun"
+    },
+    {
+      "id": "es.urgente",
+      "text": "urgente",
+      "en": "urgent",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.embajada",
+      "text": "la embajada",
+      "en": "embassy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.consulado",
+      "text": "el consulado",
+      "en": "consulate",
+      "pos": "noun"
+    },
+    {
+      "id": "es.visa",
+      "text": "la visa",
+      "en": "visa",
+      "pos": "noun"
+    },
+    {
+      "id": "es.identificacion",
+      "text": "la identificación",
+      "en": "ID, identification",
+      "pos": "noun"
+    },
+    {
+      "id": "es.documento",
+      "text": "el documento",
+      "en": "document",
+      "pos": "noun"
+    },
+    {
+      "id": "es.copia",
+      "text": "la copia",
+      "en": "copy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carterista",
+      "text": "el carterista",
+      "en": "pickpocket",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tramite",
+      "text": "el trámite",
+      "en": "paperwork, procedure",
+      "pos": "noun"
+    },
+    {
+      "id": "es.exigir",
+      "text": "exigir",
+      "en": "to demand",
+      "pos": "verb"
+    },
+    {
+      "id": "es.encargado",
+      "text": "el encargado",
+      "en": "person in charge",
+      "pos": "noun"
+    },
+    {
+      "id": "es.supervisor",
+      "text": "el supervisor",
+      "en": "supervisor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inaceptable",
+      "text": "inaceptable",
+      "en": "unacceptable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.solucion",
+      "text": "la solución",
+      "en": "solution",
+      "pos": "noun"
+    },
+    {
+      "id": "es.indignado",
+      "text": "indignado",
+      "en": "outraged",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.contratiempo",
+      "text": "el contratiempo",
+      "en": "setback, mishap",
+      "pos": "noun"
+    }
+  ]
+}

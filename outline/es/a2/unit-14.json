@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-14",
+  "lang": "es",
+  "level": "A2",
+  "index": 26,
+  "title": "A place to live",
+  "topic": "Renting an apartment, neighborhoods, household chores, neighbors and problems at home",
+  "grammar": [
+    "Relative pronouns que and donde: el departamento que vi, la colonia donde vivo",
+    "Long possessives: mío, tuyo, suyo, nuestro: Ese cuarto es mío; el tuyo es más grande",
+    "estar + past participle for states: la puerta está cerrada, la luz está prendida",
+    "Mexican usage: ustedes for all plural 'you'; colonia, departamento, renta"
+  ],
+  "words": [
+    {
+      "id": "es.recamara",
+      "text": "la recámara",
+      "en": "bedroom (Mexico)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.balcon",
+      "text": "el balcón",
+      "en": "balcony",
+      "pos": "noun"
+    },
+    {
+      "id": "es.planta_baja",
+      "text": "la planta baja",
+      "en": "ground floor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.patio",
+      "text": "el patio",
+      "en": "patio, courtyard",
+      "pos": "noun"
+    },
+    {
+      "id": "es.azotea",
+      "text": "la azotea",
+      "en": "flat roof, rooftop",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estacionamiento",
+      "text": "el estacionamiento",
+      "en": "parking lot, parking space",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pasillo",
+      "text": "el pasillo",
+      "en": "hallway",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pared",
+      "text": "la pared",
+      "en": "wall",
+      "pos": "noun"
+    },
+    {
+      "id": "es.techo",
+      "text": "el techo",
+      "en": "ceiling, roof",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lavadora",
+      "text": "la lavadora",
+      "en": "washing machine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.secadora",
+      "text": "la secadora",
+      "en": "clothes dryer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.amplio",
+      "text": "amplio",
+      "en": "spacious",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.renta",
+      "text": "la renta",
+      "en": "rent",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rentar",
+      "text": "rentar",
+      "en": "to rent",
+      "pos": "verb"
+    },
+    {
+      "id": "es.dueno",
+      "text": "el dueño",
+      "en": "owner, landlord",
+      "pos": "noun"
+    },
+    {
+      "id": "es.duena",
+      "text": "la dueña",
+      "en": "owner, landlady",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contrato",
+      "text": "el contrato",
+      "en": "lease, contract",
+      "pos": "noun"
+    },
+    {
+      "id": "es.deposito",
+      "text": "el depósito",
+      "en": "deposit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.amueblado",
+      "text": "amueblado",
+      "en": "furnished",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.servicios",
+      "text": "los servicios",
+      "en": "utilities (water, power, gas)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gas",
+      "text": "el gas",
+      "en": "gas",
+      "pos": "noun"
+    },
+    {
+      "id": "es.incluido",
+      "text": "incluido",
+      "en": "included",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.inquilino",
+      "text": "el inquilino",
+      "en": "tenant",
+      "pos": "noun"
+    },
+    {
+      "id": "es.iluminado",
+      "text": "iluminado",
+      "en": "bright, well-lit",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.colonia",
+      "text": "la colonia",
+      "en": "neighborhood (Mexico)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.edificio",
+      "text": "el edificio",
+      "en": "building",
+      "pos": "noun"
+    },
+    {
+      "id": "es.zona",
+      "text": "la zona",
+      "en": "area, zone",
+      "pos": "noun"
+    },
+    {
+      "id": "es.peligroso",
+      "text": "peligroso",
+      "en": "dangerous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.ruidoso",
+      "text": "ruidoso",
+      "en": "noisy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.centrico",
+      "text": "céntrico",
+      "en": "central, downtown",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.mio",
+      "text": "mío",
+      "en": "mine",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.tuyo",
+      "text": "tuyo",
+      "en": "yours (informal)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.suyo",
+      "text": "suyo",
+      "en": "his, hers, yours (formal), theirs",
+      "pos": "pronoun"
+    },
+    {
+      "id": "es.propio",
+      "text": "propio",
+      "en": "own",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.prestar",
+      "text": "prestar",
+      "en": "to lend",
+      "pos": "verb"
+    },
+    {
+      "id": "es.companero_de_cuarto",
+      "text": "el compañero de cuarto",
+      "en": "roommate",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.quehaceres",
+      "text": "los quehaceres",
+      "en": "household chores",
+      "pos": "noun"
+    },
+    {
+      "id": "es.barrer",
+      "text": "barrer",
+      "en": "to sweep",
+      "pos": "verb"
+    },
+    {
+      "id": "es.trapear",
+      "text": "trapear",
+      "en": "to mop",
+      "pos": "verb"
+    },
+    {
+      "id": "es.lavar_los_trastes",
+      "text": "lavar los trastes",
+      "en": "to wash the dishes",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tender_la_cama",
+      "text": "tender la cama",
+      "en": "to make the bed",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sacar_la_basura",
+      "text": "sacar la basura",
+      "en": "to take out the trash",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.limpiar",
+      "text": "limpiar",
+      "en": "to clean",
+      "pos": "verb"
+    },
+    {
+      "id": "es.escoba",
+      "text": "la escoba",
+      "en": "broom",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aspiradora",
+      "text": "la aspiradora",
+      "en": "vacuum cleaner",
+      "pos": "noun"
+    },
+    {
+      "id": "es.planchar",
+      "text": "planchar",
+      "en": "to iron",
+      "pos": "verb"
+    },
+    {
+      "id": "es.sacudir",
+      "text": "sacudir",
+      "en": "to dust",
+      "pos": "verb"
+    },
+    {
+      "id": "es.trapo",
+      "text": "el trapo",
+      "en": "cleaning cloth, rag",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cerrar",
+      "text": "cerrar",
+      "en": "to close",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cerrado",
+      "text": "cerrado",
+      "en": "closed",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.abierto",
+      "text": "abierto",
+      "en": "open",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.prendido",
+      "text": "prendido",
+      "en": "on (lights, devices)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.apagado",
+      "text": "apagado",
+      "en": "off (lights, devices)",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tapado",
+      "text": "tapado",
+      "en": "clogged, blocked",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.gotera",
+      "text": "la gotera",
+      "en": "leak (from the roof)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fuga",
+      "text": "la fuga",
+      "en": "leak (of water or gas)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.plomero",
+      "text": "el plomero",
+      "en": "plumber",
+      "pos": "noun"
+    },
+    {
+      "id": "es.foco",
+      "text": "el foco",
+      "en": "light bulb",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enchufe",
+      "text": "el enchufe",
+      "en": "electrical outlet, plug",
+      "pos": "noun"
+    },
+    {
+      "id": "es.electricista",
+      "text": "el electricista",
+      "en": "electrician",
+      "pos": "noun"
+    }
+  ]
+}

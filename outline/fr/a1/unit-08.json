@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-08",
+  "lang": "fr",
+  "level": "A1",
+  "index": 8,
+  "title": "Home sweet home",
+  "topic": "Rooms and furniture, describing your house or flat, saying where things are",
+  "grammar": [
+    "Prepositions of place: sur, sous, dans, devant, derrière, à côté de, en face de",
+    "Contractions with de: à côté du lit, près de la fenêtre, en face des magasins",
+    "Il y a / il n'y a pas de: il n'y a pas de jardin",
+    "Present tense of regular -ir verbs: je finis, nous choisissons"
+  ],
+  "words": [
+    {
+      "id": "fr.maison",
+      "text": "la maison",
+      "en": "house",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.appartement",
+      "text": "l'appartement",
+      "en": "flat, apartment (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.piece",
+      "text": "la pièce",
+      "en": "room (in general)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etage",
+      "text": "l'étage",
+      "en": "floor, storey (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jardin",
+      "text": "le jardin",
+      "en": "garden",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.immeuble",
+      "text": "l'immeuble",
+      "en": "block of flats (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cuisine",
+      "text": "la cuisine",
+      "en": "kitchen",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salon",
+      "text": "le salon",
+      "en": "living room",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chambre",
+      "text": "la chambre",
+      "en": "bedroom",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salle_de_bains",
+      "text": "la salle de bains",
+      "en": "bathroom",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.toilettes",
+      "text": "les toilettes",
+      "en": "toilet (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salle_a_manger",
+      "text": "la salle à manger",
+      "en": "dining room",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lit",
+      "text": "le lit",
+      "en": "bed",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.canape",
+      "text": "le canapé",
+      "en": "sofa",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fauteuil",
+      "text": "le fauteuil",
+      "en": "armchair",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.armoire",
+      "text": "l'armoire",
+      "en": "wardrobe (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etagere",
+      "text": "l'étagère",
+      "en": "shelf (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.placard",
+      "text": "le placard",
+      "en": "cupboard",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sous",
+      "text": "sous",
+      "en": "under",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.dans",
+      "text": "dans",
+      "en": "in, inside",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.devant",
+      "text": "devant",
+      "en": "in front of",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.derriere",
+      "text": "derrière",
+      "en": "behind",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.a_cote_de",
+      "text": "à côté de",
+      "en": "next to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_face_de",
+      "text": "en face de",
+      "en": "opposite",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pres_de",
+      "text": "près de",
+      "en": "near",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.loin_de",
+      "text": "loin de",
+      "en": "far from",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.entre",
+      "text": "entre",
+      "en": "between",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.mur",
+      "text": "le mur",
+      "en": "wall",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tapis",
+      "text": "le tapis",
+      "en": "rug, carpet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.balcon",
+      "text": "le balcon",
+      "en": "balcony",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.garage",
+      "text": "le garage",
+      "en": "garage",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.escalier",
+      "text": "l'escalier",
+      "en": "stairs (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.joli",
+      "text": "joli",
+      "en": "pretty",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.moderne",
+      "text": "moderne",
+      "en": "modern",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.calme",
+      "text": "calme",
+      "en": "quiet",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.frigo",
+      "text": "le frigo",
+      "en": "fridge",
+      "pos": "noun"
+    }
+  ]
+}

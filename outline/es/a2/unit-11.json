@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-11",
+  "lang": "es",
+  "level": "A2",
+  "index": 23,
+  "title": "Online and connected",
+  "topic": "Phones, computers, the internet, social media, emails and messages, tech problems",
+  "grammar": [
+    "Present perfect with haber: he mandado, has visto, hemos comido",
+    "Irregular past participles: hecho, dicho, escrito, visto, puesto, abierto, roto, vuelto",
+    "ya and todavía no: ¿Ya descargaste la app? Todavía no la he descargado (Mexico often prefers the preterite)",
+    "Object pronouns with infinitives and gerunds: Lo voy a mandar / Voy a mandarlo; estoy escribiéndole"
+  ],
+  "words": [
+    {
+      "id": "es.tableta",
+      "text": "la tableta",
+      "en": "tablet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.laptop",
+      "text": "la laptop",
+      "en": "laptop",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pantalla",
+      "text": "la pantalla",
+      "en": "screen",
+      "pos": "noun"
+    },
+    {
+      "id": "es.teclado",
+      "text": "el teclado",
+      "en": "keyboard",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mouse",
+      "text": "el mouse",
+      "en": "mouse (computer)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cargador",
+      "text": "el cargador",
+      "en": "charger",
+      "pos": "noun"
+    },
+    {
+      "id": "es.internet",
+      "text": "el internet",
+      "en": "internet",
+      "pos": "noun"
+    },
+    {
+      "id": "es.wifi",
+      "text": "el wifi",
+      "en": "Wi-Fi",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contrasena",
+      "text": "la contraseña",
+      "en": "password",
+      "pos": "noun"
+    },
+    {
+      "id": "es.conexion",
+      "text": "la conexión",
+      "en": "connection",
+      "pos": "noun"
+    },
+    {
+      "id": "es.conectarse",
+      "text": "conectarse",
+      "en": "to connect, to go online",
+      "pos": "verb"
+    },
+    {
+      "id": "es.senal",
+      "text": "la señal",
+      "en": "signal, reception",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contacto",
+      "text": "el contacto",
+      "en": "contact (in your phone)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.grupo",
+      "text": "el grupo",
+      "en": "group (chat)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.chatear",
+      "text": "chatear",
+      "en": "to chat online",
+      "pos": "verb"
+    },
+    {
+      "id": "es.bloquear",
+      "text": "bloquear",
+      "en": "to block",
+      "pos": "verb"
+    },
+    {
+      "id": "es.camara",
+      "text": "la cámara",
+      "en": "camera",
+      "pos": "noun"
+    },
+    {
+      "id": "es.video",
+      "text": "el video",
+      "en": "video",
+      "pos": "noun"
+    },
+    {
+      "id": "es.redes_sociales",
+      "text": "las redes sociales",
+      "en": "social media",
+      "pos": "noun"
+    },
+    {
+      "id": "es.publicar",
+      "text": "publicar",
+      "en": "to post, to publish",
+      "pos": "verb"
+    },
+    {
+      "id": "es.publicacion",
+      "text": "la publicación",
+      "en": "post (online)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comentario",
+      "text": "el comentario",
+      "en": "comment",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comentar",
+      "text": "comentar",
+      "en": "to comment",
+      "pos": "verb"
+    },
+    {
+      "id": "es.seguidor",
+      "text": "el seguidor",
+      "en": "follower",
+      "pos": "noun"
+    },
+    {
+      "id": "es.descargar",
+      "text": "descargar",
+      "en": "to download",
+      "pos": "verb"
+    },
+    {
+      "id": "es.subir",
+      "text": "subir",
+      "en": "to upload",
+      "pos": "verb"
+    },
+    {
+      "id": "es.guardar",
+      "text": "guardar",
+      "en": "to save",
+      "pos": "verb"
+    },
+    {
+      "id": "es.borrar",
+      "text": "borrar",
+      "en": "to delete",
+      "pos": "verb"
+    },
+    {
+      "id": "es.instalar",
+      "text": "instalar",
+      "en": "to install",
+      "pos": "verb"
+    },
+    {
+      "id": "es.actualizar",
+      "text": "actualizar",
+      "en": "to update",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aplicacion",
+      "text": "la aplicación",
+      "en": "app, application",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enlace",
+      "text": "el enlace",
+      "en": "link",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pagina_web",
+      "text": "la página web",
+      "en": "web page",
+      "pos": "noun"
+    },
+    {
+      "id": "es.buscador",
+      "text": "el buscador",
+      "en": "search engine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.navegar",
+      "text": "navegar",
+      "en": "to browse, to surf the web",
+      "pos": "verb"
+    },
+    {
+      "id": "es.en_linea",
+      "text": "en línea",
+      "en": "online",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.chat",
+      "text": "el chat",
+      "en": "chat (conversation)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nota_de_voz",
+      "text": "la nota de voz",
+      "en": "voice message",
+      "pos": "noun"
+    },
+    {
+      "id": "es.emoji",
+      "text": "el emoji",
+      "en": "emoji",
+      "pos": "noun"
+    },
+    {
+      "id": "es.archivo",
+      "text": "el archivo",
+      "en": "file",
+      "pos": "noun"
+    },
+    {
+      "id": "es.adjuntar",
+      "text": "adjuntar",
+      "en": "to attach",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reenviar",
+      "text": "reenviar",
+      "en": "to forward",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ya",
+      "text": "ya",
+      "en": "already, yet (in questions)",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.todavia_no",
+      "text": "todavía no",
+      "en": "not yet",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.alguna_vez",
+      "text": "alguna vez",
+      "en": "ever",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ultimamente",
+      "text": "últimamente",
+      "en": "lately",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.hoy_en_dia",
+      "text": "hoy en día",
+      "en": "nowadays",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hasta_ahora",
+      "text": "hasta ahora",
+      "en": "so far, until now",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.funcionar",
+      "text": "funcionar",
+      "en": "to work (machine)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.arreglar",
+      "text": "arreglar",
+      "en": "to fix, to repair",
+      "pos": "verb"
+    },
+    {
+      "id": "es.descompuesto",
+      "text": "descompuesto",
+      "en": "broken, out of order",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.bateria",
+      "text": "la batería",
+      "en": "battery",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cargar",
+      "text": "cargar",
+      "en": "to charge (a battery)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.virus",
+      "text": "el virus",
+      "en": "virus (computer)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.trabarse",
+      "text": "trabarse",
+      "en": "to freeze, to get stuck (device)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reiniciar",
+      "text": "reiniciar",
+      "en": "to restart",
+      "pos": "verb"
+    },
+    {
+      "id": "es.error",
+      "text": "el error",
+      "en": "error",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lento",
+      "text": "lento",
+      "en": "slow",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.rapido",
+      "text": "rápido",
+      "en": "fast",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.roto",
+      "text": "roto",
+      "en": "broken (screen, object)",
+      "pos": "adjective"
+    }
+  ]
+}

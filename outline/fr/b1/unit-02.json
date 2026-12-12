@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-02",
+  "lang": "fr",
+  "level": "B1",
+  "index": 28,
+  "title": "Healthy living",
+  "topic": "Healthy habits, diet and exercise, sleep and stress, wellbeing advice and lifestyle changes",
+  "grammar": [
+    "Present subjunctive of regular verbs: que je parle, que tu finisses, qu'ils prennent",
+    "Irregular subjunctive: que je sois, que j'aie, que je fasse, que j'aille, que je puisse",
+    "Il faut que + subjunctive: il faut que tu dormes plus",
+    "Impersonal expressions + subjunctive: il est important que, il vaut mieux que"
+  ],
+  "words": [
+    {
+      "id": "fr.alimentation",
+      "text": "l'alimentation",
+      "en": "diet, nutrition (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.equilibre",
+      "text": "équilibré",
+      "en": "balanced",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vitamine",
+      "text": "la vitamine",
+      "en": "vitamin",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.proteine",
+      "text": "la protéine",
+      "en": "protein",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poids",
+      "text": "le poids",
+      "en": "weight",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.grossir",
+      "text": "grossir",
+      "en": "to put on weight",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.maigrir",
+      "text": "maigrir",
+      "en": "to lose weight",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.gras",
+      "text": "gras",
+      "en": "fatty, greasy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.calorie",
+      "text": "la calorie",
+      "en": "calorie",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.portion",
+      "text": "la portion",
+      "en": "portion, serving",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.boisson",
+      "text": "la boisson",
+      "en": "drink",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cereales",
+      "text": "les céréales",
+      "en": "cereals, grains (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.produits_laitiers",
+      "text": "les produits laitiers",
+      "en": "dairy products (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.feculents",
+      "text": "les féculents",
+      "en": "starchy foods (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plat_prepare",
+      "text": "le plat préparé",
+      "en": "ready meal",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.restauration_rapide",
+      "text": "la restauration rapide",
+      "en": "fast food",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.exercice",
+      "text": "l'exercice",
+      "en": "exercise, physical activity (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_entrainer",
+      "text": "s'entraîner",
+      "en": "to train, to work out",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.salle_de_sport",
+      "text": "la salle de sport",
+      "en": "gym",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.musculation",
+      "text": "la musculation",
+      "en": "weight training",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.yoga",
+      "text": "le yoga",
+      "en": "yoga",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.transpirer",
+      "text": "transpirer",
+      "en": "to sweat",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.muscle",
+      "text": "le muscle",
+      "en": "muscle",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cur",
+      "text": "le cœur",
+      "en": "heart",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.effort",
+      "text": "l'effort",
+      "en": "effort (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_etirer",
+      "text": "s'étirer",
+      "en": "to stretch",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.echauffement",
+      "text": "l'échauffement",
+      "en": "warm-up (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.essouffle",
+      "text": "essoufflé",
+      "en": "out of breath",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sommeil",
+      "text": "le sommeil",
+      "en": "sleep",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sieste",
+      "text": "la sieste",
+      "en": "nap",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.insomnie",
+      "text": "l'insomnie",
+      "en": "insomnia (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.epuise",
+      "text": "épuisé",
+      "en": "exhausted",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.repose",
+      "text": "reposé",
+      "en": "rested",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.stress",
+      "text": "le stress",
+      "en": "stress",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.stresse",
+      "text": "stressé",
+      "en": "stressed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.anxiete",
+      "text": "l'anxiété",
+      "en": "anxiety (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.angoisse",
+      "text": "angoissé",
+      "en": "anxious, distressed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.se_detendre",
+      "text": "se détendre",
+      "en": "to relax, to unwind",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.relaxation",
+      "text": "la relaxation",
+      "en": "relaxation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bien_etre",
+      "text": "le bien-être",
+      "en": "wellbeing",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meditation",
+      "text": "la méditation",
+      "en": "meditation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.respirer",
+      "text": "respirer",
+      "en": "to breathe",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.respiration",
+      "text": "la respiration",
+      "en": "breathing",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.humeur",
+      "text": "l'humeur",
+      "en": "mood (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.habitude",
+      "text": "l'habitude",
+      "en": "habit (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mode_de_vie",
+      "text": "le mode de vie",
+      "en": "lifestyle",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quotidien",
+      "text": "quotidien",
+      "en": "daily, everyday",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.regulierement",
+      "text": "régulièrement",
+      "en": "regularly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.sedentaire",
+      "text": "sédentaire",
+      "en": "sedentary, inactive",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.actif",
+      "text": "actif",
+      "en": "active",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ameliorer",
+      "text": "améliorer",
+      "en": "to improve",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.diminuer",
+      "text": "diminuer",
+      "en": "to decrease, to cut down",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reduire",
+      "text": "réduire",
+      "en": "to reduce",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.augmenter",
+      "text": "augmenter",
+      "en": "to increase",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.consommer",
+      "text": "consommer",
+      "en": "to consume",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.consommation",
+      "text": "la consommation",
+      "en": "consumption",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tabac",
+      "text": "le tabac",
+      "en": "tobacco",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.alcool",
+      "text": "l'alcool",
+      "en": "alcohol (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cigarette",
+      "text": "la cigarette",
+      "en": "cigarette",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nocif",
+      "text": "nocif",
+      "en": "harmful",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.exces",
+      "text": "l'excès",
+      "en": "excess (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dependance",
+      "text": "la dépendance",
+      "en": "addiction",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prevention",
+      "text": "la prévention",
+      "en": "prevention",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bilan_de_sante",
+      "text": "le bilan de santé",
+      "en": "health check-up",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cholesterol",
+      "text": "le cholestérol",
+      "en": "cholesterol",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tension",
+      "text": "la tension",
+      "en": "blood pressure",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.diabete",
+      "text": "le diabète",
+      "en": "diabetes",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.surpoids",
+      "text": "le surpoids",
+      "en": "excess weight, overweight",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.il_est_important_que",
+      "text": "il est important que",
+      "en": "it is important that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_vaut_mieux_que",
+      "text": "il vaut mieux que",
+      "en": "it is better that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_est_essentiel_que",
+      "text": "il est essentiel que",
+      "en": "it is essential that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_est_necessaire_que",
+      "text": "il est nécessaire que",
+      "en": "it is necessary that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_est_indispensable_que",
+      "text": "il est indispensable que",
+      "en": "it is vital that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_est_preferable_que",
+      "text": "il est préférable que",
+      "en": "it is preferable that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.suggerer",
+      "text": "suggérer",
+      "en": "to suggest",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.exiger",
+      "text": "exiger",
+      "en": "to demand, to require",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.insister",
+      "text": "insister",
+      "en": "to insist",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pour_que",
+      "text": "pour que",
+      "en": "so that",
+      "pos": "conjunction"
+    }
+  ]
+}

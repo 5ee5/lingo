@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-07",
+  "lang": "fr",
+  "level": "A2",
+  "index": 19,
+  "title": "Work and studies",
+  "topic": "Jobs and workplaces, studies and skills, CVs, job ads and simple job interviews",
+  "grammar": [
+    "Relative pronouns qui and que: le collègue qui travaille ici, le travail que je cherche",
+    "Savoir vs connaître: je sais nager, je connais Paris",
+    "Recent past with venir de + infinitive: je viens de finir mes études",
+    "Il y a vs depuis: j'ai commencé il y a deux ans, je travaille ici depuis deux ans"
+  ],
+  "words": [
+    {
+      "id": "fr.travail",
+      "text": "le travail",
+      "en": "work, job",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cuisinier",
+      "text": "le cuisinier",
+      "en": "cook",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.infirmier",
+      "text": "l'infirmier",
+      "en": "nurse (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avocat",
+      "text": "l'avocat",
+      "en": "lawyer (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.serveur",
+      "text": "le serveur",
+      "en": "waiter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.coiffeur",
+      "text": "le coiffeur",
+      "en": "hairdresser",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.collegue",
+      "text": "le collègue",
+      "en": "colleague",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.patron",
+      "text": "le patron",
+      "en": "boss",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.entreprise",
+      "text": "l'entreprise",
+      "en": "company, business (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.usine",
+      "text": "l'usine",
+      "en": "factory (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reunion",
+      "text": "la réunion",
+      "en": "meeting",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.equipe",
+      "text": "l'équipe",
+      "en": "team (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.comptable",
+      "text": "le comptable",
+      "en": "accountant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.architecte",
+      "text": "l'architecte",
+      "en": "architect (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.journaliste",
+      "text": "le journaliste",
+      "en": "journalist",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chauffeur",
+      "text": "le chauffeur",
+      "en": "driver",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.employe",
+      "text": "l'employé",
+      "en": "employee (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ouvrier",
+      "text": "l'ouvrier",
+      "en": "factory worker (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.universite",
+      "text": "l'université",
+      "en": "university (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etudes",
+      "text": "les études",
+      "en": "studies (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.diplome",
+      "text": "le diplôme",
+      "en": "diploma, degree",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.examen",
+      "text": "l'examen",
+      "en": "exam (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reussir",
+      "text": "réussir",
+      "en": "to succeed, to pass",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.stage",
+      "text": "le stage",
+      "en": "internship",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.formation",
+      "text": "la formation",
+      "en": "training, education",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cours",
+      "text": "le cours",
+      "en": "class, course",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etudier",
+      "text": "étudier",
+      "en": "to study",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.informatique",
+      "text": "l'informatique",
+      "en": "computer science (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.langue",
+      "text": "la langue",
+      "en": "language",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.niveau",
+      "text": "le niveau",
+      "en": "level",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.savoir",
+      "text": "savoir",
+      "en": "to know (a fact), to know how to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.connaitre",
+      "text": "connaître",
+      "en": "to know (a person, a place)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.competence",
+      "text": "la compétence",
+      "en": "skill",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.logiciel",
+      "text": "le logiciel",
+      "en": "software",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.utiliser",
+      "text": "utiliser",
+      "en": "to use",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.permis_de_conduire",
+      "text": "le permis de conduire",
+      "en": "driving licence",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dynamique",
+      "text": "dynamique",
+      "en": "dynamic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.motive",
+      "text": "motivé",
+      "en": "motivated",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.travailleur",
+      "text": "travailleur",
+      "en": "hard-working",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.autonome",
+      "text": "autonome",
+      "en": "independent",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ponctuel",
+      "text": "ponctuel",
+      "en": "punctual",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.organise",
+      "text": "organisé",
+      "en": "organised",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.cv",
+      "text": "le CV",
+      "en": "CV, résumé",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.experience",
+      "text": "l'expérience",
+      "en": "experience (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lettre_de_motivation",
+      "text": "la lettre de motivation",
+      "en": "cover letter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chercher",
+      "text": "chercher",
+      "en": "to look for",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.candidature",
+      "text": "la candidature",
+      "en": "application",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.annonce",
+      "text": "l'annonce",
+      "en": "ad, advertisement (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salaire",
+      "text": "le salaire",
+      "en": "salary",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.a_temps_plein",
+      "text": "à temps plein",
+      "en": "full-time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_temps_partiel",
+      "text": "à temps partiel",
+      "en": "part-time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.contrat",
+      "text": "le contrat",
+      "en": "contract",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.embaucher",
+      "text": "embaucher",
+      "en": "to hire",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.entretien",
+      "text": "l'entretien",
+      "en": "interview (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.candidat",
+      "text": "le candidat",
+      "en": "candidate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_presenter",
+      "text": "se présenter",
+      "en": "to introduce oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.defaut",
+      "text": "le défaut",
+      "en": "weakness, flaw",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.point_fort",
+      "text": "le point fort",
+      "en": "strength, strong point",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.disponible",
+      "text": "disponible",
+      "en": "available",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.venir_de",
+      "text": "venir de",
+      "en": "to have just (done)",
+      "pos": "phrase"
+    }
+  ]
+}

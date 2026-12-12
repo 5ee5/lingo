@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-14",
+  "lang": "fr",
+  "level": "A2",
+  "index": 26,
+  "title": "Celebrations and traditions",
+  "topic": "French holidays and festivals, family celebrations, gifts and wishes, plans and hopes for the future",
+  "grammar": [
+    "On meaning nous: on fête Noël en famille",
+    "Avant de + infinitive and après + noun: avant de manger, après le dîner",
+    "Dans and en with time: dans deux semaines, en une heure",
+    "Expressing wishes and intentions: espérer, avoir envie de, avoir l'intention de"
+  ],
+  "words": [
+    {
+      "id": "fr.cadeau",
+      "text": "le cadeau",
+      "en": "gift, present",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.offrir",
+      "text": "offrir",
+      "en": "to give (as a gift)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.feter",
+      "text": "fêter",
+      "en": "to celebrate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.souhaiter",
+      "text": "souhaiter",
+      "en": "to wish",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.vu",
+      "text": "le vœu",
+      "en": "wish",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bonne_annee",
+      "text": "bonne année",
+      "en": "Happy New Year",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.sapin",
+      "text": "le sapin",
+      "en": "Christmas tree",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pere_noel",
+      "text": "le Père Noël",
+      "en": "Father Christmas, Santa Claus",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.buche_de_noel",
+      "text": "la bûche de Noël",
+      "en": "Yule log (cake)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.decoration",
+      "text": "la décoration",
+      "en": "decoration",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.decorer",
+      "text": "décorer",
+      "en": "to decorate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.joyeux_noel",
+      "text": "joyeux Noël",
+      "en": "Merry Christmas",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.bougie",
+      "text": "la bougie",
+      "en": "candle",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.souffler",
+      "text": "souffler",
+      "en": "to blow (out)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.champagne",
+      "text": "le champagne",
+      "en": "champagne",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.trinquer",
+      "text": "trinquer",
+      "en": "to clink glasses, to toast",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.a_ta_sante",
+      "text": "à ta santé",
+      "en": "cheers!",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.felicitations",
+      "text": "félicitations",
+      "en": "congratulations",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.jour_ferie",
+      "text": "le jour férié",
+      "en": "public holiday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nouvel_an",
+      "text": "le Nouvel An",
+      "en": "New Year",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.paques",
+      "text": "Pâques",
+      "en": "Easter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fete_nationale",
+      "text": "la fête nationale",
+      "en": "national holiday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.14_juillet",
+      "text": "le 14 juillet",
+      "en": "Bastille Day (14 July)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reveillon",
+      "text": "le réveillon",
+      "en": "Christmas Eve or New Year's Eve dinner",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.esperer",
+      "text": "espérer",
+      "en": "to hope",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.avoir_envie_de",
+      "text": "avoir envie de",
+      "en": "to feel like, to want to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_l_intention_de",
+      "text": "avoir l'intention de",
+      "en": "to intend to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.projet",
+      "text": "le projet",
+      "en": "plan, project",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reve",
+      "text": "le rêve",
+      "en": "dream",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rever_de",
+      "text": "rêver de",
+      "en": "to dream of",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.papier_cadeau",
+      "text": "le papier cadeau",
+      "en": "wrapping paper",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carte_de_vux",
+      "text": "la carte de vœux",
+      "en": "greetings card",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fleur",
+      "text": "la fleur",
+      "en": "flower",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bouquet",
+      "text": "le bouquet",
+      "en": "bunch of flowers",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ouvrir",
+      "text": "ouvrir",
+      "en": "to open",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.surprise",
+      "text": "la surprise",
+      "en": "surprise",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tradition",
+      "text": "la tradition",
+      "en": "tradition",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.traditionnel",
+      "text": "traditionnel",
+      "en": "traditional",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.feu_d_artifice",
+      "text": "le feu d'artifice",
+      "en": "fireworks",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.defile",
+      "text": "le défilé",
+      "en": "parade",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bal",
+      "text": "le bal",
+      "en": "dance, ball",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.drapeau",
+      "text": "le drapeau",
+      "en": "flag",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bapteme",
+      "text": "le baptême",
+      "en": "christening",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fiancailles",
+      "text": "les fiançailles",
+      "en": "engagement (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_fiancer",
+      "text": "se fiancer",
+      "en": "to get engaged",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.fete_des_meres",
+      "text": "la fête des mères",
+      "en": "Mother's Day",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fete_des_peres",
+      "text": "la fête des pères",
+      "en": "Father's Day",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_reunir",
+      "text": "se réunir",
+      "en": "to get together",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.avoir_hate_de",
+      "text": "avoir hâte de",
+      "en": "to look forward to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.resolution",
+      "text": "la résolution",
+      "en": "resolution",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meilleurs_vux",
+      "text": "meilleurs vœux",
+      "en": "best wishes",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.bonne_fete",
+      "text": "bonne fête",
+      "en": "happy name day, happy holiday",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.occasion",
+      "text": "l'occasion",
+      "en": "occasion (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.celebrer",
+      "text": "célébrer",
+      "en": "to celebrate (formally)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.saint_valentin",
+      "text": "la Saint-Valentin",
+      "en": "Valentine's Day",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fete_du_travail",
+      "text": "la fête du Travail",
+      "en": "Labour Day (1 May)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.muguet",
+      "text": "le muguet",
+      "en": "lily of the valley",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fete_de_la_musique",
+      "text": "la fête de la Musique",
+      "en": "Music Day (21 June)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carnaval",
+      "text": "le carnaval",
+      "en": "carnival",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_deguiser",
+      "text": "se déguiser",
+      "en": "to dress up (in costume)",
+      "pos": "verb"
+    }
+  ]
+}

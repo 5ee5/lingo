@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-08",
+  "lang": "fr",
+  "level": "A2",
+  "index": 20,
+  "title": "In the kitchen",
+  "topic": "Cooking and recipes, ingredients and quantities, eating habits, inviting people for a meal",
+  "grammar": [
+    "The pronoun en for quantities: j'en voudrais trois, il n'y en a plus",
+    "Expressions of quantity: beaucoup de, trop de, assez de, un peu de, plein de",
+    "Imperative with object pronouns: mets-le au four, prends-en, ne les coupe pas",
+    "Present tense of mettre: je mets, nous mettons"
+  ],
+  "words": [
+    {
+      "id": "fr.sel",
+      "text": "le sel",
+      "en": "salt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poivre",
+      "text": "le poivre",
+      "en": "pepper (spice)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.huile",
+      "text": "l'huile",
+      "en": "oil (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.farine",
+      "text": "la farine",
+      "en": "flour",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.riz",
+      "text": "le riz",
+      "en": "rice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pates",
+      "text": "les pâtes",
+      "en": "pasta (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.oignon",
+      "text": "l'oignon",
+      "en": "onion (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ail",
+      "text": "l'ail",
+      "en": "garlic (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.citron",
+      "text": "le citron",
+      "en": "lemon",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.champignon",
+      "text": "le champignon",
+      "en": "mushroom",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jambon",
+      "text": "le jambon",
+      "en": "ham",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.yaourt",
+      "text": "le yaourt",
+      "en": "yogurt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.assiette",
+      "text": "l'assiette",
+      "en": "plate (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.couteau",
+      "text": "le couteau",
+      "en": "knife",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fourchette",
+      "text": "la fourchette",
+      "en": "fork",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cuillere",
+      "text": "la cuillère",
+      "en": "spoon",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bol",
+      "text": "le bol",
+      "en": "bowl",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.serviette",
+      "text": "la serviette",
+      "en": "napkin; towel",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.four",
+      "text": "le four",
+      "en": "oven",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poele",
+      "text": "la poêle",
+      "en": "frying pan",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.casserole",
+      "text": "la casserole",
+      "en": "saucepan",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.micro_ondes",
+      "text": "le micro-ondes",
+      "en": "microwave",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plat",
+      "text": "le plat",
+      "en": "dish (food or serving dish)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.recette",
+      "text": "la recette",
+      "en": "recipe",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mettre",
+      "text": "mettre",
+      "en": "to put",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ajouter",
+      "text": "ajouter",
+      "en": "to add",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.melanger",
+      "text": "mélanger",
+      "en": "to mix",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.verser",
+      "text": "verser",
+      "en": "to pour",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.eplucher",
+      "text": "éplucher",
+      "en": "to peel",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.gouter",
+      "text": "goûter",
+      "en": "to taste",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.cuire",
+      "text": "cuire",
+      "en": "to cook (of food)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.chauffer",
+      "text": "chauffer",
+      "en": "to heat",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.faire_bouillir",
+      "text": "faire bouillir",
+      "en": "to boil",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.remuer",
+      "text": "remuer",
+      "en": "to stir",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.servir",
+      "text": "servir",
+      "en": "to serve",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pret",
+      "text": "prêt",
+      "en": "ready",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.plein_de",
+      "text": "plein de",
+      "en": "lots of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.douzaine",
+      "text": "la douzaine",
+      "en": "dozen",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.moitie",
+      "text": "la moitié",
+      "en": "half",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tranche",
+      "text": "la tranche",
+      "en": "slice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cuilleree",
+      "text": "la cuillerée",
+      "en": "spoonful",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pincee",
+      "text": "la pincée",
+      "en": "pinch",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.entree",
+      "text": "l'entrée",
+      "en": "starter (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plat_principal",
+      "text": "le plat principal",
+      "en": "main course",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.dessert",
+      "text": "le dessert",
+      "en": "dessert",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sauce",
+      "text": "la sauce",
+      "en": "sauce",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aperitif",
+      "text": "l'apéritif",
+      "en": "pre-dinner drinks (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.epice",
+      "text": "épicé",
+      "en": "spicy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.gout",
+      "text": "le goût",
+      "en": "taste",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vegetarien",
+      "text": "végétarien",
+      "en": "vegetarian",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.leger",
+      "text": "léger",
+      "en": "light (not heavy)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.avoir_faim",
+      "text": "avoir faim",
+      "en": "to be hungry",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_soif",
+      "text": "avoir soif",
+      "en": "to be thirsty",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.grignoter",
+      "text": "grignoter",
+      "en": "to snack",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.regime",
+      "text": "le régime",
+      "en": "diet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sain",
+      "text": "sain",
+      "en": "healthy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.nourriture",
+      "text": "la nourriture",
+      "en": "food",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.invite",
+      "text": "l'invité",
+      "en": "guest (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.apporter",
+      "text": "apporter",
+      "en": "to bring",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mettre_la_table",
+      "text": "mettre la table",
+      "en": "to set the table",
+      "pos": "phrase"
+    }
+  ]
+}

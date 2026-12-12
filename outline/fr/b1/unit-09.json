@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-09",
+  "lang": "fr",
+  "level": "B1",
+  "index": 35,
+  "title": "Our planet",
+  "topic": "The environment, climate and pollution, recycling, saving energy, nature and protecting animals",
+  "grammar": [
+    "Expressing cause: parce que, puisque, comme, grâce à, à cause de",
+    "Expressing consequence: donc, alors, c'est pourquoi, si bien que",
+    "Expressing purpose: pour and afin de + infinitive",
+    "Pour que and afin que + subjunctive: pour que nos enfants vivent mieux"
+  ],
+  "words": [
+    {
+      "id": "fr.environnement",
+      "text": "l'environnement",
+      "en": "environment (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.planete",
+      "text": "la planète",
+      "en": "planet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.terre",
+      "text": "la Terre",
+      "en": "Earth (the planet)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.climat",
+      "text": "le climat",
+      "en": "climate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.temperature",
+      "text": "la température",
+      "en": "temperature",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chaleur",
+      "text": "la chaleur",
+      "en": "heat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.polluer",
+      "text": "polluer",
+      "en": "to pollute",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pollue",
+      "text": "pollué",
+      "en": "polluted",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.fumee",
+      "text": "la fumée",
+      "en": "smoke",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dechets",
+      "text": "les déchets",
+      "en": "waste, rubbish (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poubelle",
+      "text": "la poubelle",
+      "en": "bin, dustbin",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plastique",
+      "text": "le plastique",
+      "en": "plastic",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.recycler",
+      "text": "recycler",
+      "en": "to recycle",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.recyclage",
+      "text": "le recyclage",
+      "en": "recycling",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.trier",
+      "text": "trier",
+      "en": "to sort (waste)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.jeter",
+      "text": "jeter",
+      "en": "to throw away",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.jetable",
+      "text": "jetable",
+      "en": "disposable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.reutilisable",
+      "text": "réutilisable",
+      "en": "reusable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.plante",
+      "text": "la plante",
+      "en": "plant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ocean",
+      "text": "l'océan",
+      "en": "ocean (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.oiseau",
+      "text": "l'oiseau",
+      "en": "bird (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.insecte",
+      "text": "l'insecte",
+      "en": "insect (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.abeille",
+      "text": "l'abeille",
+      "en": "bee (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sauvage",
+      "text": "sauvage",
+      "en": "wild",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.rechauffement_climatique",
+      "text": "le réchauffement climatique",
+      "en": "global warming",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.secheresse",
+      "text": "la sécheresse",
+      "en": "drought",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fondre",
+      "text": "fondre",
+      "en": "to melt",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.glace",
+      "text": "la glace",
+      "en": "ice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.niveau_de_la_mer",
+      "text": "le niveau de la mer",
+      "en": "sea level",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.effet_de_serre",
+      "text": "l'effet de serre",
+      "en": "greenhouse effect (m)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.energie",
+      "text": "l'énergie",
+      "en": "energy (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.electricite",
+      "text": "l'électricité",
+      "en": "electricity (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.petrole",
+      "text": "le pétrole",
+      "en": "oil, petroleum",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.charbon",
+      "text": "le charbon",
+      "en": "coal",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.renouvelable",
+      "text": "renouvelable",
+      "en": "renewable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.panneau_solaire",
+      "text": "le panneau solaire",
+      "en": "solar panel",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.puisque",
+      "text": "puisque",
+      "en": "since (cause known to all)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.comme",
+      "text": "comme",
+      "en": "as, since (cause, at start of sentence)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.en_raison_de",
+      "text": "en raison de",
+      "en": "because of, due to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.donc",
+      "text": "donc",
+      "en": "so, therefore",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.c_est_pourquoi",
+      "text": "c'est pourquoi",
+      "en": "that's why",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.si_bien_que",
+      "text": "si bien que",
+      "en": "so that (result), with the result that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.alors",
+      "text": "alors",
+      "en": "so, then (consequence)",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.par_consequent",
+      "text": "par conséquent",
+      "en": "consequently",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.afin_de",
+      "text": "afin de",
+      "en": "in order to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.afin_que",
+      "text": "afin que",
+      "en": "so that (+ subjunctive)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.dans_le_but_de",
+      "text": "dans le but de",
+      "en": "with the aim of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ainsi",
+      "text": "ainsi",
+      "en": "thus, in this way",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.gaspillage",
+      "text": "le gaspillage",
+      "en": "waste, wastefulness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.eolienne",
+      "text": "l'éolienne",
+      "en": "wind turbine (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nucleaire",
+      "text": "nucléaire",
+      "en": "nuclear",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.faire_des_economies",
+      "text": "faire des économies",
+      "en": "to save money",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ressource",
+      "text": "la ressource",
+      "en": "resource",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.epuiser",
+      "text": "épuiser",
+      "en": "to use up, to exhaust",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ecologie",
+      "text": "l'écologie",
+      "en": "ecology (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ecologique",
+      "text": "écologique",
+      "en": "ecological, eco-friendly",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ecologiste",
+      "text": "l'écologiste",
+      "en": "environmentalist (m/f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.protection",
+      "text": "la protection",
+      "en": "protection",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.durable",
+      "text": "durable",
+      "en": "sustainable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.geste",
+      "text": "le geste",
+      "en": "gesture, action",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.espece",
+      "text": "l'espèce",
+      "en": "species (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.menace",
+      "text": "menacé",
+      "en": "threatened",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.en_voie_de_disparition",
+      "text": "en voie de disparition",
+      "en": "endangered",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.disparaitre",
+      "text": "disparaître",
+      "en": "to disappear",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.biodiversite",
+      "text": "la biodiversité",
+      "en": "biodiversity",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chasse",
+      "text": "la chasse",
+      "en": "hunting",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.canicule",
+      "text": "la canicule",
+      "en": "heatwave",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ouragan",
+      "text": "l'ouragan",
+      "en": "hurricane (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.glacier",
+      "text": "le glacier",
+      "en": "glacier",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.desert",
+      "text": "le désert",
+      "en": "desert",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tremblement_de_terre",
+      "text": "le tremblement de terre",
+      "en": "earthquake",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.vague",
+      "text": "la vague",
+      "en": "wave",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.polluant",
+      "text": "polluant",
+      "en": "polluting",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.toxique",
+      "text": "toxique",
+      "en": "toxic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.maree_noire",
+      "text": "la marée noire",
+      "en": "oil spill",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pesticide",
+      "text": "le pesticide",
+      "en": "pesticide",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gaz_d_echappement",
+      "text": "les gaz d'échappement",
+      "en": "exhaust fumes (m)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.empreinte_carbone",
+      "text": "l'empreinte carbone",
+      "en": "carbon footprint (f)",
+      "pos": "phrase"
+    }
+  ]
+}

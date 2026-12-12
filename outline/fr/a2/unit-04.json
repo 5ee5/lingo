@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-04",
+  "lang": "fr",
+  "level": "A2",
+  "index": 16,
+  "title": "City or countryside?",
+  "topic": "Comparing places, towns, the countryside, lifestyles and products, saying what you prefer",
+  "grammar": [
+    "Comparatives with adjectives: plus grand que, moins cher que, aussi beau que",
+    "Superlatives: la ville la plus belle, le quartier le moins cher",
+    "Irregular forms: bon → meilleur, bien → mieux",
+    "Comparing quantities: plus de, moins de, autant de... que"
+  ],
+  "words": [
+    {
+      "id": "fr.plus",
+      "text": "plus",
+      "en": "more",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.moins",
+      "text": "moins",
+      "en": "less",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.aussi",
+      "text": "aussi",
+      "en": "as (in comparisons: aussi beau que)",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.que",
+      "text": "que",
+      "en": "than, as (in comparisons)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.comparer",
+      "text": "comparer",
+      "en": "to compare",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.difference",
+      "text": "la différence",
+      "en": "difference",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.beau",
+      "text": "beau",
+      "en": "beautiful, nice",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.laid",
+      "text": "laid",
+      "en": "ugly",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.dangereux",
+      "text": "dangereux",
+      "en": "dangerous",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.agreable",
+      "text": "agréable",
+      "en": "pleasant",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.desagreable",
+      "text": "désagréable",
+      "en": "unpleasant",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.meilleur",
+      "text": "meilleur",
+      "en": "better (adjective, from bon)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.mieux",
+      "text": "mieux",
+      "en": "better (adverb, from bien)",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.autant_de",
+      "text": "autant de",
+      "en": "as much, as many",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pire",
+      "text": "pire",
+      "en": "worse",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.beaucoup_de",
+      "text": "beaucoup de",
+      "en": "a lot of, many",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.trop_de",
+      "text": "trop de",
+      "en": "too much, too many",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.assez_de",
+      "text": "assez de",
+      "en": "enough",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.population",
+      "text": "la population",
+      "en": "population",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.loyer",
+      "text": "le loyer",
+      "en": "rent",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.centre_ville",
+      "text": "le centre-ville",
+      "en": "town centre",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.banlieue",
+      "text": "la banlieue",
+      "en": "suburbs",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.habitant",
+      "text": "l'habitant",
+      "en": "inhabitant (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.circulation",
+      "text": "la circulation",
+      "en": "traffic",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pollution",
+      "text": "la pollution",
+      "en": "pollution",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.transports_en_commun",
+      "text": "les transports en commun",
+      "en": "public transport (m)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.champ",
+      "text": "le champ",
+      "en": "field",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.foret",
+      "text": "la forêt",
+      "en": "forest",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.riviere",
+      "text": "la rivière",
+      "en": "river",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lac",
+      "text": "le lac",
+      "en": "lake",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.colline",
+      "text": "la colline",
+      "en": "hill",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.arbre",
+      "text": "l'arbre",
+      "en": "tree (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cheval",
+      "text": "le cheval",
+      "en": "horse",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mouton",
+      "text": "le mouton",
+      "en": "sheep",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cochon",
+      "text": "le cochon",
+      "en": "pig",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poule",
+      "text": "la poule",
+      "en": "hen",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.agriculteur",
+      "text": "l'agriculteur",
+      "en": "farmer (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nature",
+      "text": "la nature",
+      "en": "nature",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.stressant",
+      "text": "stressant",
+      "en": "stressful",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.anime",
+      "text": "animé",
+      "en": "lively, busy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.isole",
+      "text": "isolé",
+      "en": "isolated",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.pratique",
+      "text": "pratique",
+      "en": "practical, convenient",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.rapide",
+      "text": "rapide",
+      "en": "fast",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.lent",
+      "text": "lent",
+      "en": "slow",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.air",
+      "text": "l'air",
+      "en": "air (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pur",
+      "text": "pur",
+      "en": "pure, clean (air)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.voisin",
+      "text": "le voisin",
+      "en": "neighbour",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.espace",
+      "text": "l'espace",
+      "en": "space (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.emploi",
+      "text": "l'emploi",
+      "en": "job, employment (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tour",
+      "text": "la tour",
+      "en": "tower block",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.produit",
+      "text": "le produit",
+      "en": "product",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.qualite",
+      "text": "la qualité",
+      "en": "quality",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.frais",
+      "text": "frais",
+      "en": "fresh",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.local",
+      "text": "local",
+      "en": "local",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bio",
+      "text": "bio",
+      "en": "organic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.magasin",
+      "text": "le magasin",
+      "en": "shop",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avantage",
+      "text": "l'avantage",
+      "en": "advantage (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.inconvenient",
+      "text": "l'inconvénient",
+      "en": "disadvantage (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plutot",
+      "text": "plutôt",
+      "en": "rather",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.vraiment",
+      "text": "vraiment",
+      "en": "really",
+      "pos": "adverb"
+    }
+  ]
+}

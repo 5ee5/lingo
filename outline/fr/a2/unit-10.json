@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-10",
+  "lang": "fr",
+  "level": "A2",
+  "index": 22,
+  "title": "Friends and feelings",
+  "topic": "Describing character and emotions, friendships, relationships, meeting people and life events like weddings",
+  "grammar": [
+    "Irregular adjectives: beau/bel/belle, nouveau/nouvel/nouvelle, vieux/vieil/vieille",
+    "Adjective endings: heureux/heureuse, sportif/sportive, gentil/gentille",
+    "Reciprocal verbs: ils se rencontrent, nous nous aimons, ils se sont mariés",
+    "Negation ne... rien and ne... personne: je ne vois personne, il ne dit rien"
+  ],
+  "words": [
+    {
+      "id": "fr.sentiment",
+      "text": "le sentiment",
+      "en": "feeling",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.amour",
+      "text": "l'amour",
+      "en": "love (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.amitie",
+      "text": "l'amitié",
+      "en": "friendship (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.joie",
+      "text": "la joie",
+      "en": "joy",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.colere",
+      "text": "la colère",
+      "en": "anger",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.peur",
+      "text": "la peur",
+      "en": "fear",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.genereux",
+      "text": "généreux",
+      "en": "generous",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.paresseux",
+      "text": "paresseux",
+      "en": "lazy",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sportif",
+      "text": "sportif",
+      "en": "sporty",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.poli",
+      "text": "poli",
+      "en": "polite",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.honnete",
+      "text": "honnête",
+      "en": "honest",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.amoureux",
+      "text": "amoureux",
+      "en": "in love",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.jaloux",
+      "text": "jaloux",
+      "en": "jealous",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.fier",
+      "text": "fier",
+      "en": "proud",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.decu",
+      "text": "déçu",
+      "en": "disappointed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.nerveux",
+      "text": "nerveux",
+      "en": "nervous",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.gene",
+      "text": "gêné",
+      "en": "embarrassed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.couple",
+      "text": "le couple",
+      "en": "couple",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.petit_ami",
+      "text": "le petit ami",
+      "en": "boyfriend",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.petite_amie",
+      "text": "la petite amie",
+      "en": "girlfriend",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meilleur_ami",
+      "text": "le meilleur ami",
+      "en": "best friend (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.meilleure_amie",
+      "text": "la meilleure amie",
+      "en": "best friend (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.relation",
+      "text": "la relation",
+      "en": "relationship",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_rencontrer",
+      "text": "se rencontrer",
+      "en": "to meet each other",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_aimer",
+      "text": "s'aimer",
+      "en": "to love each other",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_disputer",
+      "text": "se disputer",
+      "en": "to argue",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_reconcilier",
+      "text": "se réconcilier",
+      "en": "to make up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_connaitre",
+      "text": "se connaître",
+      "en": "to know each other",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_entendre_bien",
+      "text": "s'entendre bien",
+      "en": "to get on well",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ne_rien",
+      "text": "ne... rien",
+      "en": "nothing (not anything)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.ne_personne",
+      "text": "ne... personne",
+      "en": "nobody (not anyone)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.quelqu_un",
+      "text": "quelqu'un",
+      "en": "somebody",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.quelque_chose",
+      "text": "quelque chose",
+      "en": "something",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.nouveau",
+      "text": "nouveau",
+      "en": "new",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ensemble",
+      "text": "ensemble",
+      "en": "together",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.faire_la_connaissance_de",
+      "text": "faire la connaissance de",
+      "en": "to get to know, to meet",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.celibataire",
+      "text": "célibataire",
+      "en": "single (not married)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.marie",
+      "text": "marié",
+      "en": "married",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.divorce",
+      "text": "divorcé",
+      "en": "divorced",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.se_separer",
+      "text": "se séparer",
+      "en": "to split up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.tomber_amoureux",
+      "text": "tomber amoureux",
+      "en": "to fall in love",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.mariage",
+      "text": "le mariage",
+      "en": "wedding",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mariee",
+      "text": "la mariée",
+      "en": "bride",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bague",
+      "text": "la bague",
+      "en": "ring",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_marier",
+      "text": "se marier",
+      "en": "to get married",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ceremonie",
+      "text": "la cérémonie",
+      "en": "ceremony",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.naissance",
+      "text": "la naissance",
+      "en": "birth",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.naitre",
+      "text": "naître",
+      "en": "to be born",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.grandir",
+      "text": "grandir",
+      "en": "to grow up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mourir",
+      "text": "mourir",
+      "en": "to die",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mort",
+      "text": "la mort",
+      "en": "death",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.demenager",
+      "text": "déménager",
+      "en": "to move house",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pleurer",
+      "text": "pleurer",
+      "en": "to cry",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rire",
+      "text": "rire",
+      "en": "to laugh",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.sourire",
+      "text": "sourire",
+      "en": "to smile",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.embrasser",
+      "text": "embrasser",
+      "en": "to kiss, to hug",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_facher",
+      "text": "se fâcher",
+      "en": "to get angry",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pardonner",
+      "text": "pardonner",
+      "en": "to forgive",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.egoiste",
+      "text": "égoïste",
+      "en": "selfish",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.sensible",
+      "text": "sensible",
+      "en": "sensitive",
+      "pos": "adjective"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-05",
+  "lang": "fr",
+  "level": "A1",
+  "index": 5,
+  "title": "My day",
+  "topic": "Daily routine, times of day, days of the week, work and school schedules",
+  "grammar": [
+    "Telling the time: il est huit heures et demie, à midi",
+    "Reflexive verbs in the present: je me lève, tu te couches, il s'habille",
+    "Days of the week with and without le: lundi vs le lundi",
+    "Irregular verbs prendre and faire in the present: je prends le bus, je fais du sport"
+  ],
+  "words": [
+    {
+      "id": "fr.matin",
+      "text": "le matin",
+      "en": "morning",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.apres_midi",
+      "text": "l'après-midi",
+      "en": "afternoon (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.soir",
+      "text": "le soir",
+      "en": "evening",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nuit",
+      "text": "la nuit",
+      "en": "night",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.midi",
+      "text": "midi",
+      "en": "noon, midday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.minuit",
+      "text": "minuit",
+      "en": "midnight",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.heure",
+      "text": "l'heure",
+      "en": "hour; o'clock (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quelle_heure_est_il",
+      "text": "quelle heure est-il ?",
+      "en": "What time is it?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.et_demie",
+      "text": "et demie",
+      "en": "half past",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.et_quart",
+      "text": "et quart",
+      "en": "quarter past",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.moins_le_quart",
+      "text": "moins le quart",
+      "en": "quarter to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.minute",
+      "text": "la minute",
+      "en": "minute",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lundi",
+      "text": "lundi",
+      "en": "Monday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mardi",
+      "text": "mardi",
+      "en": "Tuesday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mercredi",
+      "text": "mercredi",
+      "en": "Wednesday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jeudi",
+      "text": "jeudi",
+      "en": "Thursday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vendredi",
+      "text": "vendredi",
+      "en": "Friday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.samedi",
+      "text": "samedi",
+      "en": "Saturday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dimanche",
+      "text": "dimanche",
+      "en": "Sunday",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.semaine",
+      "text": "la semaine",
+      "en": "week",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.week_end",
+      "text": "le week-end",
+      "en": "weekend",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aujourd_hui",
+      "text": "aujourd'hui",
+      "en": "today",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.demain",
+      "text": "demain",
+      "en": "tomorrow",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.tous_les_jours",
+      "text": "tous les jours",
+      "en": "every day",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_reveiller",
+      "text": "se réveiller",
+      "en": "to wake up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_lever",
+      "text": "se lever",
+      "en": "to get up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_laver",
+      "text": "se laver",
+      "en": "to wash (oneself)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_doucher",
+      "text": "se doucher",
+      "en": "to take a shower",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_habiller",
+      "text": "s'habiller",
+      "en": "to get dressed",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_coucher",
+      "text": "se coucher",
+      "en": "to go to bed",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.prendre",
+      "text": "prendre",
+      "en": "to take",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.faire",
+      "text": "faire",
+      "en": "to do, to make",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.petit_dejeuner",
+      "text": "le petit déjeuner",
+      "en": "breakfast",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dejeuner",
+      "text": "le déjeuner",
+      "en": "lunch",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.diner",
+      "text": "le dîner",
+      "en": "dinner",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bus",
+      "text": "le bus",
+      "en": "bus",
+      "pos": "noun"
+    }
+  ]
+}

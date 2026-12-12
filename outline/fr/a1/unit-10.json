@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-10",
+  "lang": "fr",
+  "level": "A1",
+  "index": 10,
+  "title": "Free time",
+  "topic": "Hobbies, sports, music, weekend activities, inviting a friend and accepting or refusing",
+  "grammar": [
+    "Aimer, adorer, détester + infinitive: j'aime lire, je déteste courir",
+    "Jouer à / jouer de: jouer au tennis, jouer de la guitare",
+    "Frequency adverbs: toujours, souvent, parfois, jamais (ne... jamais)",
+    "Present tense of pouvoir and devoir: je peux venir, tu dois travailler"
+  ],
+  "words": [
+    {
+      "id": "fr.lire",
+      "text": "lire",
+      "en": "to read",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.regarder",
+      "text": "regarder",
+      "en": "to watch, to look at",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ecouter",
+      "text": "écouter",
+      "en": "to listen (to)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.musique",
+      "text": "la musique",
+      "en": "music",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.television",
+      "text": "la télévision",
+      "en": "television",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.film",
+      "text": "le film",
+      "en": "film, movie",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sport",
+      "text": "le sport",
+      "en": "sport",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jouer",
+      "text": "jouer",
+      "en": "to play",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.football",
+      "text": "le football",
+      "en": "football (soccer)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tennis",
+      "text": "le tennis",
+      "en": "tennis",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nager",
+      "text": "nager",
+      "en": "to swim",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.courir",
+      "text": "courir",
+      "en": "to run",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.guitare",
+      "text": "la guitare",
+      "en": "guitar",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.piano",
+      "text": "le piano",
+      "en": "piano",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chanter",
+      "text": "chanter",
+      "en": "to sing",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.danser",
+      "text": "danser",
+      "en": "to dance",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.chanson",
+      "text": "la chanson",
+      "en": "song",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.concert",
+      "text": "le concert",
+      "en": "concert",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.toujours",
+      "text": "toujours",
+      "en": "always",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.souvent",
+      "text": "souvent",
+      "en": "often",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.parfois",
+      "text": "parfois",
+      "en": "sometimes",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.jamais",
+      "text": "jamais",
+      "en": "never (ne... jamais)",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.temps_libre",
+      "text": "le temps libre",
+      "en": "free time",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.loisir",
+      "text": "le loisir",
+      "en": "hobby, leisure activity",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_promener",
+      "text": "se promener",
+      "en": "to go for a walk",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.sortir",
+      "text": "sortir",
+      "en": "to go out",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.voyager",
+      "text": "voyager",
+      "en": "to travel",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.cuisiner",
+      "text": "cuisiner",
+      "en": "to cook",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.plage",
+      "text": "la plage",
+      "en": "beach",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.piscine",
+      "text": "la piscine",
+      "en": "swimming pool",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pouvoir",
+      "text": "pouvoir",
+      "en": "can, to be able to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.devoir",
+      "text": "devoir",
+      "en": "must, to have to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.inviter",
+      "text": "inviter",
+      "en": "to invite",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ami",
+      "text": "l'ami",
+      "en": "friend (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.d_accord",
+      "text": "d'accord",
+      "en": "OK, all right",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.desole",
+      "text": "désolé",
+      "en": "sorry",
+      "pos": "adjective"
+    }
+  ]
+}

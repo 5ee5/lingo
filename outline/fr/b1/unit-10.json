@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-10",
+  "lang": "fr",
+  "level": "B1",
+  "index": 36,
+  "title": "Let's discuss it",
+  "topic": "Debating social issues, agreeing and disagreeing, giving arguments for and against, education and society",
+  "grammar": [
+    "Subjunctive after doubt and negative opinions: je ne pense pas que ce soit vrai, je doute qu'il vienne",
+    "Expressing concession: même si, pourtant, malgré, cependant",
+    "Bien que + subjunctive: bien qu'il soit tard",
+    "Structuring an argument: d'abord, d'une part... d'autre part, en revanche, en conclusion"
+  ],
+  "words": [
+    {
+      "id": "fr.exactement",
+      "text": "exactement",
+      "en": "exactly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.tout_a_fait",
+      "text": "tout à fait",
+      "en": "absolutely, completely",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.c_est_vrai",
+      "text": "c'est vrai",
+      "en": "that's true",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pas_forcement",
+      "text": "pas forcément",
+      "en": "not necessarily",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.au_contraire",
+      "text": "au contraire",
+      "en": "on the contrary",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.debat",
+      "text": "le débat",
+      "en": "debate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.premierement",
+      "text": "premièrement",
+      "en": "firstly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.d_une_part",
+      "text": "d'une part",
+      "en": "on the one hand",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.d_autre_part",
+      "text": "d'autre part",
+      "en": "on the other hand (paired with d'une part)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_revanche",
+      "text": "en revanche",
+      "en": "on the other hand, by contrast",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.de_plus",
+      "text": "de plus",
+      "en": "moreover, what's more",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_conclusion",
+      "text": "en conclusion",
+      "en": "in conclusion",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.douter",
+      "text": "douter",
+      "en": "to doubt",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.doute",
+      "text": "le doute",
+      "en": "doubt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.il_semble_que",
+      "text": "il semble que",
+      "en": "it seems that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.convaincre",
+      "text": "convaincre",
+      "en": "to convince",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.convaincu",
+      "text": "convaincu",
+      "en": "convinced",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.nier",
+      "text": "nier",
+      "en": "to deny",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pourtant",
+      "text": "pourtant",
+      "en": "however, yet",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.cependant",
+      "text": "cependant",
+      "en": "however, nevertheless (formal)",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.malgre",
+      "text": "malgré",
+      "en": "despite, in spite of",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.bien_que",
+      "text": "bien que",
+      "en": "although (+ subjunctive)",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.neanmoins",
+      "text": "néanmoins",
+      "en": "nonetheless",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.quand_meme",
+      "text": "quand même",
+      "en": "all the same, anyway",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.argument",
+      "text": "l'argument",
+      "en": "argument (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.exemple",
+      "text": "l'exemple",
+      "en": "example (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.par_exemple",
+      "text": "par exemple",
+      "en": "for example",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pour_et_le_contre",
+      "text": "le pour et le contre",
+      "en": "the pros and cons",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.defendre",
+      "text": "défendre",
+      "en": "to defend",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.justifier",
+      "text": "justifier",
+      "en": "to justify",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.utile",
+      "text": "utile",
+      "en": "useful",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.inutile",
+      "text": "inutile",
+      "en": "useless",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.juste",
+      "text": "juste",
+      "en": "fair, just",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.injuste",
+      "text": "injuste",
+      "en": "unfair",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.efficace",
+      "text": "efficace",
+      "en": "effective",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.discutable",
+      "text": "discutable",
+      "en": "debatable",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.societe",
+      "text": "la société",
+      "en": "society",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.social",
+      "text": "social",
+      "en": "social",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.citoyen",
+      "text": "le citoyen",
+      "en": "citizen",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.loi",
+      "text": "la loi",
+      "en": "law",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.droit",
+      "text": "le droit",
+      "en": "right (legal)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.justice",
+      "text": "la justice",
+      "en": "justice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.education",
+      "text": "l'éducation",
+      "en": "education (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enseignement",
+      "text": "l'enseignement",
+      "en": "teaching (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enseignant",
+      "text": "l'enseignant",
+      "en": "teacher (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.scolaire",
+      "text": "scolaire",
+      "en": "school, academic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.gratuit",
+      "text": "gratuit",
+      "en": "free (of charge)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ecole_privee",
+      "text": "l'école privée",
+      "en": "private school",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.inegalite",
+      "text": "l'inégalité",
+      "en": "inequality (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.egalite",
+      "text": "l'égalité",
+      "en": "equality (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.echec_scolaire",
+      "text": "l'échec scolaire",
+      "en": "academic failure (m)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.redoubler",
+      "text": "redoubler",
+      "en": "to repeat a school year",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.obligatoire",
+      "text": "obligatoire",
+      "en": "compulsory",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.discipline",
+      "text": "la discipline",
+      "en": "discipline",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chomage",
+      "text": "le chômage",
+      "en": "unemployment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chomeur",
+      "text": "le chômeur",
+      "en": "unemployed person",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.racisme",
+      "text": "le racisme",
+      "en": "racism",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.discrimination",
+      "text": "la discrimination",
+      "en": "discrimination",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.violence",
+      "text": "la violence",
+      "en": "violence",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.immigration",
+      "text": "l'immigration",
+      "en": "immigration (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.solidarite",
+      "text": "la solidarité",
+      "en": "solidarity",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tolerance",
+      "text": "la tolérance",
+      "en": "tolerance",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.respect",
+      "text": "le respect",
+      "en": "respect",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.injustice",
+      "text": "l'injustice",
+      "en": "injustice (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.manifestation",
+      "text": "la manifestation",
+      "en": "demonstration, protest",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.manifester",
+      "text": "manifester",
+      "en": "to protest, demonstrate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.critiquer",
+      "text": "critiquer",
+      "en": "to criticize",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_opposer_a",
+      "text": "s'opposer à",
+      "en": "to oppose",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.etre_pour",
+      "text": "être pour",
+      "en": "to be in favour",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.etre_contre",
+      "text": "être contre",
+      "en": "to be against",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.favoriser",
+      "text": "favoriser",
+      "en": "to favour, encourage",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.lutter_contre",
+      "text": "lutter contre",
+      "en": "to fight against",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.affirmer",
+      "text": "affirmer",
+      "en": "to claim, assert",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pretendre",
+      "text": "prétendre",
+      "en": "to claim (doubtfully)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.admettre",
+      "text": "admettre",
+      "en": "to admit",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reconnaitre",
+      "text": "reconnaître",
+      "en": "to acknowledge, recognize",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.contredire",
+      "text": "contredire",
+      "en": "to contradict",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.souligner",
+      "text": "souligner",
+      "en": "to emphasize",
+      "pos": "verb"
+    }
+  ]
+}

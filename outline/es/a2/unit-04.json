@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-04",
+  "lang": "es",
+  "level": "A2",
+  "index": 16,
+  "title": "My last trip",
+  "topic": "Holidays and travel, airports, hotels, luggage and reservations, telling about a past trip",
+  "grammar": [
+    "Irregular preterites: hacer (hice, hizo), tener (tuve), estar (estuve), poder (pude), venir (vine)",
+    "Irregular preterites: decir (dije, dijeron), ver (vi, vio), dar (di, dio)",
+    "hace + time to mean ago: Fui a Oaxaca hace dos años",
+    "Travel phrases with past events: ¿Cómo te fue? Me fue muy bien"
+  ],
+  "words": [
+    {
+      "id": "es.vuelo",
+      "text": "el vuelo",
+      "en": "flight",
+      "pos": "noun"
+    },
+    {
+      "id": "es.avion",
+      "text": "el avión",
+      "en": "airplane",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pasaporte",
+      "text": "el pasaporte",
+      "en": "passport",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maleta",
+      "text": "la maleta",
+      "en": "suitcase",
+      "pos": "noun"
+    },
+    {
+      "id": "es.equipaje",
+      "text": "el equipaje",
+      "en": "luggage, baggage",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mochila",
+      "text": "la mochila",
+      "en": "backpack",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vacaciones",
+      "text": "las vacaciones",
+      "en": "vacation, holidays",
+      "pos": "noun"
+    },
+    {
+      "id": "es.turista",
+      "text": "el turista",
+      "en": "tourist (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.destino",
+      "text": "el destino",
+      "en": "destination",
+      "pos": "noun"
+    },
+    {
+      "id": "es.extranjero",
+      "text": "el extranjero",
+      "en": "abroad",
+      "pos": "noun"
+    },
+    {
+      "id": "es.recuerdo",
+      "text": "el recuerdo",
+      "en": "souvenir; memory",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reservacion",
+      "text": "la reservación",
+      "en": "reservation, booking",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reservar",
+      "text": "reservar",
+      "en": "to book, to reserve",
+      "pos": "verb"
+    },
+    {
+      "id": "es.habitacion",
+      "text": "la habitación",
+      "en": "hotel room",
+      "pos": "noun"
+    },
+    {
+      "id": "es.recepcion",
+      "text": "la recepción",
+      "en": "front desk, reception",
+      "pos": "noun"
+    },
+    {
+      "id": "es.alberca",
+      "text": "la alberca",
+      "en": "swimming pool",
+      "pos": "noun"
+    },
+    {
+      "id": "es.elevador",
+      "text": "el elevador",
+      "en": "elevator",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hacer",
+      "text": "hacer",
+      "en": "to do, to make",
+      "pos": "verb"
+    },
+    {
+      "id": "es.poder",
+      "text": "poder",
+      "en": "to be able to, can",
+      "pos": "verb"
+    },
+    {
+      "id": "es.venir",
+      "text": "venir",
+      "en": "to come",
+      "pos": "verb"
+    },
+    {
+      "id": "es.decir",
+      "text": "decir",
+      "en": "to say, to tell",
+      "pos": "verb"
+    },
+    {
+      "id": "es.traer",
+      "text": "traer",
+      "en": "to bring",
+      "pos": "verb"
+    },
+    {
+      "id": "es.perder",
+      "text": "perder",
+      "en": "to lose; to miss (a flight)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pasajero",
+      "text": "el pasajero",
+      "en": "passenger (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pasajera",
+      "text": "la pasajera",
+      "en": "passenger (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.asiento",
+      "text": "el asiento",
+      "en": "seat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.salida",
+      "text": "la salida",
+      "en": "departure; exit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.llegada",
+      "text": "la llegada",
+      "en": "arrival",
+      "pos": "noun"
+    },
+    {
+      "id": "es.aduana",
+      "text": "la aduana",
+      "en": "customs",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hace_dos_anos",
+      "text": "hace dos años",
+      "en": "two years ago",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.me_fue_mal",
+      "text": "me fue mal",
+      "en": "it went badly for me",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cuanto_tiempo",
+      "text": "¿cuánto tiempo?",
+      "en": "how long?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.con_quien_fuiste",
+      "text": "¿con quién fuiste?",
+      "en": "who did you go with?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ir_de_vacaciones",
+      "text": "ir de vacaciones",
+      "en": "to go on vacation",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ir_de_viaje",
+      "text": "ir de viaje",
+      "en": "to go on a trip",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tren",
+      "text": "el tren",
+      "en": "train",
+      "pos": "noun"
+    },
+    {
+      "id": "es.barco",
+      "text": "el barco",
+      "en": "boat, ship",
+      "pos": "noun"
+    },
+    {
+      "id": "es.crucero",
+      "text": "el crucero",
+      "en": "cruise",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carretera",
+      "text": "la carretera",
+      "en": "highway, road",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hostal",
+      "text": "el hostal",
+      "en": "hostel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.agencia_de_viajes",
+      "text": "la agencia de viajes",
+      "en": "travel agency",
+      "pos": "noun"
+    },
+    {
+      "id": "es.isla",
+      "text": "la isla",
+      "en": "island",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mar",
+      "text": "el mar",
+      "en": "sea",
+      "pos": "noun"
+    },
+    {
+      "id": "es.selva",
+      "text": "la selva",
+      "en": "jungle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desierto",
+      "text": "el desierto",
+      "en": "desert",
+      "pos": "noun"
+    },
+    {
+      "id": "es.piramide",
+      "text": "la pirámide",
+      "en": "pyramid",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ruinas",
+      "text": "las ruinas",
+      "en": "ruins",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hacer_la_maleta",
+      "text": "hacer la maleta",
+      "en": "to pack (a suitcase)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.abordar",
+      "text": "abordar",
+      "en": "to board",
+      "pos": "verb"
+    },
+    {
+      "id": "es.despegar",
+      "text": "despegar",
+      "en": "to take off",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aterrizar",
+      "text": "aterrizar",
+      "en": "to land",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cancelar",
+      "text": "cancelar",
+      "en": "to cancel",
+      "pos": "verb"
+    },
+    {
+      "id": "es.cambiar",
+      "text": "cambiar",
+      "en": "to change",
+      "pos": "verb"
+    },
+    {
+      "id": "es.increible",
+      "text": "increíble",
+      "en": "incredible, amazing",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.inolvidable",
+      "text": "inolvidable",
+      "en": "unforgettable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.lleno",
+      "text": "lleno",
+      "en": "full",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.comodo",
+      "text": "cómodo",
+      "en": "comfortable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.incomodo",
+      "text": "incómodo",
+      "en": "uncomfortable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tranquilo",
+      "text": "tranquilo",
+      "en": "quiet, calm",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.retraso",
+      "text": "el retraso",
+      "en": "delay",
+      "pos": "noun"
+    }
+  ]
+}

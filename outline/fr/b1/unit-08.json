@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-08",
+  "lang": "fr",
+  "level": "B1",
+  "index": 34,
+  "title": "Connected life",
+  "topic": "Technology and the internet, smartphones and apps, online habits, digital problems and learning new skills",
+  "grammar": [
+    "The gerund en + present participle: en travaillant, en lisant",
+    "Gerund for simultaneity and manner: j'écoute de la musique en courant, on apprend en pratiquant",
+    "Verbs + de + infinitive: arrêter de, oublier de, essayer de, décider de",
+    "Verbs + à + infinitive: commencer à, apprendre à, réussir à, aider quelqu'un à"
+  ],
+  "words": [
+    {
+      "id": "fr.smartphone",
+      "text": "le smartphone",
+      "en": "smartphone",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tablette",
+      "text": "la tablette",
+      "en": "tablet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ordinateur_portable",
+      "text": "l'ordinateur portable",
+      "en": "laptop (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.souris",
+      "text": "la souris",
+      "en": "mouse (computer)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ecouteurs",
+      "text": "les écouteurs",
+      "en": "earphones, headphones (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.appareil",
+      "text": "l'appareil",
+      "en": "device (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.allumer",
+      "text": "allumer",
+      "en": "to switch on",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.eteindre",
+      "text": "éteindre",
+      "en": "to switch off",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.brancher",
+      "text": "brancher",
+      "en": "to plug in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.debrancher",
+      "text": "débrancher",
+      "en": "to unplug",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.recharger",
+      "text": "recharger",
+      "en": "to recharge",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.redemarrer",
+      "text": "redémarrer",
+      "en": "to restart, to reboot",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.internet",
+      "text": "internet",
+      "en": "internet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.wifi",
+      "text": "le wifi",
+      "en": "wifi",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.navigateur",
+      "text": "le navigateur",
+      "en": "web browser",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lien",
+      "text": "le lien",
+      "en": "link",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.moteur_de_recherche",
+      "text": "le moteur de recherche",
+      "en": "search engine",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.page_d_accueil",
+      "text": "la page d'accueil",
+      "en": "home page",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cliquer",
+      "text": "cliquer",
+      "en": "to click",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.taper",
+      "text": "taper",
+      "en": "to type",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.telecharger",
+      "text": "télécharger",
+      "en": "to download",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.enregistrer",
+      "text": "enregistrer",
+      "en": "to save, to record",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.supprimer",
+      "text": "supprimer",
+      "en": "to delete",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.imprimer",
+      "text": "imprimer",
+      "en": "to print",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.application",
+      "text": "l'application",
+      "en": "app, application (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mise_a_jour",
+      "text": "la mise à jour",
+      "en": "update",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mettre_a_jour",
+      "text": "mettre à jour",
+      "en": "to update",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.fichier",
+      "text": "le fichier",
+      "en": "file (computer)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.icone",
+      "text": "l'icône",
+      "en": "icon (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.notification",
+      "text": "la notification",
+      "en": "notification",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_connecter",
+      "text": "se connecter",
+      "en": "to log in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_deconnecter",
+      "text": "se déconnecter",
+      "en": "to log out",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.identifiant",
+      "text": "l'identifiant",
+      "en": "username, login (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.utilisateur",
+      "text": "l'utilisateur",
+      "en": "user (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.profil",
+      "text": "le profil",
+      "en": "profile",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pseudo",
+      "text": "le pseudo",
+      "en": "nickname, username",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.abonne",
+      "text": "l'abonné",
+      "en": "follower, subscriber (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.suivre",
+      "text": "suivre",
+      "en": "to follow",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.blog",
+      "text": "le blog",
+      "en": "blog",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.podcast",
+      "text": "le podcast",
+      "en": "podcast",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plateforme",
+      "text": "la plateforme",
+      "en": "platform (online)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.contenu",
+      "text": "le contenu",
+      "en": "content",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.naviguer",
+      "text": "naviguer",
+      "en": "to browse (the web)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.surfer",
+      "text": "surfer",
+      "en": "to surf (the web)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.connecte",
+      "text": "connecté",
+      "en": "connected, online",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.hors_ligne",
+      "text": "hors ligne",
+      "en": "offline",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.temps_d_ecran",
+      "text": "le temps d'écran",
+      "en": "screen time",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.accro",
+      "text": "accro",
+      "en": "hooked, addicted",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.planter",
+      "text": "planter",
+      "en": "to crash (computer)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bloque",
+      "text": "bloqué",
+      "en": "stuck, frozen",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.virus",
+      "text": "le virus",
+      "en": "virus",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.arnaque",
+      "text": "l'arnaque",
+      "en": "scam (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pirate",
+      "text": "le pirate",
+      "en": "hacker",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pirater",
+      "text": "pirater",
+      "en": "to hack",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.donnees",
+      "text": "les données",
+      "en": "data (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vie_privee",
+      "text": "la vie privée",
+      "en": "privacy",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.proteger",
+      "text": "protéger",
+      "en": "to protect",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.securise",
+      "text": "sécurisé",
+      "en": "secure",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.antivirus",
+      "text": "l'antivirus",
+      "en": "antivirus (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sauvegarder",
+      "text": "sauvegarder",
+      "en": "to back up (data)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.numerique",
+      "text": "numérique",
+      "en": "digital",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.virtuel",
+      "text": "virtuel",
+      "en": "virtual",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.intelligence_artificielle",
+      "text": "l'intelligence artificielle",
+      "en": "artificial intelligence (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.robot",
+      "text": "le robot",
+      "en": "robot",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.messagerie",
+      "text": "la messagerie",
+      "en": "messaging app, inbox",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.visioconference",
+      "text": "la visioconférence",
+      "en": "video conference",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tutoriel",
+      "text": "le tutoriel",
+      "en": "tutorial",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.debutant",
+      "text": "le débutant",
+      "en": "beginner",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.maitriser",
+      "text": "maîtriser",
+      "en": "to master",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.progresser",
+      "text": "progresser",
+      "en": "to make progress",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.pratiquer",
+      "text": "pratiquer",
+      "en": "to practise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_debrouiller",
+      "text": "se débrouiller",
+      "en": "to manage, to get by",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_mettre_a",
+      "text": "se mettre à",
+      "en": "to start (doing)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.s_habituer_a",
+      "text": "s'habituer à",
+      "en": "to get used to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_du_mal_a",
+      "text": "avoir du mal à",
+      "en": "to have trouble (doing)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.passer_son_temps_a",
+      "text": "passer son temps à",
+      "en": "to spend one's time (doing)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.parvenir_a",
+      "text": "parvenir à",
+      "en": "to manage to, to succeed in",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.renoncer_a",
+      "text": "renoncer à",
+      "en": "to give up (doing)",
+      "pos": "phrase"
+    }
+  ]
+}

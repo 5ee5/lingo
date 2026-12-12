@@ -2,8 +2,9 @@
 
 # Lingo
 
-A personal language-learning app: English → Latin American Spanish (and French in M2).
-The agreed design is in [SPEC.md](SPEC.md). This is milestone **M1**: Spanish A1 on the web.
+A personal language-learning app: English → Latin American Spanish and the French of France,
+CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestone **M2** is in progress:
+practice, skip tests, stories, offline use and both full courses on the web.
 
 ## Layout
 
@@ -12,7 +13,7 @@ The agreed design is in [SPEC.md](SPEC.md). This is milestone **M1**: Spanish A1
 | `core/` | `lingo-core`: shared types, answer matching, XP/streak rules, FSRS, API contract (`core/src/api.rs`) |
 | `server/` | `lingo-server`: axum API, SQLite, Claude lesson generation, Piper audio, admin, backups |
 | `app/` | `lingo-app`: Leptos web app (Trunk) |
-| `outline/es/a1/` | The Spanish A1 course outline (12 units, 420 words, 70 lessons) |
+| `outline/<lang>/<level>/` | Course outlines: Spanish and French, A1–B1, 40 units and about 2,350 words each |
 
 ## Run with Docker (production)
 
@@ -56,6 +57,19 @@ docker compose exec lingo lingo-server backup
 ```
 
 Others: `make-admin EMAIL`, `check-outline`.
+
+### Drafting a course outline
+
+Outlines are drafted one level at a time with Claude, then reviewed and edited by hand.
+The command continues from the levels already in `outline/<lang>/`, never repeats a word
+the course already teaches, and writes `outline/<lang>/<level>/unit-NN.json`:
+
+```bash
+cargo run -p lingo-server -- draft-outline fr a2 14 60   # LANG LEVEL UNITS WORDS_PER_UNIT
+```
+
+`WORDS_PER_UNIT` must be a multiple of 6 (one lesson teaches 6 words). Run
+`check-outline` afterwards; the server refuses to start on an invalid outline.
 
 ## Configuration (environment)
 

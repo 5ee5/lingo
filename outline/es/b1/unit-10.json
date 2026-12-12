@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-10",
+  "lang": "es",
+  "level": "B1",
+  "index": 36,
+  "title": "Life stories",
+  "topic": "Biographies, famous people and historical figures, life milestones, Mexican history, changes in a person's life",
+  "grammar": [
+    "Verbs of change: ponerse, volverse, hacerse, llegar a ser, convertirse en",
+    "Preterite with changed meaning: conocí (met), supe (found out), no quiso (refused), pude (managed)",
+    "Time in life stories: al + infinitive, a los veinte años, desde… hasta, a partir de",
+    "hacía + time + que and desde hacía: Hacía años que no la veía"
+  ],
+  "words": [
+    {
+      "id": "es.nacimiento",
+      "text": "el nacimiento",
+      "en": "birth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.juventud",
+      "text": "la juventud",
+      "en": "youth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.adolescencia",
+      "text": "la adolescencia",
+      "en": "adolescence",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vejez",
+      "text": "la vejez",
+      "en": "old age",
+      "pos": "noun"
+    },
+    {
+      "id": "es.muerte",
+      "text": "la muerte",
+      "en": "death",
+      "pos": "noun"
+    },
+    {
+      "id": "es.etapa",
+      "text": "la etapa",
+      "en": "stage, phase (of life)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desde",
+      "text": "desde",
+      "en": "since, from",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.durante",
+      "text": "durante",
+      "en": "during",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.a_los_anos",
+      "text": "a los ... años",
+      "en": "at the age of ...",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_partir_de",
+      "text": "a partir de",
+      "en": "starting from, as of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.desde_entonces",
+      "text": "desde entonces",
+      "en": "since then",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.poco_despues",
+      "text": "poco después",
+      "en": "shortly after",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.ponerse",
+      "text": "ponerse",
+      "en": "to become (a mood or state, temporarily)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.volverse",
+      "text": "volverse",
+      "en": "to become (a lasting change in character)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hacerse",
+      "text": "hacerse",
+      "en": "to become (through effort or choice)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.llegar_a_ser",
+      "text": "llegar a ser",
+      "en": "to eventually become, to get to be",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.convertirse_en",
+      "text": "convertirse en",
+      "en": "to turn into, to become",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.transformarse",
+      "text": "transformarse",
+      "en": "to be transformed",
+      "pos": "verb"
+    },
+    {
+      "id": "es.embarazada",
+      "text": "embarazada",
+      "en": "pregnant",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.dar_a_luz",
+      "text": "dar a luz",
+      "en": "to give birth",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.criar",
+      "text": "criar",
+      "en": "to raise, to bring up (a child)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.adoptar",
+      "text": "adoptar",
+      "en": "to adopt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.huerfano",
+      "text": "huérfano",
+      "en": "orphaned, orphan",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.viudo",
+      "text": "viudo",
+      "en": "widowed",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.emigrar",
+      "text": "emigrar",
+      "en": "to emigrate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.inmigrante",
+      "text": "el inmigrante",
+      "en": "immigrant",
+      "pos": "noun"
+    },
+    {
+      "id": "es.establecerse",
+      "text": "establecerse",
+      "en": "to settle (in a place)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.fallecer",
+      "text": "fallecer",
+      "en": "to pass away",
+      "pos": "verb"
+    },
+    {
+      "id": "es.jubilacion",
+      "text": "la jubilación",
+      "en": "retirement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enterarse_de",
+      "text": "enterarse de",
+      "en": "to find out about",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hacia_anos_que",
+      "text": "hacía años que",
+      "en": "it had been years since",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.desde_hacia",
+      "text": "desde hacía",
+      "en": "for (time, up to a past moment)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.en_aquella_epoca",
+      "text": "en aquella época",
+      "en": "at that time, back then",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_principios_de",
+      "text": "a principios de",
+      "en": "at the beginning of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_finales_de",
+      "text": "a finales de",
+      "en": "at the end of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_mediados_de",
+      "text": "a mediados de",
+      "en": "in the middle of (a period)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.autobiografia",
+      "text": "la autobiografía",
+      "en": "autobiography",
+      "pos": "noun"
+    },
+    {
+      "id": "es.personaje_historico",
+      "text": "el personaje histórico",
+      "en": "historical figure",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.logro",
+      "text": "el logro",
+      "en": "achievement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.legado",
+      "text": "el legado",
+      "en": "legacy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fama",
+      "text": "la fama",
+      "en": "fame",
+      "pos": "noun"
+    },
+    {
+      "id": "es.destacar",
+      "text": "destacar",
+      "en": "to stand out",
+      "pos": "verb"
+    },
+    {
+      "id": "es.fundar",
+      "text": "fundar",
+      "en": "to found",
+      "pos": "verb"
+    },
+    {
+      "id": "es.fundador",
+      "text": "el fundador",
+      "en": "founder",
+      "pos": "noun"
+    },
+    {
+      "id": "es.descubrir",
+      "text": "descubrir",
+      "en": "to discover",
+      "pos": "verb"
+    },
+    {
+      "id": "es.descubrimiento",
+      "text": "el descubrimiento",
+      "en": "discovery",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inventar",
+      "text": "inventar",
+      "en": "to invent",
+      "pos": "verb"
+    },
+    {
+      "id": "es.invento",
+      "text": "el invento",
+      "en": "invention",
+      "pos": "noun"
+    },
+    {
+      "id": "es.conquista",
+      "text": "la conquista",
+      "en": "conquest",
+      "pos": "noun"
+    },
+    {
+      "id": "es.conquistar",
+      "text": "conquistar",
+      "en": "to conquer",
+      "pos": "verb"
+    },
+    {
+      "id": "es.imperio",
+      "text": "el imperio",
+      "en": "empire",
+      "pos": "noun"
+    },
+    {
+      "id": "es.emperador",
+      "text": "el emperador",
+      "en": "emperor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rey",
+      "text": "el rey",
+      "en": "king",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reina",
+      "text": "la reina",
+      "en": "queen",
+      "pos": "noun"
+    },
+    {
+      "id": "es.guerra",
+      "text": "la guerra",
+      "en": "war",
+      "pos": "noun"
+    },
+    {
+      "id": "es.batalla",
+      "text": "la batalla",
+      "en": "battle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ejercito",
+      "text": "el ejército",
+      "en": "army",
+      "pos": "noun"
+    },
+    {
+      "id": "es.soldado",
+      "text": "el soldado",
+      "en": "soldier",
+      "pos": "noun"
+    },
+    {
+      "id": "es.luchar",
+      "text": "luchar",
+      "en": "to fight, to struggle",
+      "pos": "verb"
+    },
+    {
+      "id": "es.lucha",
+      "text": "la lucha",
+      "en": "fight, struggle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.revolucion",
+      "text": "la Revolución",
+      "en": "the (Mexican) Revolution",
+      "pos": "noun"
+    },
+    {
+      "id": "es.revolucionario",
+      "text": "el revolucionario",
+      "en": "revolutionary",
+      "pos": "noun"
+    },
+    {
+      "id": "es.heroe",
+      "text": "el héroe",
+      "en": "hero",
+      "pos": "noun"
+    },
+    {
+      "id": "es.heroina",
+      "text": "la heroína",
+      "en": "heroine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lider",
+      "text": "el líder",
+      "en": "leader",
+      "pos": "noun"
+    },
+    {
+      "id": "es.liberar",
+      "text": "liberar",
+      "en": "to free, to liberate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.epoca",
+      "text": "la época",
+      "en": "era, period",
+      "pos": "noun"
+    },
+    {
+      "id": "es.civilizacion",
+      "text": "la civilización",
+      "en": "civilization",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cultura",
+      "text": "la cultura",
+      "en": "culture",
+      "pos": "noun"
+    },
+    {
+      "id": "es.indigena",
+      "text": "indígena",
+      "en": "indigenous",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.antepasado",
+      "text": "el antepasado",
+      "en": "ancestor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.paz",
+      "text": "la paz",
+      "en": "peace",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gobernar",
+      "text": "gobernar",
+      "en": "to govern, to rule",
+      "pos": "verb"
+    },
+    {
+      "id": "es.presidencia",
+      "text": "la presidencia",
+      "en": "presidency",
+      "pos": "noun"
+    },
+    {
+      "id": "es.exilio",
+      "text": "el exilio",
+      "en": "exile",
+      "pos": "noun"
+    },
+    {
+      "id": "es.exiliarse",
+      "text": "exiliarse",
+      "en": "to go into exile",
+      "pos": "verb"
+    },
+    {
+      "id": "es.asesinar",
+      "text": "asesinar",
+      "en": "to assassinate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.al_cabo_de",
+      "text": "al cabo de",
+      "en": "after (a period of time)",
+      "pos": "phrase"
+    }
+  ]
+}

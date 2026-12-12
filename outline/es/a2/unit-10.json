@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-10",
+  "lang": "es",
+  "level": "A2",
+  "index": 22,
+  "title": "Are you free on Friday?",
+  "topic": "Invitations, accepting and declining, making arrangements, phone calls and messages with friends",
+  "grammar": [
+    "Polite requests and wishes with the conditional: me gustaría, ¿podrías…?, ¿te gustaría…?",
+    "Suggestions: ¿Por qué no…?, ¿Qué tal si…?, ¿Vamos a…?",
+    "acabar de + infinitive and pensar + infinitive: acabo de llegar, pienso ir",
+    "Present for arranged future and quedar for meeting up: Quedamos a las siete"
+  ],
+  "words": [
+    {
+      "id": "es.me_gustaria",
+      "text": "me gustaría",
+      "en": "I would like",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.te_gustaria",
+      "text": "¿te gustaría...?",
+      "en": "would you like...?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.podrias",
+      "text": "¿podrías...?",
+      "en": "could you...?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.con_gusto",
+      "text": "con gusto",
+      "en": "gladly, with pleasure",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.claro",
+      "text": "claro",
+      "en": "of course",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.me_encantaria",
+      "text": "¡me encantaría!",
+      "en": "I'd love to!",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lo_siento",
+      "text": "lo siento",
+      "en": "I'm sorry",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.que_lastima",
+      "text": "¡qué lástima!",
+      "en": "what a pity!",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tal_vez",
+      "text": "tal vez",
+      "en": "maybe, perhaps",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.a_lo_mejor",
+      "text": "a lo mejor",
+      "en": "maybe, probably",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.proxima_vez",
+      "text": "la próxima vez",
+      "en": "next time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.de_acuerdo",
+      "text": "de acuerdo",
+      "en": "agreed, OK",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.por_que_no",
+      "text": "¿por qué no...?",
+      "en": "why don't...?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.que_tal_si",
+      "text": "¿qué tal si...?",
+      "en": "how about if...?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.vamos_a",
+      "text": "¿vamos a...?",
+      "en": "shall we go to...?, let's...",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.plan",
+      "text": "el plan",
+      "en": "plan",
+      "pos": "noun"
+    },
+    {
+      "id": "es.idea",
+      "text": "la idea",
+      "en": "idea",
+      "pos": "noun"
+    },
+    {
+      "id": "es.que_buena_idea",
+      "text": "¡qué buena idea!",
+      "en": "what a good idea!",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.quedar",
+      "text": "quedar",
+      "en": "to arrange to meet",
+      "pos": "verb"
+    },
+    {
+      "id": "es.quedar_en",
+      "text": "quedar en",
+      "en": "to agree on, to arrange",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.nos_vemos",
+      "text": "nos vemos",
+      "en": "see you",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.donde_nos_vemos",
+      "text": "¿dónde nos vemos?",
+      "en": "where shall we meet?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.lugar",
+      "text": "el lugar",
+      "en": "place",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pasar_por",
+      "text": "pasar por",
+      "en": "to pick (someone) up, to stop by",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.acabar_de",
+      "text": "acabar de",
+      "en": "to have just (done)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.pensar",
+      "text": "pensar",
+      "en": "to think; to plan to (+ infinitive)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.proximo",
+      "text": "próximo",
+      "en": "next",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.que_viene",
+      "text": "que viene",
+      "en": "next, coming (el sábado que viene)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.pasado_manana",
+      "text": "pasado mañana",
+      "en": "the day after tomorrow",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.al_rato",
+      "text": "al rato",
+      "en": "in a while, later",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.llamada",
+      "text": "la llamada",
+      "en": "phone call",
+      "pos": "noun"
+    },
+    {
+      "id": "es.marcar",
+      "text": "marcar",
+      "en": "to dial",
+      "pos": "verb"
+    },
+    {
+      "id": "es.bueno",
+      "text": "¿bueno?",
+      "en": "hello? (answering the phone)",
+      "pos": "interjection"
+    },
+    {
+      "id": "es.de_parte_de_quien",
+      "text": "¿de parte de quién?",
+      "en": "who's calling?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.recado",
+      "text": "el recado",
+      "en": "message (left for someone)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.colgar",
+      "text": "colgar",
+      "en": "to hang up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.responder",
+      "text": "responder",
+      "en": "to reply",
+      "pos": "verb"
+    },
+    {
+      "id": "es.avisar",
+      "text": "avisar",
+      "en": "to let know, to notify",
+      "pos": "verb"
+    },
+    {
+      "id": "es.confirmar",
+      "text": "confirmar",
+      "en": "to confirm",
+      "pos": "verb"
+    },
+    {
+      "id": "es.buzon_de_voz",
+      "text": "el buzón de voz",
+      "en": "voicemail",
+      "pos": "noun"
+    },
+    {
+      "id": "es.videollamada",
+      "text": "la videollamada",
+      "en": "video call",
+      "pos": "noun"
+    },
+    {
+      "id": "es.equivocarse",
+      "text": "equivocarse",
+      "en": "to make a mistake, to get wrong",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aceptar",
+      "text": "aceptar",
+      "en": "to accept",
+      "pos": "verb"
+    },
+    {
+      "id": "es.rechazar",
+      "text": "rechazar",
+      "en": "to turn down, to decline",
+      "pos": "verb"
+    },
+    {
+      "id": "es.acompanar",
+      "text": "acompañar",
+      "en": "to go with, to accompany",
+      "pos": "verb"
+    },
+    {
+      "id": "es.juntarse",
+      "text": "juntarse",
+      "en": "to get together",
+      "pos": "verb"
+    },
+    {
+      "id": "es.organizar",
+      "text": "organizar",
+      "en": "to organize",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tener_ganas_de",
+      "text": "tener ganas de",
+      "en": "to feel like (doing)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.partido",
+      "text": "el partido",
+      "en": "game, match",
+      "pos": "noun"
+    },
+    {
+      "id": "es.obra_de_teatro",
+      "text": "la obra de teatro",
+      "en": "play (theater)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cafeteria",
+      "text": "la cafetería",
+      "en": "café, coffee shop",
+      "pos": "noun"
+    },
+    {
+      "id": "es.entrada",
+      "text": "la entrada",
+      "en": "ticket (for an event)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.festival",
+      "text": "el festival",
+      "en": "festival",
+      "pos": "noun"
+    },
+    {
+      "id": "es.feria",
+      "text": "la feria",
+      "en": "fair",
+      "pos": "noun"
+    },
+    {
+      "id": "es.a_tiempo",
+      "text": "a tiempo",
+      "en": "on time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.pronto",
+      "text": "pronto",
+      "en": "soon",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.dentro_de",
+      "text": "dentro de",
+      "en": "in, within (time)",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.rato",
+      "text": "un rato",
+      "en": "a while",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.estas_libre",
+      "text": "¿estás libre?",
+      "en": "are you free?",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.disponible",
+      "text": "disponible",
+      "en": "available",
+      "pos": "adjective"
+    }
+  ]
+}

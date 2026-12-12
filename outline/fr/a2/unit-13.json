@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-13",
+  "lang": "fr",
+  "level": "A2",
+  "index": 25,
+  "title": "Films, books and music",
+  "topic": "Going out to the cinema, concerts and exhibitions, talking about films, books and music, giving opinions",
+  "grammar": [
+    "Giving opinions with penser que, trouver que, croire que: je trouve que ce film est génial",
+    "C'est vs il/elle est: c'est un bon livre, il est intéressant",
+    "Exclamations with quel and que: Quel beau film ! Que c'est drôle !",
+    "Être en train de + infinitive: je suis en train de lire"
+  ],
+  "words": [
+    {
+      "id": "fr.theatre",
+      "text": "le théâtre",
+      "en": "theatre",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.spectacle",
+      "text": "le spectacle",
+      "en": "show, performance",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.exposition",
+      "text": "l'exposition",
+      "en": "exhibition (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.seance",
+      "text": "la séance",
+      "en": "showing, screening",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.festival",
+      "text": "le festival",
+      "en": "festival",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.piece_de_theatre",
+      "text": "la pièce de théâtre",
+      "en": "play (theatre)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.comedie",
+      "text": "la comédie",
+      "en": "comedy",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.drame",
+      "text": "le drame",
+      "en": "drama",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.film_d_horreur",
+      "text": "le film d'horreur",
+      "en": "horror film",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.dessin_anime",
+      "text": "le dessin animé",
+      "en": "cartoon, animated film",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.documentaire",
+      "text": "le documentaire",
+      "en": "documentary",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.science_fiction",
+      "text": "la science-fiction",
+      "en": "science fiction",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.acteur",
+      "text": "l'acteur",
+      "en": "actor (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.actrice",
+      "text": "l'actrice",
+      "en": "actress (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.realisateur",
+      "text": "le réalisateur",
+      "en": "film director",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.personnage",
+      "text": "le personnage",
+      "en": "character (in a story)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.role",
+      "text": "le rôle",
+      "en": "role, part",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vedette",
+      "text": "la vedette",
+      "en": "star, celebrity",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.penser",
+      "text": "penser",
+      "en": "to think",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.croire",
+      "text": "croire",
+      "en": "to believe",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.a_mon_avis",
+      "text": "à mon avis",
+      "en": "in my opinion",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.selon_moi",
+      "text": "selon moi",
+      "en": "according to me, for me",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avis",
+      "text": "l'avis",
+      "en": "opinion (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etre_en_train_de",
+      "text": "être en train de",
+      "en": "to be in the middle of (doing)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.genial",
+      "text": "génial",
+      "en": "great, brilliant",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.interessant",
+      "text": "intéressant",
+      "en": "interesting",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ennuyeux",
+      "text": "ennuyeux",
+      "en": "boring",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.nul",
+      "text": "nul",
+      "en": "rubbish, useless",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.passionnant",
+      "text": "passionnant",
+      "en": "gripping, fascinating",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.emouvant",
+      "text": "émouvant",
+      "en": "moving, touching",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.roman",
+      "text": "le roman",
+      "en": "novel",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bande_dessinee",
+      "text": "la bande dessinée",
+      "en": "comic book",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.auteur",
+      "text": "l'auteur",
+      "en": "author (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ecrivain",
+      "text": "l'écrivain",
+      "en": "writer (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.page",
+      "text": "la page",
+      "en": "page",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.titre",
+      "text": "le titre",
+      "en": "title",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chanteur",
+      "text": "le chanteur",
+      "en": "singer (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chanteuse",
+      "text": "la chanteuse",
+      "en": "singer (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.musicien",
+      "text": "le musicien",
+      "en": "musician",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.groupe",
+      "text": "le groupe",
+      "en": "band, group",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.album",
+      "text": "l'album",
+      "en": "album (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.musique_classique",
+      "text": "la musique classique",
+      "en": "classical music",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.artiste",
+      "text": "l'artiste",
+      "en": "artist (m/f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.peintre",
+      "text": "le peintre",
+      "en": "painter",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.peinture",
+      "text": "la peinture",
+      "en": "painting",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.uvre",
+      "text": "l'œuvre",
+      "en": "work (of art) (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.sculpture",
+      "text": "la sculpture",
+      "en": "sculpture",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.galerie",
+      "text": "la galerie",
+      "en": "gallery",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.scene",
+      "text": "la scène",
+      "en": "stage",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.public",
+      "text": "le public",
+      "en": "audience",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.applaudir",
+      "text": "applaudir",
+      "en": "to applaud, to clap",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.commencer",
+      "text": "commencer",
+      "en": "to begin, to start",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.durer",
+      "text": "durer",
+      "en": "to last",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.fin",
+      "text": "la fin",
+      "en": "end, ending",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.magnifique",
+      "text": "magnifique",
+      "en": "magnificent",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.incroyable",
+      "text": "incroyable",
+      "en": "incredible, amazing",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.celebre",
+      "text": "célèbre",
+      "en": "famous",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bizarre",
+      "text": "bizarre",
+      "en": "strange, weird",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.chef_d_uvre",
+      "text": "le chef-d'œuvre",
+      "en": "masterpiece",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.critique",
+      "text": "la critique",
+      "en": "review (of a film, book)",
+      "pos": "noun"
+    }
+  ]
+}

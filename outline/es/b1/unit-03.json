@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-03",
+  "lang": "es",
+  "level": "B1",
+  "index": 29,
+  "title": "Our planet",
+  "topic": "The environment, climate change, pollution, recycling, saving water and energy, nature and animals",
+  "grammar": [
+    "Impersonal expressions + subjunctive: Es importante que reciclemos; es necesario que…",
+    "Certainty vs. doubt: Es verdad que / creo que + indicative; no creo que / dudo que + subjunctive",
+    "para + infinitive vs. para que + subjunctive: para que nuestros hijos tengan agua",
+    "Quantities of change: cada vez más, cada vez menos, demasiado, suficiente"
+  ],
+  "words": [
+    {
+      "id": "es.naturaleza",
+      "text": "la naturaleza",
+      "en": "nature",
+      "pos": "noun"
+    },
+    {
+      "id": "es.arbol",
+      "text": "el árbol",
+      "en": "tree",
+      "pos": "noun"
+    },
+    {
+      "id": "es.flor",
+      "text": "la flor",
+      "en": "flower",
+      "pos": "noun"
+    },
+    {
+      "id": "es.hoja",
+      "text": "la hoja",
+      "en": "leaf",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bosque",
+      "text": "el bosque",
+      "en": "forest",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oceano",
+      "text": "el océano",
+      "en": "ocean",
+      "pos": "noun"
+    },
+    {
+      "id": "es.animal",
+      "text": "el animal",
+      "en": "animal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.pajaro",
+      "text": "el pájaro",
+      "en": "bird",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oso",
+      "text": "el oso",
+      "en": "bear",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ballena",
+      "text": "la ballena",
+      "en": "whale",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tortuga",
+      "text": "la tortuga",
+      "en": "turtle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.insecto",
+      "text": "el insecto",
+      "en": "insect",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contaminacion",
+      "text": "la contaminación",
+      "en": "pollution",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contaminar",
+      "text": "contaminar",
+      "en": "to pollute",
+      "pos": "verb"
+    },
+    {
+      "id": "es.aire",
+      "text": "el aire",
+      "en": "air",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tierra",
+      "text": "la tierra",
+      "en": "earth, soil",
+      "pos": "noun"
+    },
+    {
+      "id": "es.proteger",
+      "text": "proteger",
+      "en": "to protect",
+      "pos": "verb"
+    },
+    {
+      "id": "es.conservar",
+      "text": "conservar",
+      "en": "to conserve, to preserve",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reciclar",
+      "text": "reciclar",
+      "en": "to recycle",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reciclaje",
+      "text": "el reciclaje",
+      "en": "recycling",
+      "pos": "noun"
+    },
+    {
+      "id": "es.residuos",
+      "text": "los residuos",
+      "en": "waste",
+      "pos": "noun"
+    },
+    {
+      "id": "es.plastico",
+      "text": "el plástico",
+      "en": "plastic",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vidrio",
+      "text": "el vidrio",
+      "en": "glass (material)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.papel",
+      "text": "el papel",
+      "en": "paper",
+      "pos": "noun"
+    },
+    {
+      "id": "es.separar",
+      "text": "separar",
+      "en": "to separate, to sort",
+      "pos": "verb"
+    },
+    {
+      "id": "es.reutilizar",
+      "text": "reutilizar",
+      "en": "to reuse",
+      "pos": "verb"
+    },
+    {
+      "id": "es.desechable",
+      "text": "desechable",
+      "en": "disposable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.bolsa_de_tela",
+      "text": "la bolsa de tela",
+      "en": "cloth bag, reusable bag",
+      "pos": "noun"
+    },
+    {
+      "id": "es.popote",
+      "text": "el popote",
+      "en": "drinking straw",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contenedor",
+      "text": "el contenedor",
+      "en": "container, bin",
+      "pos": "noun"
+    },
+    {
+      "id": "es.energia",
+      "text": "la energía",
+      "en": "energy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.electricidad",
+      "text": "la electricidad",
+      "en": "electricity",
+      "pos": "noun"
+    },
+    {
+      "id": "es.desperdiciar",
+      "text": "desperdiciar",
+      "en": "to waste",
+      "pos": "verb"
+    },
+    {
+      "id": "es.consumir",
+      "text": "consumir",
+      "en": "to consume",
+      "pos": "verb"
+    },
+    {
+      "id": "es.consumo",
+      "text": "el consumo",
+      "en": "consumption",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sequia",
+      "text": "la sequía",
+      "en": "drought",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cada_vez_mas",
+      "text": "cada vez más",
+      "en": "more and more",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cada_vez_menos",
+      "text": "cada vez menos",
+      "en": "less and less",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.demasiado",
+      "text": "demasiado",
+      "en": "too much, too",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.para_que",
+      "text": "para que",
+      "en": "so that",
+      "pos": "conjunction"
+    },
+    {
+      "id": "es.por_eso",
+      "text": "por eso",
+      "en": "that's why, so",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.sin_embargo",
+      "text": "sin embargo",
+      "en": "however",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dudar",
+      "text": "dudar",
+      "en": "to doubt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.es_verdad_que",
+      "text": "es verdad que",
+      "en": "it's true that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.es_cierto_que",
+      "text": "es cierto que",
+      "en": "it's certain that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.es_posible_que",
+      "text": "es posible que",
+      "en": "it's possible that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.es_probable_que",
+      "text": "es probable que",
+      "en": "it's likely that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.estar_seguro_de_que",
+      "text": "estar seguro de que",
+      "en": "to be sure that",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.calentamiento_global",
+      "text": "el calentamiento global",
+      "en": "global warming",
+      "pos": "noun"
+    },
+    {
+      "id": "es.efecto_invernadero",
+      "text": "el efecto invernadero",
+      "en": "greenhouse effect",
+      "pos": "noun"
+    },
+    {
+      "id": "es.emision",
+      "text": "la emisión",
+      "en": "emission",
+      "pos": "noun"
+    },
+    {
+      "id": "es.combustible",
+      "text": "el combustible",
+      "en": "fuel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.petroleo",
+      "text": "el petróleo",
+      "en": "oil, petroleum",
+      "pos": "noun"
+    },
+    {
+      "id": "es.carbon",
+      "text": "el carbón",
+      "en": "coal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inundacion",
+      "text": "la inundación",
+      "en": "flood",
+      "pos": "noun"
+    },
+    {
+      "id": "es.huracan",
+      "text": "el huracán",
+      "en": "hurricane",
+      "pos": "noun"
+    },
+    {
+      "id": "es.terremoto",
+      "text": "el terremoto",
+      "en": "earthquake",
+      "pos": "noun"
+    },
+    {
+      "id": "es.incendio_forestal",
+      "text": "el incendio forestal",
+      "en": "forest fire, wildfire",
+      "pos": "noun"
+    },
+    {
+      "id": "es.derretirse",
+      "text": "derretirse",
+      "en": "to melt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.nivel_del_mar",
+      "text": "el nivel del mar",
+      "en": "sea level",
+      "pos": "noun"
+    },
+    {
+      "id": "es.en_peligro_de_extincion",
+      "text": "en peligro de extinción",
+      "en": "endangered",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.extinguirse",
+      "text": "extinguirse",
+      "en": "to become extinct",
+      "pos": "verb"
+    },
+    {
+      "id": "es.salvaje",
+      "text": "salvaje",
+      "en": "wild",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.caza",
+      "text": "la caza",
+      "en": "hunting",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cazar",
+      "text": "cazar",
+      "en": "to hunt",
+      "pos": "verb"
+    },
+    {
+      "id": "es.habitat",
+      "text": "el hábitat",
+      "en": "habitat",
+      "pos": "noun"
+    },
+    {
+      "id": "es.deforestacion",
+      "text": "la deforestación",
+      "en": "deforestation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.talar",
+      "text": "talar",
+      "en": "to cut down (trees)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.destruir",
+      "text": "destruir",
+      "en": "to destroy",
+      "pos": "verb"
+    },
+    {
+      "id": "es.danar",
+      "text": "dañar",
+      "en": "to damage, to harm",
+      "pos": "verb"
+    },
+    {
+      "id": "es.dano",
+      "text": "el daño",
+      "en": "damage, harm",
+      "pos": "noun"
+    },
+    {
+      "id": "es.toxico",
+      "text": "tóxico",
+      "en": "toxic",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.renovable",
+      "text": "renovable",
+      "en": "renewable",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.energia_solar",
+      "text": "la energía solar",
+      "en": "solar energy",
+      "pos": "noun"
+    },
+    {
+      "id": "es.panel_solar",
+      "text": "el panel solar",
+      "en": "solar panel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.transporte_publico",
+      "text": "el transporte público",
+      "en": "public transportation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.plantar",
+      "text": "plantar",
+      "en": "to plant",
+      "pos": "verb"
+    },
+    {
+      "id": "es.salvar",
+      "text": "salvar",
+      "en": "to save, to rescue",
+      "pos": "verb"
+    }
+  ]
+}

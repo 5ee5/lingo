@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-14",
+  "lang": "fr",
+  "level": "B1",
+  "index": 40,
+  "title": "Looking ahead",
+  "topic": "Career goals, life projects and ambitions, further studies and training, predictions about the future",
+  "grammar": [
+    "Futur antérieur: j'aurai fini, nous serons partis",
+    "Quand, dès que, lorsque, aussitôt que + future: dès que j'aurai mon diplôme, je chercherai un travail",
+    "Future time expressions: d'ici deux ans, à partir de, d'ici là, à l'avenir",
+    "Expressing goals and probability: compter + infinitive, avoir pour but de, il est probable que"
+  ],
+  "words": [
+    {
+      "id": "fr.futur",
+      "text": "le futur",
+      "en": "future (noun)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.predire",
+      "text": "prédire",
+      "en": "to predict",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.prediction",
+      "text": "la prédiction",
+      "en": "prediction",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tendance",
+      "text": "la tendance",
+      "en": "trend",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.progres",
+      "text": "le progrès",
+      "en": "progress",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.technologie",
+      "text": "la technologie",
+      "en": "technology",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.d_ici",
+      "text": "d'ici",
+      "en": "by, within (a future time)",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.d_ici_la",
+      "text": "d'ici là",
+      "en": "by then, in the meantime",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_partir_de",
+      "text": "à partir de",
+      "en": "from, starting from",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.desormais",
+      "text": "désormais",
+      "en": "from now on",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.dorenavant",
+      "text": "dorénavant",
+      "en": "henceforth, from now on",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.tot_ou_tard",
+      "text": "tôt ou tard",
+      "en": "sooner or later",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_long_terme",
+      "text": "à long terme",
+      "en": "in the long term",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_court_terme",
+      "text": "à court terme",
+      "en": "in the short term",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_moyen_terme",
+      "text": "à moyen terme",
+      "en": "in the medium term",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.aussitot_que",
+      "text": "aussitôt que",
+      "en": "as soon as",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.dans_les_annees_a_venir",
+      "text": "dans les années à venir",
+      "en": "in the coming years",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.dans_un_premier_temps",
+      "text": "dans un premier temps",
+      "en": "at first, initially",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.probable",
+      "text": "probable",
+      "en": "probable, likely",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.probablement",
+      "text": "probablement",
+      "en": "probably",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.il_est_probable_que",
+      "text": "il est probable que",
+      "en": "it is likely that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_est_possible_que",
+      "text": "il est possible que",
+      "en": "it is possible that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_se_peut_que",
+      "text": "il se peut que",
+      "en": "it may be that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.surement",
+      "text": "sûrement",
+      "en": "surely, most likely",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.certainement",
+      "text": "certainement",
+      "en": "certainly",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.vraisemblablement",
+      "text": "vraisemblablement",
+      "en": "in all likelihood",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.improbable",
+      "text": "improbable",
+      "en": "unlikely",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.il_y_a_des_chances_que",
+      "text": "il y a des chances que",
+      "en": "there's a good chance that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.probabilite",
+      "text": "la probabilité",
+      "en": "probability",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prevision",
+      "text": "la prévision",
+      "en": "forecast",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.compter_faire_quelque_chose",
+      "text": "compter faire quelque chose",
+      "en": "to intend to do something",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avoir_pour_but_de",
+      "text": "avoir pour but de",
+      "en": "to aim to, to have the goal of",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_fixer_un_objectif",
+      "text": "se fixer un objectif",
+      "en": "to set oneself a goal",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.viser",
+      "text": "viser",
+      "en": "to aim for",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.envisager",
+      "text": "envisager",
+      "en": "to consider, to envisage",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.aspirer_a",
+      "text": "aspirer à",
+      "en": "to aspire to",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.master",
+      "text": "le master",
+      "en": "master's degree",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.licence",
+      "text": "la licence",
+      "en": "bachelor's degree",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.doctorat",
+      "text": "le doctorat",
+      "en": "doctorate, PhD",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.concours",
+      "text": "le concours",
+      "en": "competitive exam",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.passer_un_concours",
+      "text": "passer un concours",
+      "en": "to sit a competitive exam",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.cursus",
+      "text": "le cursus",
+      "en": "course of study, curriculum",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.filiere",
+      "text": "la filière",
+      "en": "stream, field of study",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.orientation",
+      "text": "l'orientation",
+      "en": "guidance, career orientation (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_orienter",
+      "text": "s'orienter",
+      "en": "to choose a path (studies, career)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_specialiser",
+      "text": "se spécialiser",
+      "en": "to specialize",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.specialisation",
+      "text": "la spécialisation",
+      "en": "specialization",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enseignement_superieur",
+      "text": "l'enseignement supérieur",
+      "en": "higher education (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.apprentissage",
+      "text": "l'apprentissage",
+      "en": "apprenticeship (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.alternance",
+      "text": "l'alternance",
+      "en": "work-study programme (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.formation_continue",
+      "text": "la formation continue",
+      "en": "continuing education",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_former",
+      "text": "se former",
+      "en": "to train (oneself)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_perfectionner",
+      "text": "se perfectionner",
+      "en": "to improve one's skills",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.connaissances",
+      "text": "les connaissances",
+      "en": "knowledge (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.secteur",
+      "text": "le secteur",
+      "en": "sector",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.domaine",
+      "text": "le domaine",
+      "en": "field, area",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.parcours",
+      "text": "le parcours",
+      "en": "path, background",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.evoluer",
+      "text": "évoluer",
+      "en": "to develop, to progress (career)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.evolution",
+      "text": "l'évolution",
+      "en": "development, progression (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reconversion",
+      "text": "la reconversion",
+      "en": "career change",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_reconvertir",
+      "text": "se reconvertir",
+      "en": "to change careers",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.creer_son_entreprise",
+      "text": "créer son entreprise",
+      "en": "to start one's own business",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.entrepreneur",
+      "text": "l'entrepreneur",
+      "en": "entrepreneur (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.marche_du_travail",
+      "text": "le marché du travail",
+      "en": "job market",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.debouche",
+      "text": "le débouché",
+      "en": "job opportunity, career prospect",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fonder_une_famille",
+      "text": "fonder une famille",
+      "en": "to start a family",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.realiser_un_reve",
+      "text": "réaliser un rêve",
+      "en": "to make a dream come true",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.accomplir",
+      "text": "accomplir",
+      "en": "to accomplish",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.realisation",
+      "text": "la réalisation",
+      "en": "achievement",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_epanouir",
+      "text": "s'épanouir",
+      "en": "to flourish, to be fulfilled",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.epanouissement",
+      "text": "l'épanouissement",
+      "en": "fulfilment (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.volonte",
+      "text": "la volonté",
+      "en": "willpower",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.perseverance",
+      "text": "la persévérance",
+      "en": "perseverance",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.perseverer",
+      "text": "persévérer",
+      "en": "to persevere",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.motivation",
+      "text": "la motivation",
+      "en": "motivation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.defi",
+      "text": "le défi",
+      "en": "challenge",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.relever_un_defi",
+      "text": "relever un défi",
+      "en": "to take up a challenge",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.stabilite",
+      "text": "la stabilité",
+      "en": "stability",
+      "pos": "noun"
+    }
+  ]
+}

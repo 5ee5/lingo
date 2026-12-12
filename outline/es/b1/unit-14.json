@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-14",
+  "lang": "es",
+  "level": "B1",
+  "index": 40,
+  "title": "Then and now",
+  "topic": "Changes in life and society, past and present, achievements and regrets, hopes for the future, looking back on learning Spanish",
+  "grammar": [
+    "Imperfect subjunctive after past wishes and emotions: Quería que vinieras; me molestó que no llamaran",
+    "ojalá + imperfect subjunctive for unlikely wishes: Ojalá tuviera más tiempo",
+    "Sequence of tenses: Espero que vengas / Esperaba que vinieras",
+    "como si + imperfect subjunctive: Habla como si fuera el jefe"
+  ],
+  "words": [
+    {
+      "id": "es.presente",
+      "text": "el presente",
+      "en": "present (time)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.actual",
+      "text": "actual",
+      "en": "current, present-day",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.actualmente",
+      "text": "actualmente",
+      "en": "currently, nowadays",
+      "pos": "adverb"
+    },
+    {
+      "id": "es.moderno",
+      "text": "moderno",
+      "en": "modern",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.antiguo",
+      "text": "antiguo",
+      "en": "old, ancient, former",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.en_aquel_entonces",
+      "text": "en aquel entonces",
+      "en": "back then",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.cambio",
+      "text": "el cambio",
+      "en": "change",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diferencia",
+      "text": "la diferencia",
+      "en": "difference",
+      "pos": "noun"
+    },
+    {
+      "id": "es.diferente",
+      "text": "diferente",
+      "en": "different",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.igual",
+      "text": "igual",
+      "en": "the same, equal",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.distinto",
+      "text": "distinto",
+      "en": "different, distinct",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.notar",
+      "text": "notar",
+      "en": "to notice",
+      "pos": "verb"
+    },
+    {
+      "id": "es.en_mis_tiempos",
+      "text": "en mis tiempos",
+      "en": "in my day",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hace_mucho_tiempo",
+      "text": "hace mucho tiempo",
+      "en": "a long time ago",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.con_el_tiempo",
+      "text": "con el tiempo",
+      "en": "over time, eventually",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.poco_a_poco",
+      "text": "poco a poco",
+      "en": "little by little",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_lo_largo_de",
+      "text": "a lo largo de",
+      "en": "throughout, over the course of",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.de_joven",
+      "text": "de joven",
+      "en": "as a young person",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.costumbre",
+      "text": "la costumbre",
+      "en": "custom, habit",
+      "pos": "noun"
+    },
+    {
+      "id": "es.acostumbrarse_a",
+      "text": "acostumbrarse a",
+      "en": "to get used to",
+      "pos": "verb"
+    },
+    {
+      "id": "es.adaptarse_a",
+      "text": "adaptarse a",
+      "en": "to adapt to",
+      "pos": "verb"
+    },
+    {
+      "id": "es.estilo_de_vida",
+      "text": "el estilo de vida",
+      "en": "lifestyle",
+      "pos": "noun"
+    },
+    {
+      "id": "es.calidad_de_vida",
+      "text": "la calidad de vida",
+      "en": "quality of life",
+      "pos": "noun"
+    },
+    {
+      "id": "es.anticuado",
+      "text": "anticuado",
+      "en": "old-fashioned, outdated",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.generacion",
+      "text": "la generación",
+      "en": "generation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.poblacion",
+      "text": "la población",
+      "en": "population",
+      "pos": "noun"
+    },
+    {
+      "id": "es.campo",
+      "text": "el campo",
+      "en": "countryside, field",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rural",
+      "text": "rural",
+      "en": "rural",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.urbano",
+      "text": "urbano",
+      "en": "urban",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.carta",
+      "text": "la carta",
+      "en": "letter (mail)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estampilla",
+      "text": "la estampilla",
+      "en": "postage stamp",
+      "pos": "noun"
+    },
+    {
+      "id": "es.telefono_fijo",
+      "text": "el teléfono fijo",
+      "en": "landline phone",
+      "pos": "noun"
+    },
+    {
+      "id": "es.casete",
+      "text": "el casete",
+      "en": "cassette",
+      "pos": "noun"
+    },
+    {
+      "id": "es.maquina_de_escribir",
+      "text": "la máquina de escribir",
+      "en": "typewriter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.comunicarse",
+      "text": "comunicarse",
+      "en": "to communicate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.conseguir",
+      "text": "conseguir",
+      "en": "to get, to achieve",
+      "pos": "verb"
+    },
+    {
+      "id": "es.alcanzar",
+      "text": "alcanzar",
+      "en": "to reach, to attain",
+      "pos": "verb"
+    },
+    {
+      "id": "es.superarse",
+      "text": "superarse",
+      "en": "to better oneself",
+      "pos": "verb"
+    },
+    {
+      "id": "es.orgullo",
+      "text": "el orgullo",
+      "en": "pride",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sacrificio",
+      "text": "el sacrificio",
+      "en": "sacrifice",
+      "pos": "noun"
+    },
+    {
+      "id": "es.satisfecho",
+      "text": "satisfecho",
+      "en": "satisfied",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.decision",
+      "text": "la decisión",
+      "en": "decision",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tomar_una_decision",
+      "text": "tomar una decisión",
+      "en": "to make a decision",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.arrepentirse_de",
+      "text": "arrepentirse de",
+      "en": "to regret",
+      "pos": "verb"
+    },
+    {
+      "id": "es.arrepentido",
+      "text": "arrepentido",
+      "en": "regretful, sorry",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.lamentar",
+      "text": "lamentar",
+      "en": "to regret, to be sorry about",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ni_modo",
+      "text": "ni modo",
+      "en": "oh well, it can't be helped",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.aprovechar",
+      "text": "aprovechar",
+      "en": "to make the most of, to take advantage of",
+      "pos": "verb"
+    },
+    {
+      "id": "es.perder_el_tiempo",
+      "text": "perder el tiempo",
+      "en": "to waste time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dejar_pasar",
+      "text": "dejar pasar",
+      "en": "to let (a chance) slip by",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.equivocado",
+      "text": "equivocado",
+      "en": "wrong, mistaken",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.agradecer",
+      "text": "agradecer",
+      "en": "to be grateful for, to thank",
+      "pos": "verb"
+    },
+    {
+      "id": "es.agradecido",
+      "text": "agradecido",
+      "en": "grateful",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.dar_miedo",
+      "text": "dar miedo",
+      "en": "to scare (someone)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dar_verguenza",
+      "text": "dar vergüenza",
+      "en": "to embarrass (someone)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.dar_risa",
+      "text": "dar risa",
+      "en": "to make (someone) laugh",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.fastidiar",
+      "text": "fastidiar",
+      "en": "to annoy, to bother",
+      "pos": "verb"
+    },
+    {
+      "id": "es.decepcionado",
+      "text": "decepcionado",
+      "en": "disappointed",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.frustrado",
+      "text": "frustrado",
+      "en": "frustrated",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.obligar_a",
+      "text": "obligar a",
+      "en": "to force, to make (someone do)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.impedir",
+      "text": "impedir",
+      "en": "to prevent",
+      "pos": "verb"
+    },
+    {
+      "id": "es.temer",
+      "text": "temer",
+      "en": "to fear",
+      "pos": "verb"
+    },
+    {
+      "id": "es.nostalgia",
+      "text": "la nostalgia",
+      "en": "nostalgia",
+      "pos": "noun"
+    },
+    {
+      "id": "es.nostalgico",
+      "text": "nostálgico",
+      "en": "nostalgic",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.aliviado",
+      "text": "aliviado",
+      "en": "relieved",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.esperanza",
+      "text": "la esperanza",
+      "en": "hope",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ilusion",
+      "text": "la ilusión",
+      "en": "hope, excitement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ilusionado",
+      "text": "ilusionado",
+      "en": "excited, hopeful",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.hacerse_ilusiones",
+      "text": "hacerse ilusiones",
+      "en": "to get one's hopes up",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.pedir_un_deseo",
+      "text": "pedir un deseo",
+      "en": "to make a wish",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hacerse_realidad",
+      "text": "hacerse realidad",
+      "en": "to come true",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.como_si_nada",
+      "text": "como si nada",
+      "en": "as if nothing happened",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.hacer_como_si",
+      "text": "hacer como si",
+      "en": "to act as if, to pretend",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.presumir",
+      "text": "presumir",
+      "en": "to show off, to brag",
+      "pos": "verb"
+    },
+    {
+      "id": "es.presumido",
+      "text": "presumido",
+      "en": "show-off, conceited",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.mandon",
+      "text": "mandón",
+      "en": "bossy",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.comportarse",
+      "text": "comportarse",
+      "en": "to behave",
+      "pos": "verb"
+    },
+    {
+      "id": "es.nivel",
+      "text": "el nivel",
+      "en": "level",
+      "pos": "noun"
+    }
+  ]
+}

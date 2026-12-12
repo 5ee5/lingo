@@ -1,0 +1,376 @@
+{
+  "id": "es-a2-08",
+  "lang": "es",
+  "level": "A2",
+  "index": 20,
+  "title": "At work",
+  "topic": "Jobs and professions, the workplace, job interviews, skills and responsibilities",
+  "grammar": [
+    "Indirect object pronouns: me, te, le, nos, les: Le mando el informe a mi jefa",
+    "Verbs like gustar: interesar, importar, molestar, parecer: Me interesa el puesto",
+    "saber vs. conocer: sé usar Excel / conozco a la gerente",
+    "Personal a before people: Busco a un ingeniero"
+  ],
+  "words": [
+    {
+      "id": "es.abogado",
+      "text": "el abogado",
+      "en": "lawyer (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.abogada",
+      "text": "la abogada",
+      "en": "lawyer (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ingeniero",
+      "text": "el ingeniero",
+      "en": "engineer (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ingeniera",
+      "text": "la ingeniera",
+      "en": "engineer (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contador",
+      "text": "el contador",
+      "en": "accountant (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contadora",
+      "text": "la contadora",
+      "en": "accountant (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jefe",
+      "text": "el jefe",
+      "en": "boss (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.jefa",
+      "text": "la jefa",
+      "en": "boss (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.empleado",
+      "text": "el empleado",
+      "en": "employee (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.empleada",
+      "text": "la empleada",
+      "en": "employee (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gerente",
+      "text": "el gerente",
+      "en": "manager",
+      "pos": "noun"
+    },
+    {
+      "id": "es.secretaria",
+      "text": "la secretaria",
+      "en": "secretary (female)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.arquitecto",
+      "text": "el arquitecto",
+      "en": "architect",
+      "pos": "noun"
+    },
+    {
+      "id": "es.periodista",
+      "text": "el periodista",
+      "en": "journalist",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cocinero",
+      "text": "el cocinero",
+      "en": "cook (male)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mecanico",
+      "text": "el mecánico",
+      "en": "mechanic",
+      "pos": "noun"
+    },
+    {
+      "id": "es.programador",
+      "text": "el programador",
+      "en": "programmer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.dentista",
+      "text": "el dentista",
+      "en": "dentist",
+      "pos": "noun"
+    },
+    {
+      "id": "es.interesar",
+      "text": "interesar",
+      "en": "to interest",
+      "pos": "verb"
+    },
+    {
+      "id": "es.importar",
+      "text": "importar",
+      "en": "to matter, to care about",
+      "pos": "verb"
+    },
+    {
+      "id": "es.molestar",
+      "text": "molestar",
+      "en": "to bother",
+      "pos": "verb"
+    },
+    {
+      "id": "es.parecer",
+      "text": "parecer",
+      "en": "to seem, to think of",
+      "pos": "verb"
+    },
+    {
+      "id": "es.saber",
+      "text": "saber",
+      "en": "to know (facts, how to)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.me_interesa",
+      "text": "me interesa",
+      "en": "I'm interested in",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.empresa",
+      "text": "la empresa",
+      "en": "company, business",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fabrica",
+      "text": "la fábrica",
+      "en": "factory",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sueldo",
+      "text": "el sueldo",
+      "en": "salary, pay",
+      "pos": "noun"
+    },
+    {
+      "id": "es.horario",
+      "text": "el horario",
+      "en": "schedule, working hours",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escritorio",
+      "text": "el escritorio",
+      "en": "desk",
+      "pos": "noun"
+    },
+    {
+      "id": "es.impresora",
+      "text": "la impresora",
+      "en": "printer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.entrevista",
+      "text": "la entrevista",
+      "en": "job interview",
+      "pos": "noun"
+    },
+    {
+      "id": "es.curriculum",
+      "text": "el currículum",
+      "en": "résumé, CV",
+      "pos": "noun"
+    },
+    {
+      "id": "es.experiencia",
+      "text": "la experiencia",
+      "en": "experience",
+      "pos": "noun"
+    },
+    {
+      "id": "es.solicitud",
+      "text": "la solicitud",
+      "en": "application",
+      "pos": "noun"
+    },
+    {
+      "id": "es.candidato",
+      "text": "el candidato",
+      "en": "candidate",
+      "pos": "noun"
+    },
+    {
+      "id": "es.contratar",
+      "text": "contratar",
+      "en": "to hire",
+      "pos": "verb"
+    },
+    {
+      "id": "es.responsabilidad",
+      "text": "la responsabilidad",
+      "en": "responsibility",
+      "pos": "noun"
+    },
+    {
+      "id": "es.equipo",
+      "text": "el equipo",
+      "en": "team",
+      "pos": "noun"
+    },
+    {
+      "id": "es.trabajar_en_equipo",
+      "text": "trabajar en equipo",
+      "en": "to work in a team",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.puntual",
+      "text": "puntual",
+      "en": "punctual",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.creativo",
+      "text": "creativo",
+      "en": "creative",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.titulo",
+      "text": "el título",
+      "en": "degree, diploma",
+      "pos": "noun"
+    },
+    {
+      "id": "es.enviar",
+      "text": "enviar",
+      "en": "to send",
+      "pos": "verb"
+    },
+    {
+      "id": "es.informe",
+      "text": "el informe",
+      "en": "report",
+      "pos": "noun"
+    },
+    {
+      "id": "es.correo_electronico",
+      "text": "el correo electrónico",
+      "en": "email",
+      "pos": "noun"
+    },
+    {
+      "id": "es.imprimir",
+      "text": "imprimir",
+      "en": "to print",
+      "pos": "verb"
+    },
+    {
+      "id": "es.junta",
+      "text": "la junta",
+      "en": "work meeting",
+      "pos": "noun"
+    },
+    {
+      "id": "es.firmar",
+      "text": "firmar",
+      "en": "to sign",
+      "pos": "verb"
+    },
+    {
+      "id": "es.negocio",
+      "text": "el negocio",
+      "en": "business, shop",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ganar",
+      "text": "ganar",
+      "en": "to earn, to win",
+      "pos": "verb"
+    },
+    {
+      "id": "es.de_tiempo_completo",
+      "text": "de tiempo completo",
+      "en": "full-time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.de_medio_tiempo",
+      "text": "de medio tiempo",
+      "en": "part-time",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.renunciar",
+      "text": "renunciar",
+      "en": "to quit, to resign",
+      "pos": "verb"
+    },
+    {
+      "id": "es.despedir",
+      "text": "despedir",
+      "en": "to fire, to dismiss",
+      "pos": "verb"
+    },
+    {
+      "id": "es.carrera",
+      "text": "la carrera",
+      "en": "career, university degree",
+      "pos": "noun"
+    },
+    {
+      "id": "es.anuncio",
+      "text": "el anuncio",
+      "en": "ad, advertisement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oferta_de_trabajo",
+      "text": "la oferta de trabajo",
+      "en": "job offer",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.explicar",
+      "text": "explicar",
+      "en": "to explain",
+      "pos": "verb"
+    },
+    {
+      "id": "es.preguntar",
+      "text": "preguntar",
+      "en": "to ask (a question)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.ensenar",
+      "text": "enseñar",
+      "en": "to teach, to show",
+      "pos": "verb"
+    }
+  ]
+}

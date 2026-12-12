@@ -1,0 +1,484 @@
+{
+  "id": "es-b1-04",
+  "lang": "es",
+  "level": "B1",
+  "index": 30,
+  "title": "In the news",
+  "topic": "News and media, headlines, current events, crime and accidents, newspapers, TV and podcasts",
+  "grammar": [
+    "Pluperfect: había + past participle: Cuando llegó la policía, el ladrón ya había escapado",
+    "Passive voice with ser: El puente fue construido en 1990",
+    "Reported speech: dice que… / dijo que estaba cansado, que había llegado tarde",
+    "Reporting verbs: contar, explicar, asegurar, anunciar, afirmar"
+  ],
+  "words": [
+    {
+      "id": "es.noticia",
+      "text": "la noticia",
+      "en": "news item, piece of news",
+      "pos": "noun"
+    },
+    {
+      "id": "es.periodico",
+      "text": "el periódico",
+      "en": "newspaper",
+      "pos": "noun"
+    },
+    {
+      "id": "es.revista",
+      "text": "la revista",
+      "en": "magazine",
+      "pos": "noun"
+    },
+    {
+      "id": "es.noticiero",
+      "text": "el noticiero",
+      "en": "TV news program",
+      "pos": "noun"
+    },
+    {
+      "id": "es.radio",
+      "text": "la radio",
+      "en": "radio",
+      "pos": "noun"
+    },
+    {
+      "id": "es.podcast",
+      "text": "el pódcast",
+      "en": "podcast",
+      "pos": "noun"
+    },
+    {
+      "id": "es.titular",
+      "text": "el titular",
+      "en": "headline",
+      "pos": "noun"
+    },
+    {
+      "id": "es.articulo",
+      "text": "el artículo",
+      "en": "article",
+      "pos": "noun"
+    },
+    {
+      "id": "es.portada",
+      "text": "la portada",
+      "en": "front page, cover",
+      "pos": "noun"
+    },
+    {
+      "id": "es.reportaje",
+      "text": "el reportaje",
+      "en": "news report, feature",
+      "pos": "noun"
+    },
+    {
+      "id": "es.prensa",
+      "text": "la prensa",
+      "en": "the press",
+      "pos": "noun"
+    },
+    {
+      "id": "es.medios_de_comunicacion",
+      "text": "los medios de comunicación",
+      "en": "the media",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.reportero",
+      "text": "el reportero",
+      "en": "reporter",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presentador",
+      "text": "el presentador",
+      "en": "presenter, TV host",
+      "pos": "noun"
+    },
+    {
+      "id": "es.lector",
+      "text": "el lector",
+      "en": "reader",
+      "pos": "noun"
+    },
+    {
+      "id": "es.oyente",
+      "text": "el oyente",
+      "en": "listener",
+      "pos": "noun"
+    },
+    {
+      "id": "es.televidente",
+      "text": "el televidente",
+      "en": "TV viewer",
+      "pos": "noun"
+    },
+    {
+      "id": "es.corresponsal",
+      "text": "el corresponsal",
+      "en": "correspondent",
+      "pos": "noun"
+    },
+    {
+      "id": "es.actualidad",
+      "text": "la actualidad",
+      "en": "current affairs",
+      "pos": "noun"
+    },
+    {
+      "id": "es.acontecimiento",
+      "text": "el acontecimiento",
+      "en": "event, happening",
+      "pos": "noun"
+    },
+    {
+      "id": "es.suceso",
+      "text": "el suceso",
+      "en": "incident (in the news)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.gobierno",
+      "text": "el gobierno",
+      "en": "government",
+      "pos": "noun"
+    },
+    {
+      "id": "es.presidente",
+      "text": "el presidente",
+      "en": "president",
+      "pos": "noun"
+    },
+    {
+      "id": "es.eleccion",
+      "text": "la elección",
+      "en": "election",
+      "pos": "noun"
+    },
+    {
+      "id": "es.anunciar",
+      "text": "anunciar",
+      "en": "to announce",
+      "pos": "verb"
+    },
+    {
+      "id": "es.afirmar",
+      "text": "afirmar",
+      "en": "to state, to claim",
+      "pos": "verb"
+    },
+    {
+      "id": "es.asegurar",
+      "text": "asegurar",
+      "en": "to assure, to insist",
+      "pos": "verb"
+    },
+    {
+      "id": "es.informar",
+      "text": "informar",
+      "en": "to report, to inform",
+      "pos": "verb"
+    },
+    {
+      "id": "es.declarar",
+      "text": "declarar",
+      "en": "to declare, to testify",
+      "pos": "verb"
+    },
+    {
+      "id": "es.negar",
+      "text": "negar",
+      "en": "to deny",
+      "pos": "verb"
+    },
+    {
+      "id": "es.segun",
+      "text": "según",
+      "en": "according to",
+      "pos": "preposition"
+    },
+    {
+      "id": "es.fuente",
+      "text": "la fuente",
+      "en": "source (of information)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.declaracion",
+      "text": "la declaración",
+      "en": "statement",
+      "pos": "noun"
+    },
+    {
+      "id": "es.testigo",
+      "text": "el testigo",
+      "en": "witness",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rumor",
+      "text": "el rumor",
+      "en": "rumor",
+      "pos": "noun"
+    },
+    {
+      "id": "es.informacion",
+      "text": "la información",
+      "en": "information",
+      "pos": "noun"
+    },
+    {
+      "id": "es.canal",
+      "text": "el canal",
+      "en": "TV channel",
+      "pos": "noun"
+    },
+    {
+      "id": "es.programa",
+      "text": "el programa",
+      "en": "program, show",
+      "pos": "noun"
+    },
+    {
+      "id": "es.transmitir",
+      "text": "transmitir",
+      "en": "to broadcast",
+      "pos": "verb"
+    },
+    {
+      "id": "es.en_vivo",
+      "text": "en vivo",
+      "en": "live (broadcast)",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.audiencia",
+      "text": "la audiencia",
+      "en": "audience",
+      "pos": "noun"
+    },
+    {
+      "id": "es.episodio",
+      "text": "el episodio",
+      "en": "episode",
+      "pos": "noun"
+    },
+    {
+      "id": "es.crimen",
+      "text": "el crimen",
+      "en": "crime (in general)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.delito",
+      "text": "el delito",
+      "en": "offense, crime",
+      "pos": "noun"
+    },
+    {
+      "id": "es.criminal",
+      "text": "el criminal",
+      "en": "criminal",
+      "pos": "noun"
+    },
+    {
+      "id": "es.robo",
+      "text": "el robo",
+      "en": "robbery, theft",
+      "pos": "noun"
+    },
+    {
+      "id": "es.asalto",
+      "text": "el asalto",
+      "en": "mugging, holdup",
+      "pos": "noun"
+    },
+    {
+      "id": "es.asaltar",
+      "text": "asaltar",
+      "en": "to mug, to hold up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.detener",
+      "text": "detener",
+      "en": "to arrest, to detain",
+      "pos": "verb"
+    },
+    {
+      "id": "es.carcel",
+      "text": "la cárcel",
+      "en": "jail, prison",
+      "pos": "noun"
+    },
+    {
+      "id": "es.juez",
+      "text": "el juez",
+      "en": "judge",
+      "pos": "noun"
+    },
+    {
+      "id": "es.juicio",
+      "text": "el juicio",
+      "en": "trial",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sospechoso",
+      "text": "el sospechoso",
+      "en": "suspect",
+      "pos": "noun"
+    },
+    {
+      "id": "es.victima",
+      "text": "la víctima",
+      "en": "victim",
+      "pos": "noun"
+    },
+    {
+      "id": "es.investigar",
+      "text": "investigar",
+      "en": "to investigate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.investigacion",
+      "text": "la investigación",
+      "en": "investigation",
+      "pos": "noun"
+    },
+    {
+      "id": "es.escapar",
+      "text": "escapar",
+      "en": "to escape",
+      "pos": "verb"
+    },
+    {
+      "id": "es.desaparecer",
+      "text": "desaparecer",
+      "en": "to disappear",
+      "pos": "verb"
+    },
+    {
+      "id": "es.morir",
+      "text": "morir",
+      "en": "to die",
+      "pos": "verb"
+    },
+    {
+      "id": "es.muerto",
+      "text": "el muerto",
+      "en": "dead person, fatality",
+      "pos": "noun"
+    },
+    {
+      "id": "es.choque",
+      "text": "el choque",
+      "en": "crash, collision",
+      "pos": "noun"
+    },
+    {
+      "id": "es.herido",
+      "text": "herido",
+      "en": "injured",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.atropellar",
+      "text": "atropellar",
+      "en": "to run over (a person)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.conductor",
+      "text": "el conductor",
+      "en": "driver",
+      "pos": "noun"
+    },
+    {
+      "id": "es.peaton",
+      "text": "el peatón",
+      "en": "pedestrian",
+      "pos": "noun"
+    },
+    {
+      "id": "es.rescate",
+      "text": "el rescate",
+      "en": "rescue",
+      "pos": "noun"
+    },
+    {
+      "id": "es.construir",
+      "text": "construir",
+      "en": "to build",
+      "pos": "verb"
+    },
+    {
+      "id": "es.puente",
+      "text": "el puente",
+      "en": "bridge",
+      "pos": "noun"
+    },
+    {
+      "id": "es.inaugurar",
+      "text": "inaugurar",
+      "en": "to open officially, to inaugurate",
+      "pos": "verb"
+    },
+    {
+      "id": "es.rescatar",
+      "text": "rescatar",
+      "en": "to rescue",
+      "pos": "verb"
+    },
+    {
+      "id": "es.causar",
+      "text": "causar",
+      "en": "to cause",
+      "pos": "verb"
+    },
+    {
+      "id": "es.provocar",
+      "text": "provocar",
+      "en": "to cause, to trigger",
+      "pos": "verb"
+    },
+    {
+      "id": "es.politico",
+      "text": "el político",
+      "en": "politician",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ley",
+      "text": "la ley",
+      "en": "law",
+      "pos": "noun"
+    },
+    {
+      "id": "es.crisis",
+      "text": "la crisis",
+      "en": "crisis",
+      "pos": "noun"
+    },
+    {
+      "id": "es.protesta",
+      "text": "la protesta",
+      "en": "protest",
+      "pos": "noun"
+    },
+    {
+      "id": "es.manifestacion",
+      "text": "la manifestación",
+      "en": "demonstration, march",
+      "pos": "noun"
+    },
+    {
+      "id": "es.votar",
+      "text": "votar",
+      "en": "to vote",
+      "pos": "verb"
+    }
+  ]
+}

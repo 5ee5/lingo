@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-11",
+  "lang": "fr",
+  "level": "B1",
+  "index": 37,
+  "title": "He said, she said",
+  "topic": "Passing on messages, reporting conversations and gossip, interviews, misunderstandings between people",
+  "grammar": [
+    "Reported speech in the present: il dit que, elle demande si, il veut savoir ce que",
+    "Reporting verbs: expliquer, répondre, annoncer, promettre, demander de",
+    "Reported speech in the past with tense changes: il a dit qu'il était malade, qu'il viendrait",
+    "Reported questions and commands: elle m'a demandé où j'habitais, il m'a dit de partir"
+  ],
+  "words": [
+    {
+      "id": "fr.entendre",
+      "text": "entendre",
+      "en": "to hear",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.question",
+      "text": "la question",
+      "en": "question",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.poser_une_question",
+      "text": "poser une question",
+      "en": "to ask a question",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.conversation",
+      "text": "la conversation",
+      "en": "conversation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.discuter",
+      "text": "discuter",
+      "en": "to discuss, to chat",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.voix",
+      "text": "la voix",
+      "en": "voice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.promettre",
+      "text": "promettre",
+      "en": "to promise",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.promesse",
+      "text": "la promesse",
+      "en": "promise",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ordonner",
+      "text": "ordonner",
+      "en": "to order, to command",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.supplier",
+      "text": "supplier",
+      "en": "to beg",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.preciser",
+      "text": "préciser",
+      "en": "to specify, to add a detail",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mentionner",
+      "text": "mentionner",
+      "en": "to mention",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.chuchoter",
+      "text": "chuchoter",
+      "en": "to whisper",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.murmurer",
+      "text": "murmurer",
+      "en": "to murmur",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.crier",
+      "text": "crier",
+      "en": "to shout",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.s_ecrier",
+      "text": "s'écrier",
+      "en": "to exclaim",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.a_voix_basse",
+      "text": "à voix basse",
+      "en": "in a low voice",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_voix_haute",
+      "text": "à voix haute",
+      "en": "out loud",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.il_parait_que",
+      "text": "il paraît que",
+      "en": "apparently, it seems that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.on_dit_que",
+      "text": "on dit que",
+      "en": "people say that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.entendre_dire_que",
+      "text": "entendre dire que",
+      "en": "to hear (it said) that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.d_apres",
+      "text": "d'après",
+      "en": "according to",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.bouche_a_oreille",
+      "text": "le bouche-à-oreille",
+      "en": "word of mouth",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bruit_court_que",
+      "text": "le bruit court que",
+      "en": "there's a rumour that",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.potins",
+      "text": "les potins",
+      "en": "gossip (chit-chat)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ragots",
+      "text": "les ragots",
+      "en": "gossip (malicious)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bavarder",
+      "text": "bavarder",
+      "en": "to chat, to gossip",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.secret",
+      "text": "le secret",
+      "en": "secret",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.garder_un_secret",
+      "text": "garder un secret",
+      "en": "to keep a secret",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.indiscret",
+      "text": "indiscret",
+      "en": "nosy, indiscreet",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.mentir",
+      "text": "mentir",
+      "en": "to lie (tell lies)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mensonge",
+      "text": "le mensonge",
+      "en": "lie",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.menteur",
+      "text": "le menteur",
+      "en": "liar",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.avouer",
+      "text": "avouer",
+      "en": "to confess, to admit",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.jurer",
+      "text": "jurer",
+      "en": "to swear",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.cacher",
+      "text": "cacher",
+      "en": "to hide",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reveler",
+      "text": "révéler",
+      "en": "to reveal",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.confidence",
+      "text": "la confidence",
+      "en": "confidence, secret shared",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.discret",
+      "text": "discret",
+      "en": "discreet",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.faire_semblant",
+      "text": "faire semblant",
+      "en": "to pretend",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.exagerer",
+      "text": "exagérer",
+      "en": "to exaggerate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.inventer",
+      "text": "inventer",
+      "en": "to make up, to invent",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.interviewer",
+      "text": "interviewer",
+      "en": "to interview",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.interlocuteur",
+      "text": "l'interlocuteur",
+      "en": "person one is talking to",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.declaration",
+      "text": "la déclaration",
+      "en": "statement",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.propos",
+      "text": "les propos",
+      "en": "remarks, words (said)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.citer",
+      "text": "citer",
+      "en": "to quote",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.citation",
+      "text": "la citation",
+      "en": "quotation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.interrompre",
+      "text": "interrompre",
+      "en": "to interrupt",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_taire",
+      "text": "se taire",
+      "en": "to be quiet, to keep silent",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.remarquer",
+      "text": "remarquer",
+      "en": "to notice, to remark",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.remarque",
+      "text": "la remarque",
+      "en": "remark, comment",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.repliquer",
+      "text": "répliquer",
+      "en": "to reply, to retort",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.ton",
+      "text": "le ton",
+      "en": "tone (of voice)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mal_comprendre",
+      "text": "mal comprendre",
+      "en": "to misunderstand",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.confondre",
+      "text": "confondre",
+      "en": "to confuse, to mix up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.confusion",
+      "text": "la confusion",
+      "en": "confusion",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quiproquo",
+      "text": "le quiproquo",
+      "en": "mix-up (mistaken identity)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vouloir_dire",
+      "text": "vouloir dire",
+      "en": "to mean",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.sens",
+      "text": "le sens",
+      "en": "meaning",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.explication",
+      "text": "l'explication",
+      "en": "explanation (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.signifier",
+      "text": "signifier",
+      "en": "to mean, to signify",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.sous_entendu",
+      "text": "le sous-entendu",
+      "en": "hint, implication",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.faire_allusion_a",
+      "text": "faire allusion à",
+      "en": "to allude to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_moquer_de",
+      "text": "se moquer de",
+      "en": "to make fun of",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.verifier",
+      "text": "vérifier",
+      "en": "to check",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.avertir",
+      "text": "avertir",
+      "en": "to warn",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.menacer",
+      "text": "menacer",
+      "en": "to threaten",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.persuader",
+      "text": "persuader",
+      "en": "to persuade",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.deviner",
+      "text": "deviner",
+      "en": "to guess",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.soupconner",
+      "text": "soupçonner",
+      "en": "to suspect",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.par_ecrit",
+      "text": "par écrit",
+      "en": "in writing",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.de_vive_voix",
+      "text": "de vive voix",
+      "en": "in person, by word of mouth",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_personne",
+      "text": "en personne",
+      "en": "in person",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.porte_parole",
+      "text": "le porte-parole",
+      "en": "spokesperson",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.temoigner",
+      "text": "témoigner",
+      "en": "to testify",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.temoignage",
+      "text": "le témoignage",
+      "en": "testimony, account",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.insinuer",
+      "text": "insinuer",
+      "en": "to insinuate",
+      "pos": "verb"
+    }
+  ]
+}

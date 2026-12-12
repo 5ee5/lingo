@@ -1,0 +1,376 @@
+{
+  "id": "fr-a2-09",
+  "lang": "fr",
+  "level": "A2",
+  "index": 21,
+  "title": "Going on a trip",
+  "topic": "Planning holidays, booking hotels and train tickets, at the station and airport, future travel plans",
+  "grammar": [
+    "The pronoun y for places: j'y vais en train, on y reste une semaine",
+    "Futur simple of regular verbs: je partirai, nous visiterons",
+    "Irregular futur simple: j'irai, je serai, j'aurai, je ferai, je viendrai",
+    "Si + present + futur: s'il fait beau, nous irons à la plage"
+  ],
+  "words": [
+    {
+      "id": "fr.y",
+      "text": "y",
+      "en": "there (pronoun for places)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.sejour",
+      "text": "le séjour",
+      "en": "stay (holiday)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.destination",
+      "text": "la destination",
+      "en": "destination",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pays",
+      "text": "le pays",
+      "en": "country",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.a_l_etranger",
+      "text": "à l'étranger",
+      "en": "abroad",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.prevoir",
+      "text": "prévoir",
+      "en": "to plan, to foresee",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reserver",
+      "text": "réserver",
+      "en": "to book, to reserve",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reservation",
+      "text": "la réservation",
+      "en": "booking, reservation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.reception",
+      "text": "la réception",
+      "en": "reception (desk)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chambre_double",
+      "text": "la chambre double",
+      "en": "double room",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.complet",
+      "text": "complet",
+      "en": "full, fully booked",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.demi_pension",
+      "text": "la demi-pension",
+      "en": "half board",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bagages",
+      "text": "les bagages",
+      "en": "luggage (m pl)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ascenseur",
+      "text": "l'ascenseur",
+      "en": "lift, elevator (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.compris",
+      "text": "compris",
+      "en": "included",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vue",
+      "text": "la vue",
+      "en": "view",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.auberge_de_jeunesse",
+      "text": "l'auberge de jeunesse",
+      "en": "youth hostel (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gite",
+      "text": "le gîte",
+      "en": "holiday cottage",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aller_simple",
+      "text": "l'aller simple",
+      "en": "one-way ticket (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aller_retour",
+      "text": "l'aller-retour",
+      "en": "return ticket (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.guichet",
+      "text": "le guichet",
+      "en": "ticket office",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.quai",
+      "text": "le quai",
+      "en": "platform (at a station)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.voie",
+      "text": "la voie",
+      "en": "track (at a station)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.composter",
+      "text": "composter",
+      "en": "to validate (a ticket)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.depart",
+      "text": "le départ",
+      "en": "departure",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.arrivee",
+      "text": "l'arrivée",
+      "en": "arrival (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.horaire",
+      "text": "l'horaire",
+      "en": "timetable (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.correspondance",
+      "text": "la correspondance",
+      "en": "connection (train, flight)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tgv",
+      "text": "le TGV",
+      "en": "high-speed train",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.direct",
+      "text": "direct",
+      "en": "direct",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.passeport",
+      "text": "le passeport",
+      "en": "passport",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enregistrement",
+      "text": "l'enregistrement",
+      "en": "check-in (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carte_d_embarquement",
+      "text": "la carte d'embarquement",
+      "en": "boarding pass",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.porte_d_embarquement",
+      "text": "la porte d'embarquement",
+      "en": "boarding gate",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.douane",
+      "text": "la douane",
+      "en": "customs",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.passager",
+      "text": "le passager",
+      "en": "passenger",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.decoller",
+      "text": "décoller",
+      "en": "to take off",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.atterrir",
+      "text": "atterrir",
+      "en": "to land",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.siege",
+      "text": "le siège",
+      "en": "seat",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bagage_a_main",
+      "text": "le bagage à main",
+      "en": "hand luggage",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.en_avance",
+      "text": "en avance",
+      "en": "early, ahead of time",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.annuler",
+      "text": "annuler",
+      "en": "to cancel",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.carte_d_identite",
+      "text": "la carte d'identité",
+      "en": "identity card",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.frontiere",
+      "text": "la frontière",
+      "en": "border",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.guide",
+      "text": "le guide",
+      "en": "guide, guidebook",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.office_de_tourisme",
+      "text": "l'office de tourisme",
+      "en": "tourist office (m)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.monument",
+      "text": "le monument",
+      "en": "monument",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chateau",
+      "text": "le château",
+      "en": "castle",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prochain",
+      "text": "prochain",
+      "en": "next",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.semaine_prochaine",
+      "text": "la semaine prochaine",
+      "en": "next week",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avenir",
+      "text": "l'avenir",
+      "en": "future (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jour",
+      "text": "un jour",
+      "en": "one day, someday",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.profiter_de",
+      "text": "profiter de",
+      "en": "to make the most of, to enjoy",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.decouvrir",
+      "text": "découvrir",
+      "en": "to discover",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.louer",
+      "text": "louer",
+      "en": "to rent",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.se_baigner",
+      "text": "se baigner",
+      "en": "to go swimming, to bathe",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bronzer",
+      "text": "bronzer",
+      "en": "to sunbathe, to get a tan",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.croisiere",
+      "text": "la croisière",
+      "en": "cruise",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.faire_sa_valise",
+      "text": "faire sa valise",
+      "en": "to pack one's suitcase",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.excursion",
+      "text": "l'excursion",
+      "en": "excursion, day trip (f)",
+      "pos": "noun"
+    }
+  ]
+}

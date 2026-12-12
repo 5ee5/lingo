@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-01",
+  "lang": "fr",
+  "level": "A1",
+  "index": 1,
+  "title": "Hello!",
+  "topic": "Greeting people, saying goodbye, introducing yourself, giving your name and nationality, polite expressions",
+  "grammar": [
+    "Subject pronouns: je, tu, il, elle, nous, vous, ils, elles",
+    "Present tense of être: je suis, tu es, il est, vous êtes",
+    "Tu vs vous: Comment tu t'appelles ? / Comment vous appelez-vous ?",
+    "Masculine and feminine nationalities: il est français, elle est française"
+  ],
+  "words": [
+    {
+      "id": "fr.bonjour",
+      "text": "bonjour",
+      "en": "hello, good morning",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.salut",
+      "text": "salut",
+      "en": "hi, bye (informal)",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.bonsoir",
+      "text": "bonsoir",
+      "en": "good evening",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.au_revoir",
+      "text": "au revoir",
+      "en": "goodbye",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_bientot",
+      "text": "à bientôt",
+      "en": "see you soon",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.bonne_nuit",
+      "text": "bonne nuit",
+      "en": "good night",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.merci",
+      "text": "merci",
+      "en": "thank you",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.s_il_vous_plait",
+      "text": "s'il vous plaît",
+      "en": "please (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.s_il_te_plait",
+      "text": "s'il te plaît",
+      "en": "please (informal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.de_rien",
+      "text": "de rien",
+      "en": "you're welcome",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.excusez_moi",
+      "text": "excusez-moi",
+      "en": "excuse me (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pardon",
+      "text": "pardon",
+      "en": "sorry, pardon",
+      "pos": "interjection"
+    },
+    {
+      "id": "fr.ca_va",
+      "text": "ça va ?",
+      "en": "how are you? / how's it going?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.comment_allez_vous",
+      "text": "comment allez-vous ?",
+      "en": "how are you? (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.bien",
+      "text": "bien",
+      "en": "well, fine",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.tres_bien",
+      "text": "très bien",
+      "en": "very well",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.madame",
+      "text": "madame",
+      "en": "Mrs, madam",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.monsieur",
+      "text": "monsieur",
+      "en": "Mr, sir",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.je",
+      "text": "je",
+      "en": "I",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.tu",
+      "text": "tu",
+      "en": "you (informal singular)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.il",
+      "text": "il",
+      "en": "he",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.elle",
+      "text": "elle",
+      "en": "she",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.nous",
+      "text": "nous",
+      "en": "we",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.vous",
+      "text": "vous",
+      "en": "you (formal or plural)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.ils",
+      "text": "ils",
+      "en": "they (masculine or mixed)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.elles",
+      "text": "elles",
+      "en": "they (feminine)",
+      "pos": "pronoun"
+    },
+    {
+      "id": "fr.etre",
+      "text": "être",
+      "en": "to be",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.oui",
+      "text": "oui",
+      "en": "yes",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.non",
+      "text": "non",
+      "en": "no",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.et",
+      "text": "et",
+      "en": "and",
+      "pos": "conjunction"
+    },
+    {
+      "id": "fr.s_appeler",
+      "text": "s'appeler",
+      "en": "to be called",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.je_m_appelle",
+      "text": "je m'appelle",
+      "en": "my name is",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.comment_tu_t_appelles",
+      "text": "comment tu t'appelles ?",
+      "en": "what's your name? (informal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.comment_vous_appelez_vous",
+      "text": "comment vous appelez-vous ?",
+      "en": "what's your name? (formal)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.prenom",
+      "text": "le prénom",
+      "en": "first name",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.enchante",
+      "text": "enchanté",
+      "en": "pleased to meet you",
+      "pos": "adjective"
+    }
+  ]
+}

@@ -7,6 +7,8 @@
 //!   lingo-server make-admin EMAIL             give a user admin rights
 //!   lingo-server backup                       write a backup now
 //!   lingo-server check-outline                validate the course outline
+//!   lingo-server draft-outline LANG LEVEL UNITS WORDS
+//!                                             draft one level of an outline with Claude
 
 mod admin;
 mod auth;
@@ -17,6 +19,7 @@ mod db;
 mod error;
 mod handlers;
 mod llm;
+mod outline_draft;
 mod state;
 mod tts;
 
@@ -161,6 +164,12 @@ async fn main() -> anyhow::Result<()> {
             }
             Ok(())
         }
+        ["draft-outline", rest @ ..] => {
+            let db = db::connect(&cfg.db_path()).await?;
+            let key = cfg.anthropic_api_key.clone().context("ANTHROPIC_API_KEY is not set")?;
+            let llm = llm::Llm::new(key, cfg.anthropic_base_url.clone(), cfg.model.clone(), db)?;
+            outline_draft::run(&llm, &cfg.outline_dir, rest).await
+        }
         ["create-invite"] => {
             let db = db::connect(&cfg.db_path()).await?;
             println!("{}", admin::create_invite_code(&db).await?.code);
@@ -196,7 +205,7 @@ async fn main() -> anyhow::Result<()> {
             Ok(())
         }
         _ => bail!(
-            "usage: lingo-server [serve | check-outline | create-invite | reset-password EMAIL PASSWORD | make-admin EMAIL | backup]"
+            "usage: lingo-server [serve | check-outline | draft-outline LANG LEVEL UNITS WORDS | create-invite | reset-password EMAIL PASSWORD | make-admin EMAIL | backup]"
         ),
     }
 }

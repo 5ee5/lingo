@@ -1,0 +1,232 @@
+{
+  "id": "fr-a1-07",
+  "lang": "fr",
+  "level": "A1",
+  "index": 7,
+  "title": "At the market",
+  "topic": "Shopping for food and clothes, prices, quantities, colours and sizes, paying",
+  "grammar": [
+    "Numbers 70 to 1000: soixante-dix, quatre-vingts, cent",
+    "Asking about price and quantity: Combien coûte... ? C'est combien ? un kilo de, une bouteille de",
+    "Demonstrative adjectives: ce, cet, cette, ces",
+    "Position of adjectives and colours: un pull rouge, une belle robe"
+  ],
+  "words": [
+    {
+      "id": "fr.soixante_dix",
+      "text": "soixante-dix",
+      "en": "seventy",
+      "pos": "number"
+    },
+    {
+      "id": "fr.quatre_vingts",
+      "text": "quatre-vingts",
+      "en": "eighty",
+      "pos": "number"
+    },
+    {
+      "id": "fr.quatre_vingt_dix",
+      "text": "quatre-vingt-dix",
+      "en": "ninety",
+      "pos": "number"
+    },
+    {
+      "id": "fr.cent",
+      "text": "cent",
+      "en": "hundred",
+      "pos": "number"
+    },
+    {
+      "id": "fr.mille",
+      "text": "mille",
+      "en": "thousand",
+      "pos": "number"
+    },
+    {
+      "id": "fr.euro",
+      "text": "l'euro",
+      "en": "euro (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.marche",
+      "text": "le marché",
+      "en": "market",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.combien",
+      "text": "combien",
+      "en": "how much? / how many?",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.couter",
+      "text": "coûter",
+      "en": "to cost",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.prix",
+      "text": "le prix",
+      "en": "price",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cher",
+      "text": "cher",
+      "en": "expensive",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bon_marche",
+      "text": "bon marché",
+      "en": "cheap",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.kilo",
+      "text": "le kilo",
+      "en": "kilo",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.gramme",
+      "text": "le gramme",
+      "en": "gram",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.litre",
+      "text": "le litre",
+      "en": "litre",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.morceau",
+      "text": "le morceau",
+      "en": "piece",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.paquet",
+      "text": "le paquet",
+      "en": "packet",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.peu_de",
+      "text": "un peu de",
+      "en": "a little (of)",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tomate",
+      "text": "la tomate",
+      "en": "tomato",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.banane",
+      "text": "la banane",
+      "en": "banana",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.orange",
+      "text": "l'orange",
+      "en": "orange (the fruit) (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.carotte",
+      "text": "la carotte",
+      "en": "carrot",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pomme_de_terre",
+      "text": "la pomme de terre",
+      "en": "potato",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fraise",
+      "text": "la fraise",
+      "en": "strawberry",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pull",
+      "text": "le pull",
+      "en": "jumper",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.robe",
+      "text": "la robe",
+      "en": "dress",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pantalon",
+      "text": "le pantalon",
+      "en": "trousers",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chemise",
+      "text": "la chemise",
+      "en": "shirt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.jupe",
+      "text": "la jupe",
+      "en": "skirt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chaussures",
+      "text": "les chaussures",
+      "en": "shoes (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rouge",
+      "text": "rouge",
+      "en": "red",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bleu",
+      "text": "bleu",
+      "en": "blue",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.vert",
+      "text": "vert",
+      "en": "green",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.jaune",
+      "text": "jaune",
+      "en": "yellow",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.noir",
+      "text": "noir",
+      "en": "black",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.blanc",
+      "text": "blanc",
+      "en": "white",
+      "pos": "adjective"
+    }
+  ]
+}

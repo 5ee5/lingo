@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-06",
+  "lang": "fr",
+  "level": "B1",
+  "index": 32,
+  "title": "Getting things done",
+  "topic": "Using services, repairs at the garage and at home, the hairdresser, lending and borrowing, solving everyday problems",
+  "grammar": [
+    "Faire + infinitive: je fais réparer ma voiture, elle se fait couper les cheveux",
+    "Double object pronouns: je te le donne, il le lui envoie, donne-la-moi",
+    "Possessive pronouns: le mien, la tienne, les nôtres, les leurs",
+    "Pronouns with faire + infinitive: je la fais réparer"
+  ],
+  "words": [
+    {
+      "id": "fr.reparer",
+      "text": "réparer",
+      "en": "to repair",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.reparation",
+      "text": "la réparation",
+      "en": "repair",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mecanicien",
+      "text": "le mécanicien",
+      "en": "mechanic",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pneu",
+      "text": "le pneu",
+      "en": "tyre",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.moteur",
+      "text": "le moteur",
+      "en": "engine",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.frein",
+      "text": "le frein",
+      "en": "brake",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.salon_de_coiffure",
+      "text": "le salon de coiffure",
+      "en": "hair salon",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.coupe",
+      "text": "la coupe",
+      "en": "haircut",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_faire_couper_les_cheveux",
+      "text": "se faire couper les cheveux",
+      "en": "to get one's hair cut",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.frange",
+      "text": "la frange",
+      "en": "fringe, bangs",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.coloration",
+      "text": "la coloration",
+      "en": "hair colouring",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.shampooing",
+      "text": "le shampooing",
+      "en": "shampoo",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.plombier",
+      "text": "le plombier",
+      "en": "plumber",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.electricien",
+      "text": "l'électricien",
+      "en": "electrician (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fuite",
+      "text": "la fuite",
+      "en": "leak",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.robinet",
+      "text": "le robinet",
+      "en": "tap",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.evier",
+      "text": "l'évier",
+      "en": "kitchen sink (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tuyau",
+      "text": "le tuyau",
+      "en": "pipe",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.casse",
+      "text": "cassé",
+      "en": "broken",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.coince",
+      "text": "coincé",
+      "en": "stuck, jammed",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.dechire",
+      "text": "déchiré",
+      "en": "torn",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.raye",
+      "text": "rayé",
+      "en": "scratched",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.fuir",
+      "text": "fuir",
+      "en": "to leak",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.emprunt",
+      "text": "l'emprunt",
+      "en": "loan (borrowed) (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.dette",
+      "text": "la dette",
+      "en": "debt",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.rapporter",
+      "text": "rapporter",
+      "en": "to bring back",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.appartenir_a",
+      "text": "appartenir à",
+      "en": "to belong to",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.a_qui_est_ce",
+      "text": "à qui est-ce ?",
+      "en": "whose is it?",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pressing",
+      "text": "le pressing",
+      "en": "dry cleaner's",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.cordonnier",
+      "text": "le cordonnier",
+      "en": "shoe repairer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.couturiere",
+      "text": "la couturière",
+      "en": "seamstress",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.retouche",
+      "text": "la retouche",
+      "en": "alteration (clothes)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nettoyage",
+      "text": "le nettoyage",
+      "en": "cleaning",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nettoyer",
+      "text": "nettoyer",
+      "en": "to clean",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.machine_a_laver",
+      "text": "la machine à laver",
+      "en": "washing machine",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.lave_vaisselle",
+      "text": "le lave-vaisselle",
+      "en": "dishwasher",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aspirateur",
+      "text": "l'aspirateur",
+      "en": "vacuum cleaner (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.radiateur",
+      "text": "le radiateur",
+      "en": "radiator",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.climatisation",
+      "text": "la climatisation",
+      "en": "air conditioning",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.congelateur",
+      "text": "le congélateur",
+      "en": "freezer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.roue",
+      "text": "la roue",
+      "en": "wheel",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pare_brise",
+      "text": "le pare-brise",
+      "en": "windscreen",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.essence",
+      "text": "l'essence",
+      "en": "petrol (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vidange",
+      "text": "la vidange",
+      "en": "oil change",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.devis",
+      "text": "le devis",
+      "en": "quote, estimate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.facture",
+      "text": "la facture",
+      "en": "invoice, bill",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.brushing",
+      "text": "le brushing",
+      "en": "blow-dry",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.raser",
+      "text": "raser",
+      "en": "to shave",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.barbe",
+      "text": "la barbe",
+      "en": "beard",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.moustache",
+      "text": "la moustache",
+      "en": "moustache",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.secher",
+      "text": "sécher",
+      "en": "to dry",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.seche_cheveux",
+      "text": "le sèche-cheveux",
+      "en": "hairdryer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.serrure",
+      "text": "la serrure",
+      "en": "lock",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.serrurier",
+      "text": "le serrurier",
+      "en": "locksmith",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ampoule",
+      "text": "l'ampoule",
+      "en": "light bulb (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prise",
+      "text": "la prise",
+      "en": "socket, plug",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.panne_de_courant",
+      "text": "la panne de courant",
+      "en": "power cut",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.chaudiere",
+      "text": "la chaudière",
+      "en": "boiler",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.outil",
+      "text": "l'outil",
+      "en": "tool (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.marteau",
+      "text": "le marteau",
+      "en": "hammer",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tournevis",
+      "text": "le tournevis",
+      "en": "screwdriver",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.clou",
+      "text": "le clou",
+      "en": "nail (metal)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.vis",
+      "text": "la vis",
+      "en": "screw",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.perceuse",
+      "text": "la perceuse",
+      "en": "drill",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bricoler",
+      "text": "bricoler",
+      "en": "to do DIY",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.bricolage",
+      "text": "le bricolage",
+      "en": "DIY",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.installer",
+      "text": "installer",
+      "en": "to install",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.visser",
+      "text": "visser",
+      "en": "to screw in",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.percer",
+      "text": "percer",
+      "en": "to drill",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.repeindre",
+      "text": "repeindre",
+      "en": "to repaint",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rendre_service",
+      "text": "rendre service",
+      "en": "to do someone a favour",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.depannage",
+      "text": "le dépannage",
+      "en": "breakdown repair service",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.depanneur",
+      "text": "le dépanneur",
+      "en": "repairman, tow truck driver",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.depanner",
+      "text": "dépanner",
+      "en": "to fix, to help out",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.intervention",
+      "text": "l'intervention",
+      "en": "call-out, visit (repair) (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.technicien",
+      "text": "le technicien",
+      "en": "technician",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.garantie",
+      "text": "la garantie",
+      "en": "guarantee, warranty",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mode_d_emploi",
+      "text": "le mode d'emploi",
+      "en": "instructions, user manual",
+      "pos": "noun"
+    }
+  ]
+}

@@ -1,0 +1,484 @@
+{
+  "id": "fr-b1-12",
+  "lang": "fr",
+  "level": "B1",
+  "index": 38,
+  "title": "Living abroad",
+  "topic": "Living and studying in another country, cultural differences, customs and manners, adapting and homesickness",
+  "grammar": [
+    "Lequel with prepositions: la ville dans laquelle, les amis avec lesquels",
+    "Contracted forms auquel and duquel: le musée auquel je pense, le parc près duquel",
+    "Restrictive ne... que: je ne parle que français",
+    "Other negations: ne... ni... ni, ne... aucun, ne... nulle part, ne... pas encore"
+  ],
+  "words": [
+    {
+      "id": "fr.expatrie",
+      "text": "l'expatrié",
+      "en": "expatriate (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.immigre",
+      "text": "l'immigré",
+      "en": "immigrant (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nouvel_arrivant",
+      "text": "le nouvel arrivant",
+      "en": "newcomer",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pays_d_accueil",
+      "text": "le pays d'accueil",
+      "en": "host country",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.pays_natal",
+      "text": "le pays natal",
+      "en": "native country",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.s_expatrier",
+      "text": "s'expatrier",
+      "en": "to move abroad, to emigrate for work",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.echange",
+      "text": "l'échange",
+      "en": "exchange (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bourse",
+      "text": "la bourse",
+      "en": "scholarship, grant",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.semestre",
+      "text": "le semestre",
+      "en": "semester",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.fac",
+      "text": "la fac",
+      "en": "uni (informal)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.campus",
+      "text": "le campus",
+      "en": "campus",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.logement",
+      "text": "le logement",
+      "en": "housing, accommodation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.colocataire",
+      "text": "le colocataire",
+      "en": "flatmate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.colocation",
+      "text": "la colocation",
+      "en": "flat-sharing",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.residence_universitaire",
+      "text": "la résidence universitaire",
+      "en": "student residence",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.famille_d_accueil",
+      "text": "la famille d'accueil",
+      "en": "host family",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.hebergement",
+      "text": "l'hébergement",
+      "en": "accommodation (m), lodging",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.accueillir",
+      "text": "accueillir",
+      "en": "to welcome, to host",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.visa",
+      "text": "le visa",
+      "en": "visa",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.titre_de_sejour",
+      "text": "le titre de séjour",
+      "en": "residence permit",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.prefecture",
+      "text": "la préfecture",
+      "en": "prefecture (local government office)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.demarche",
+      "text": "la démarche",
+      "en": "step, formality (paperwork)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ambassade",
+      "text": "l'ambassade",
+      "en": "embassy (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.consulat",
+      "text": "le consulat",
+      "en": "consulate",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.culture",
+      "text": "la culture",
+      "en": "culture",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.culturel",
+      "text": "culturel",
+      "en": "cultural",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.coutume",
+      "text": "la coutume",
+      "en": "custom",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.murs",
+      "text": "les mœurs",
+      "en": "customs, ways of life",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.mentalite",
+      "text": "la mentalité",
+      "en": "mentality, mindset",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.religion",
+      "text": "la religion",
+      "en": "religion",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.bonnes_manieres",
+      "text": "les bonnes manières",
+      "en": "good manners",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.politesse",
+      "text": "la politesse",
+      "en": "politeness",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.impoli",
+      "text": "impoli",
+      "en": "rude, impolite",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.bise",
+      "text": "la bise",
+      "en": "kiss on the cheek",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.faire_la_bise",
+      "text": "faire la bise",
+      "en": "to greet with a kiss on the cheek",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_serrer_la_main",
+      "text": "se serrer la main",
+      "en": "to shake hands",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.tutoyer",
+      "text": "tutoyer",
+      "en": "to say tu to someone",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.vouvoyer",
+      "text": "vouvoyer",
+      "en": "to say vous to someone",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.saluer",
+      "text": "saluer",
+      "en": "to greet",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.comportement",
+      "text": "le comportement",
+      "en": "behaviour",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_comporter",
+      "text": "se comporter",
+      "en": "to behave",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.mal_eleve",
+      "text": "mal élevé",
+      "en": "ill-mannered, rude",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.savoir_vivre",
+      "text": "le savoir-vivre",
+      "en": "etiquette, social graces",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.pourboire",
+      "text": "le pourboire",
+      "en": "tip (for service)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.ponctualite",
+      "text": "la ponctualité",
+      "en": "punctuality",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.tabou",
+      "text": "le tabou",
+      "en": "taboo",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.genant",
+      "text": "gênant",
+      "en": "embarrassing, awkward",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.usage",
+      "text": "l'usage",
+      "en": "custom, common practice (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.choc_culturel",
+      "text": "le choc culturel",
+      "en": "culture shock",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.stereotype",
+      "text": "le stéréotype",
+      "en": "stereotype",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.prejuge",
+      "text": "le préjugé",
+      "en": "prejudice",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.etrange",
+      "text": "étrange",
+      "en": "strange",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.different",
+      "text": "différent",
+      "en": "different",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.habituel",
+      "text": "habituel",
+      "en": "usual",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.accueil",
+      "text": "l'accueil",
+      "en": "welcome, reception (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.accueillant",
+      "text": "accueillant",
+      "en": "welcoming",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.chaleureux",
+      "text": "chaleureux",
+      "en": "warm, friendly",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.ouvert_d_esprit",
+      "text": "ouvert d'esprit",
+      "en": "open-minded",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.reserve",
+      "text": "réservé",
+      "en": "reserved",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.hospitalite",
+      "text": "l'hospitalité",
+      "en": "hospitality (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.accent",
+      "text": "l'accent",
+      "en": "accent (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.langue_maternelle",
+      "text": "la langue maternelle",
+      "en": "mother tongue",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.langue_etrangere",
+      "text": "la langue étrangère",
+      "en": "foreign language",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.bilingue",
+      "text": "bilingue",
+      "en": "bilingual",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.couramment",
+      "text": "couramment",
+      "en": "fluently",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.expression",
+      "text": "l'expression",
+      "en": "expression, idiom (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_adapter",
+      "text": "s'adapter",
+      "en": "to adapt",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.adaptation",
+      "text": "l'adaptation",
+      "en": "adaptation (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.s_integrer",
+      "text": "s'intégrer",
+      "en": "to fit in, to integrate",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.integration",
+      "text": "l'intégration",
+      "en": "integration (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.se_faire_des_amis",
+      "text": "se faire des amis",
+      "en": "to make friends",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.se_sentir_chez_soi",
+      "text": "se sentir chez soi",
+      "en": "to feel at home",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.mal_du_pays",
+      "text": "le mal du pays",
+      "en": "homesickness",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.nostalgie",
+      "text": "la nostalgie",
+      "en": "nostalgia",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.nostalgique",
+      "text": "nostalgique",
+      "en": "nostalgic",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.seul",
+      "text": "seul",
+      "en": "alone, lonely",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.depaysement",
+      "text": "le dépaysement",
+      "en": "change of scenery, disorientation",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.depayse",
+      "text": "dépaysé",
+      "en": "out of one's element, disoriented",
+      "pos": "adjective"
+    }
+  ]
+}

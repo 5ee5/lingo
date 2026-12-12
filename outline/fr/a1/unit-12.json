@@ -1,0 +1,233 @@
+{
+  "id": "fr-a1-12",
+  "lang": "fr",
+  "level": "A1",
+  "index": 12,
+  "title": "Last weekend",
+  "topic": "Talking about what you did yesterday, last weekend or on holiday, simple past events",
+  "grammar": [
+    "Passé composé with avoir: j'ai mangé, tu as fini, nous avons pris",
+    "Common irregular past participles: fait, eu, été, vu, bu",
+    "Passé composé with être for movement verbs: je suis allé(e), elle est partie",
+    "Negation in the passé composé: je n'ai pas vu le film",
+    "Past time markers: hier, le week-end dernier, il y a deux jours"
+  ],
+  "words": [
+    {
+      "id": "fr.hier",
+      "text": "hier",
+      "en": "yesterday",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.hier_soir",
+      "text": "hier soir",
+      "en": "last night, yesterday evening",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.avant_hier",
+      "text": "avant-hier",
+      "en": "the day before yesterday",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.dernier",
+      "text": "dernier",
+      "en": "last (as in last week)",
+      "pos": "adjective"
+    },
+    {
+      "id": "fr.semaine_derniere",
+      "text": "la semaine dernière",
+      "en": "last week",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.annee",
+      "text": "l'année",
+      "en": "year (f)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.voir",
+      "text": "voir",
+      "en": "to see",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.finir",
+      "text": "finir",
+      "en": "to finish",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.dormir",
+      "text": "dormir",
+      "en": "to sleep",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.acheter",
+      "text": "acheter",
+      "en": "to buy",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.visiter",
+      "text": "visiter",
+      "en": "to visit (a place)",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rencontrer",
+      "text": "rencontrer",
+      "en": "to meet",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.partir",
+      "text": "partir",
+      "en": "to leave",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.arriver",
+      "text": "arriver",
+      "en": "to arrive",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rentrer",
+      "text": "rentrer",
+      "en": "to go back home",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.rester",
+      "text": "rester",
+      "en": "to stay",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.monter",
+      "text": "monter",
+      "en": "to go up",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.descendre",
+      "text": "descendre",
+      "en": "to go down",
+      "pos": "verb"
+    },
+    {
+      "id": "fr.d_abord",
+      "text": "d'abord",
+      "en": "first, first of all",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.ensuite",
+      "text": "ensuite",
+      "en": "then, next",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.puis",
+      "text": "puis",
+      "en": "then",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.enfin",
+      "text": "enfin",
+      "en": "finally",
+      "pos": "adverb"
+    },
+    {
+      "id": "fr.apres",
+      "text": "après",
+      "en": "after, afterwards",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.avant",
+      "text": "avant",
+      "en": "before",
+      "pos": "preposition"
+    },
+    {
+      "id": "fr.mer",
+      "text": "la mer",
+      "en": "sea",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.montagne",
+      "text": "la montagne",
+      "en": "mountains",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.campagne",
+      "text": "la campagne",
+      "en": "countryside",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.voyage",
+      "text": "le voyage",
+      "en": "trip, journey",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.valise",
+      "text": "la valise",
+      "en": "suitcase",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.aeroport",
+      "text": "l'aéroport",
+      "en": "airport (m)",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.faire_les_courses",
+      "text": "faire les courses",
+      "en": "to do the shopping",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.faire_le_menage",
+      "text": "faire le ménage",
+      "en": "to do the housework",
+      "pos": "phrase"
+    },
+    {
+      "id": "fr.soiree",
+      "text": "la soirée",
+      "en": "evening party, evening",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.repas",
+      "text": "le repas",
+      "en": "meal",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.match",
+      "text": "le match",
+      "en": "match, game",
+      "pos": "noun"
+    },
+    {
+      "id": "fr.promenade",
+      "text": "la promenade",
+      "en": "walk",
+      "pos": "noun"
+    }
+  ]
+}

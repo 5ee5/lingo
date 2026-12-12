@@ -1,0 +1,377 @@
+{
+  "id": "es-a2-09",
+  "lang": "es",
+  "level": "A2",
+  "index": 21,
+  "title": "In the kitchen",
+  "topic": "Recipes and cooking, kitchen utensils, giving and following instructions",
+  "grammar": [
+    "Affirmative tú commands, regular: corta, mezcla, sirve",
+    "Irregular tú commands: pon, haz, ven, ten, sal, di, ve, sé",
+    "Negative tú commands: no cortes, no comas, no pongas",
+    "usted / ustedes commands: corte, mezclen, no agreguen sal",
+    "Pronouns attached to affirmative commands: ponlo, sírvelas, no lo pongas"
+  ],
+  "words": [
+    {
+      "id": "es.plato",
+      "text": "el plato",
+      "en": "plate, dish",
+      "pos": "noun"
+    },
+    {
+      "id": "es.vaso",
+      "text": "el vaso",
+      "en": "glass (for drinking)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.taza",
+      "text": "la taza",
+      "en": "cup, mug",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuchara",
+      "text": "la cuchara",
+      "en": "spoon",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tenedor",
+      "text": "el tenedor",
+      "en": "fork",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cuchillo",
+      "text": "el cuchillo",
+      "en": "knife",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cortar",
+      "text": "cortar",
+      "en": "to cut",
+      "pos": "verb"
+    },
+    {
+      "id": "es.mezclar",
+      "text": "mezclar",
+      "en": "to mix",
+      "pos": "verb"
+    },
+    {
+      "id": "es.poner",
+      "text": "poner",
+      "en": "to put, to place",
+      "pos": "verb"
+    },
+    {
+      "id": "es.agregar",
+      "text": "agregar",
+      "en": "to add",
+      "pos": "verb"
+    },
+    {
+      "id": "es.servir",
+      "text": "servir",
+      "en": "to serve",
+      "pos": "verb"
+    },
+    {
+      "id": "es.pelar",
+      "text": "pelar",
+      "en": "to peel",
+      "pos": "verb"
+    },
+    {
+      "id": "es.olla",
+      "text": "la olla",
+      "en": "pot, saucepan",
+      "pos": "noun"
+    },
+    {
+      "id": "es.sarten",
+      "text": "el sartén",
+      "en": "frying pan",
+      "pos": "noun"
+    },
+    {
+      "id": "es.estufa",
+      "text": "la estufa",
+      "en": "stove",
+      "pos": "noun"
+    },
+    {
+      "id": "es.horno",
+      "text": "el horno",
+      "en": "oven",
+      "pos": "noun"
+    },
+    {
+      "id": "es.microondas",
+      "text": "el microondas",
+      "en": "microwave",
+      "pos": "noun"
+    },
+    {
+      "id": "es.licuadora",
+      "text": "la licuadora",
+      "en": "blender",
+      "pos": "noun"
+    },
+    {
+      "id": "es.servilleta",
+      "text": "la servilleta",
+      "en": "napkin",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mantel",
+      "text": "el mantel",
+      "en": "tablecloth",
+      "pos": "noun"
+    },
+    {
+      "id": "es.poner_la_mesa",
+      "text": "poner la mesa",
+      "en": "to set the table",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.recoger_la_mesa",
+      "text": "recoger la mesa",
+      "en": "to clear the table",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.quitar",
+      "text": "quitar",
+      "en": "to take away, to remove",
+      "pos": "verb"
+    },
+    {
+      "id": "es.secar",
+      "text": "secar",
+      "en": "to dry",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hervir",
+      "text": "hervir",
+      "en": "to boil",
+      "pos": "verb"
+    },
+    {
+      "id": "es.freir",
+      "text": "freír",
+      "en": "to fry",
+      "pos": "verb"
+    },
+    {
+      "id": "es.hornear",
+      "text": "hornear",
+      "en": "to bake",
+      "pos": "verb"
+    },
+    {
+      "id": "es.calentar",
+      "text": "calentar",
+      "en": "to heat, to warm up",
+      "pos": "verb"
+    },
+    {
+      "id": "es.picar",
+      "text": "picar",
+      "en": "to chop, to dice",
+      "pos": "verb"
+    },
+    {
+      "id": "es.asar",
+      "text": "asar",
+      "en": "to grill, to roast",
+      "pos": "verb"
+    },
+    {
+      "id": "es.harina",
+      "text": "la harina",
+      "en": "flour",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cilantro",
+      "text": "el cilantro",
+      "en": "cilantro",
+      "pos": "noun"
+    },
+    {
+      "id": "es.salsa",
+      "text": "la salsa",
+      "en": "sauce, salsa",
+      "pos": "noun"
+    },
+    {
+      "id": "es.caldo",
+      "text": "el caldo",
+      "en": "broth, stock",
+      "pos": "noun"
+    },
+    {
+      "id": "es.masa",
+      "text": "la masa",
+      "en": "dough",
+      "pos": "noun"
+    },
+    {
+      "id": "es.ingrediente",
+      "text": "el ingrediente",
+      "en": "ingredient",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cucharada",
+      "text": "la cucharada",
+      "en": "tablespoon (measure)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.cucharadita",
+      "text": "la cucharadita",
+      "en": "teaspoon (measure)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.minuto",
+      "text": "el minuto",
+      "en": "minute",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fuego",
+      "text": "el fuego",
+      "en": "heat, flame (on the stove)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.paso",
+      "text": "el paso",
+      "en": "step (in instructions)",
+      "pos": "noun"
+    },
+    {
+      "id": "es.batir",
+      "text": "batir",
+      "en": "to beat, to whisk",
+      "pos": "verb"
+    },
+    {
+      "id": "es.revolver",
+      "text": "revolver",
+      "en": "to stir",
+      "pos": "verb"
+    },
+    {
+      "id": "es.echar",
+      "text": "echar",
+      "en": "to pour, to put in",
+      "pos": "verb"
+    },
+    {
+      "id": "es.tapar",
+      "text": "tapar",
+      "en": "to cover (with a lid)",
+      "pos": "verb"
+    },
+    {
+      "id": "es.voltear",
+      "text": "voltear",
+      "en": "to flip, to turn over",
+      "pos": "verb"
+    },
+    {
+      "id": "es.esperar",
+      "text": "esperar",
+      "en": "to wait",
+      "pos": "verb"
+    },
+    {
+      "id": "es.crudo",
+      "text": "crudo",
+      "en": "raw",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.cocido",
+      "text": "cocido",
+      "en": "cooked",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.picante",
+      "text": "picante",
+      "en": "spicy, hot",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.dulce",
+      "text": "dulce",
+      "en": "sweet",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.salado",
+      "text": "salado",
+      "en": "salty",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.listo",
+      "text": "listo",
+      "en": "ready",
+      "pos": "adjective"
+    },
+    {
+      "id": "es.tabla_para_picar",
+      "text": "la tabla para picar",
+      "en": "cutting board",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.tazon",
+      "text": "el tazón",
+      "en": "bowl",
+      "pos": "noun"
+    },
+    {
+      "id": "es.mandil",
+      "text": "el mandil",
+      "en": "apron",
+      "pos": "noun"
+    },
+    {
+      "id": "es.fregadero",
+      "text": "el fregadero",
+      "en": "kitchen sink",
+      "pos": "noun"
+    },
+    {
+      "id": "es.tapa",
+      "text": "la tapa",
+      "en": "lid",
+      "pos": "noun"
+    },
+    {
+      "id": "es.bote_de_basura",
+      "text": "el bote de basura",
+      "en": "trash can",
+      "pos": "phrase"
+    },
+    {
+      "id": "es.a_fuego_lento",
+      "text": "a fuego lento",
+      "en": "over low heat",
+      "pos": "phrase"
+    }
+  ]
+}
