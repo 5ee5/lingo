@@ -7,6 +7,7 @@ use std::cell::Cell;
 const TOKEN_KEY: &str = "lingo.token";
 const USER_KEY: &str = "lingo.user";
 const THEME_KEY: &str = "lingo.theme";
+const COURSE_KEY: &str = "lingo.course";
 
 fn storage() -> Option<web_sys::Storage> {
     web_sys::window()?.local_storage().ok().flatten()
@@ -97,6 +98,15 @@ impl Theme {
             Theme::Dark => Some("dark"),
         }
     }
+}
+
+/// The course being studied on this device (Spanish until one is chosen).
+pub fn course_lang() -> lingo_core::Lang {
+    read(COURSE_KEY).and_then(|c| c.parse().ok()).unwrap_or(lingo_core::Lang::Es)
+}
+
+pub fn set_course_lang(lang: lingo_core::Lang) {
+    write(COURSE_KEY, Some(lang.code()));
 }
 
 pub fn theme() -> Theme {

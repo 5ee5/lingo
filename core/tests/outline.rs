@@ -22,7 +22,7 @@ fn spanish_a1_outline_is_valid() {
         let text = fs::read_to_string(path).unwrap();
         let unit: Unit = serde_json::from_str(&text)
             .unwrap_or_else(|e| panic!("{}: {e}", path.display()));
-        if unit.words.len() % WORDS_PER_LESSON != 0 {
+        if !unit.words.len().is_multiple_of(WORDS_PER_LESSON) {
             errors.push(format!(
                 "{}: {} words is not a multiple of {WORDS_PER_LESSON}",
                 unit.id,

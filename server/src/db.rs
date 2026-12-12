@@ -63,6 +63,12 @@ CREATE TABLE IF NOT EXISTS reports (
     created_at INTEGER NOT NULL,
     resolved INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS stories (
+    unit_id TEXT PRIMARY KEY,
+    lang TEXT NOT NULL,
+    data TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS llm_calls (
     id INTEGER PRIMARY KEY,
     user_id INTEGER,

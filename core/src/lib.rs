@@ -10,5 +10,6 @@ pub mod matching;
 pub mod outline;
 pub mod progress;
 pub mod srs;
+pub mod story;
 
 pub use lang::{Lang, Level};

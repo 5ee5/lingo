@@ -10,15 +10,12 @@ use leptos::prelude::*;
 use leptos_router::components::{A, Redirect, Route, Router, Routes};
 use leptos_router::hooks::use_location;
 use leptos_router::path;
-use lingo_core::Lang;
 use icons::Logo;
 
 use pages::{
-    admin::AdminPage, auth::AuthPage, home::HomePage, lesson::LessonRoute, profile::ProfilePage,
+    admin::AdminPage, auth::AuthPage, home::HomePage, lesson::LessonRoute, lesson::PracticeRoute,
+    lesson::SkipRoute, profile::ProfilePage, story::StoryRoute,
 };
-
-/// The course shown on the home page. M2 adds French; keep the choice here.
-pub const COURSE_LANG: Lang = Lang::Es;
 
 fn main() {
     console_error_panic_hook::set_once();
@@ -41,6 +38,9 @@ fn App() -> impl IntoView {
                         path=path!("/lesson/:unit_id/:index")
                         view=|| view! { <Protected><LessonRoute/></Protected> }
                     />
+                    <Route path=path!("/practice") view=|| view! { <Protected><PracticeRoute/></Protected> }/>
+                    <Route path=path!("/skip/:unit_id") view=|| view! { <Protected><SkipRoute/></Protected> }/>
+                    <Route path=path!("/story/:unit_id") view=|| view! { <Protected><StoryRoute/></Protected> }/>
                     <Route path=path!("/profile") view=|| view! { <Protected><ProfilePage/></Protected> }/>
                     <Route
                         path=path!("/admin")
@@ -74,7 +74,8 @@ fn TopBar() -> impl IntoView {
     let location = use_location();
     let visible = move || {
         let path = location.pathname.get();
-        auth.with(Option::is_some) && !path.starts_with("/lesson/")
+        let playing = ["/lesson/", "/practice", "/skip/", "/story/"].iter().any(|p| path.starts_with(p));
+        auth.with(Option::is_some) && !playing
     };
     let is_admin = move || auth.with(|u| u.as_ref().is_some_and(|u| u.is_admin));
     view! {

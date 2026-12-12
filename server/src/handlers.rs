@@ -1,16 +1,18 @@
 //! Learner-facing API handlers.
 
 use crate::auth::AuthUser;
-use crate::content::{self, LessonStatus};
+use crate::content::{self, Job, LessonStatus, PoolStatus};
 use crate::db::now_ms;
 use crate::error::{AppError, AppResult};
 use crate::llm::{self, Request};
 use crate::state::AppState;
 use axum::Json;
 use axum::extract::{Path, Query, State};
-use lingo_core::api::{DisputeReq, DisputeResp, EventsResp, LessonResp, Ok as OkResp, ReportReq};
-use lingo_core::events::Event;
-use lingo_core::exercise::Exercise;
+use lingo_core::api::{
+    DisputeReq, DisputeResp, EventsResp, LessonResp, Ok as OkResp, ReportReq, SkipTest, SkipTestResp, StoryResp,
+};
+use lingo_core::events::{Event, SkippedUnit};
+use lingo_core::exercise::{Exercise, Lesson};
 use lingo_core::matching::{self, Verdict};
 use lingo_core::outline::{Course, lesson_key};
 use lingo_core::{Lang, progress};
@@ -32,6 +34,20 @@ fn parse_lang(lang: &str) -> AppResult<Lang> {
 
 fn course(state: &AppState, lang: Lang) -> AppResult<&Course> {
     state.courses.get(&lang).ok_or_else(|| AppError::not_found("Course"))
+}
+
+pub async fn list_courses(State(state): State<AppState>, _user: AuthUser) -> Json<Vec<lingo_core::api::CourseInfo>> {
+    let mut list: Vec<_> = state
+        .courses
+        .values()
+        .map(|c| {
+            let mut levels: Vec<_> = c.units.iter().map(|u| u.level).collect();
+            levels.dedup();
+            lingo_core::api::CourseInfo { lang: c.lang, units: c.units.len() as u32, levels }
+        })
+        .collect();
+    list.sort_by_key(|c| c.lang);
+    Json(list)
 }
 
 pub async fn get_course(State(state): State<AppState>, _user: AuthUser, Path(lang): Path<String>) -> AppResult<Json<Course>> {
@@ -111,10 +127,19 @@ pub async fn get_lesson(
     }
     let key = lesson_key(&unit_id, index);
 
-    // Generate ahead so the next lessons are ready when the learner gets there.
-    for (u, i) in course.next_lessons(&unit_id, index, state.cfg.prefetch) {
-        if let Err(e) = content::request_generation(&state, lang, &u, i, Some(user.id), false).await {
-            tracing::warn!("prefetch {u}:{i}: {e:#}");
+    // Generate ahead so the next lessons (and the unit's story, near its end)
+    // are ready when the learner gets there.
+    let mut ahead: Vec<Job> = course
+        .next_lessons(&unit_id, index, state.cfg.prefetch)
+        .into_iter()
+        .map(|(unit_id, index)| Job::Lesson { unit_id, index })
+        .collect();
+    if index + 2 >= unit.lesson_count() {
+        ahead.insert(0, Job::Story { unit_id: unit_id.clone() });
+    }
+    for job in ahead {
+        if let Err(e) = content::request_generation(&state, lang, job.clone(), Some(user.id), false).await {
+            tracing::warn!("prefetch {}: {e:#}", job.key());
         }
     }
 
@@ -128,8 +153,102 @@ pub async fn get_lesson(
             if state.llm.is_none() {
                 return Ok(Json(LessonResp::Failed { error: "The server has no Claude API key configured.".into() }));
             }
-            content::request_generation(&state, lang, &unit_id, index, Some(user.id), true).await?;
+            content::request_generation(&state, lang, Job::Lesson { unit_id: unit_id.clone(), index }, Some(user.id), true)
+                .await?;
             LessonResp::Generating
+        }
+    };
+    Ok(Json(resp))
+}
+
+pub async fn get_practice(
+    State(state): State<AppState>,
+    user: AuthUser,
+    Path(lang): Path<String>,
+) -> AppResult<Json<Lesson>> {
+    let lang = parse_lang(&lang)?;
+    let lesson = content::practice(&state, user.id, lang).await?;
+    if lesson.exercises.is_empty() {
+        return Err(AppError::new(
+            axum::http::StatusCode::NOT_FOUND,
+            "There's nothing to practise yet. Finish a lesson first: practice uses the words you've learnt.",
+        ));
+    }
+    Ok(Json(lesson))
+}
+
+pub async fn get_skip_test(
+    State(state): State<AppState>,
+    user: AuthUser,
+    Path(target_unit_id): Path<String>,
+    Query(q): Query<RetryQuery>,
+) -> AppResult<Json<SkipTestResp>> {
+    let lang = content::unit_lang(&target_unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
+    let course = course(&state, lang)?;
+    let target = course.units.iter().position(|u| u.id == target_unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
+    let events = load_events(&state.db, user.id).await?;
+    let progress = progress::compute(&events, now_ms(), 0);
+    let current_unit = course
+        .lesson_path()
+        .into_iter()
+        .find(|(u, i)| !progress.is_completed(u, *i))
+        .map(|(u, _)| u)
+        .ok_or_else(|| AppError::bad_request("You've already finished every unit."))?;
+    let current = course.units.iter().position(|u| u.id == current_unit).unwrap_or(0);
+    if target <= current {
+        return Err(AppError::bad_request("This unit is already open."));
+    }
+    let units: Vec<_> = course.units[current..target].iter().collect();
+    let resp = match content::unit_test_pools(&state, user.id, lang, &units, q.retry).await? {
+        PoolStatus::Generating { ready, total } => SkipTestResp::Generating { ready, total },
+        PoolStatus::Failed(error) => SkipTestResp::Failed { error },
+        PoolStatus::Ready(pools) => {
+            let exercises = content::sample_skip_test(pools);
+            if exercises.is_empty() {
+                SkipTestResp::Failed { error: "No questions are available for these units.".into() }
+            } else {
+                SkipTestResp::Ready {
+                    test: SkipTest {
+                        target_unit_id,
+                        units: units
+                            .iter()
+                            .map(|u| SkippedUnit { unit_id: u.id.clone(), lessons: u.lesson_count() })
+                            .collect(),
+                        words: units.iter().flat_map(|u| u.words.iter().map(|w| w.id.clone())).collect(),
+                        exercises,
+                    },
+                }
+            }
+        }
+    };
+    Ok(Json(resp))
+}
+
+pub async fn get_story(
+    State(state): State<AppState>,
+    user: AuthUser,
+    Path(unit_id): Path<String>,
+    Query(q): Query<RetryQuery>,
+) -> AppResult<Json<StoryResp>> {
+    let lang = content::unit_lang(&unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
+    course(&state, lang)?.unit(&unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
+    let job = Job::Story { unit_id: unit_id.clone() };
+    let status = match content::lesson_content(&state, &job.key()).await? {
+        LessonStatus::Ready(_) => match content::story_content(&state, user.id, &unit_id).await? {
+            Some(story) => return Ok(Json(StoryResp::Ready { story })),
+            None => LessonStatus::Missing,
+        },
+        other => other,
+    };
+    let resp = match status {
+        LessonStatus::Generating | LessonStatus::Ready(_) => StoryResp::Generating,
+        LessonStatus::Failed(error) if !q.retry => StoryResp::Failed { error },
+        LessonStatus::Failed(_) | LessonStatus::Missing => {
+            if state.llm.is_none() {
+                return Ok(Json(StoryResp::Failed { error: "The server has no Claude API key configured.".into() }));
+            }
+            content::request_generation(&state, lang, job, Some(user.id), true).await?;
+            StoryResp::Generating
         }
     };
     Ok(Json(resp))

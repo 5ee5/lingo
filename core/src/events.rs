@@ -1,6 +1,7 @@
 //! The append-only progress event log. All progress (XP, streak, FSRS
 //! state, completed lessons) is recomputed from these events.
 
+use crate::Lang;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -38,6 +39,30 @@ pub enum EventKind {
     GoalChanged {
         xp: u32,
     },
+    /// A skip test was passed: every lesson of `units` counts as completed and
+    /// `words` go into review as known.
+    SkipTestPassed {
+        units: Vec<SkippedUnit>,
+        correct: u32,
+        total: u32,
+        words: Vec<String>,
+    },
+    StoryCompleted {
+        unit_id: String,
+        correct: u32,
+        total: u32,
+    },
+    /// The learner switched the course they're studying.
+    CourseChanged {
+        lang: Lang,
+    },
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct SkippedUnit {
+    pub unit_id: String,
+    /// Lessons the unit had when it was skipped.
+    pub lessons: u32,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]

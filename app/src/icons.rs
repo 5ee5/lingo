@@ -54,6 +54,11 @@ icon!(Close, "M6 6l12 12", "M18 6L6 18");
 icon!(Bolt, "M13 2.5L5 13.5h6l-1 8 8-11h-6z");
 icon!(Copy, "M9 9h11v11H9z", "M5 15V4h11");
 icon!(Flag, "M5 21V4", "M5 4h11l-2 4 2 4H5");
+icon!(
+    Book,
+    "M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z",
+    "M12 6v13.5"
+);
 
 /// The Lingo mark: the "next lesson" grid square with its ink shadow and an
 /// Alegreya ExtraBold Italic "l". Colours follow the page theme.

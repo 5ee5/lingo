@@ -1,4 +1,5 @@
-//! /lesson/:unit_id/:index — the lesson player.
+//! The exercise player, used for lessons (/lesson/:unit_id/:index),
+//! practice sessions (/practice) and skip tests (/skip/:unit_id).
 
 use std::collections::BTreeMap;
 use std::sync::Arc;
@@ -10,17 +11,20 @@ use leptos::task::spawn_local;
 use leptos_router::components::A;
 use leptos_router::hooks::{use_navigate, use_params_map};
 use lingo_core::Lang;
-use lingo_core::api::{DisputeReq, DisputeResp, EventsResp, LessonResp, ReportReason, ReportReq};
-use lingo_core::events::{EventKind, WordResult};
+use lingo_core::api::{
+    DisputeReq, DisputeResp, EventsResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp,
+    skip_test_passed,
+};
+use lingo_core::events::{EventKind, SkippedUnit, WordResult};
 use lingo_core::exercise::{Exercise, Kind, Lesson, Pair};
 use lingo_core::matching::{Verdict, check, check_tiles, tiles_of};
 use lingo_core::outline::Course;
-use lingo_core::progress::{Progress, combo_bonus, lesson_xp};
+use lingo_core::progress::{Progress, XP_PRACTICE, XP_SKIP_TEST, combo_bonus, lesson_xp};
 use wasm_bindgen::JsCast;
 
 use super::home::{LessonState, Loading, course_path, lesson_state};
 use crate::icons::{Bolt, Close, Flag, Flame, Mic, Speaker, Stop};
-use crate::{api, util};
+use crate::{api, store, util};
 
 const POLL_MS: i32 = 3000;
 
@@ -36,14 +40,30 @@ pub fn LessonRoute() -> impl IntoView {
     });
     move || match key.get() {
         (unit_id, Some(index)) if !unit_id.is_empty() => {
-            view! { <LessonPage unit_id index/> }.into_any()
+            let target = Target::Lesson { unit_id, index };
+            view! { <PlayerPage target/> }.into_any()
         }
         _ => view! { <Message text="This lesson doesn't exist."/> }.into_any(),
     }
 }
 
 #[component]
-fn Message(#[prop(into)] text: String) -> impl IntoView {
+pub fn PracticeRoute() -> impl IntoView {
+    view! { <PlayerPage target=Target::Practice/> }
+}
+
+#[component]
+pub fn SkipRoute() -> impl IntoView {
+    let params = use_params_map();
+    let unit_id = Memo::new(move |_| params.get().get("unit_id").unwrap_or_default());
+    move || {
+        let target = Target::SkipTest { unit_id: unit_id.get() };
+        view! { <PlayerPage target/> }
+    }
+}
+
+#[component]
+pub fn Message(#[prop(into)] text: String) -> impl IntoView {
     view! {
         <div class="center-block">
             <p>{text}</p>
@@ -52,63 +72,98 @@ fn Message(#[prop(into)] text: String) -> impl IntoView {
     }
 }
 
-/// Everything needed to play a lesson.
+/// What the player was asked to play.
+#[derive(Clone, PartialEq)]
+enum Target {
+    Lesson { unit_id: String, index: u32 },
+    Practice,
+    SkipTest { unit_id: String },
+}
+
+impl Target {
+    fn noun(&self) -> &'static str {
+        match self {
+            Target::Lesson { .. } => "lesson",
+            Target::Practice => "practice session",
+            Target::SkipTest { .. } => "test",
+        }
+    }
+}
+
+/// How a loaded session is scored and saved.
+#[derive(Clone)]
+enum Mode {
+    Lesson { unit_id: String, index: u32, repeat: bool },
+    Practice,
+    SkipTest { units: Vec<SkippedUnit>, words: Vec<String> },
+}
+
+/// Everything needed to play.
 #[derive(Clone)]
 struct Ready {
-    lesson: Lesson,
-    /// The lesson was completed before (repeat XP).
-    repeat: bool,
+    exercises: Vec<Exercise>,
+    mode: Mode,
     before: Progress,
 }
 
 #[derive(Clone)]
-enum Load {
+pub enum Load<T> {
     Loading,
-    Generating,
+    /// Content is being written; the text says how far along it is.
+    Generating(String),
     Failed(String),
     Error(String),
-    Locked,
-    Ready(Box<Ready>),
+    Locked(String),
+    Ready(Box<T>),
 }
 
 #[component]
-fn LessonPage(unit_id: String, index: u32) -> impl IntoView {
+fn PlayerPage(target: Target) -> impl IntoView {
     let load = RwSignal::new(Load::Loading);
     let alive = Arc::new(AtomicBool::new(true));
     {
         let alive = alive.clone();
         on_cleanup(move || alive.store(false, Ordering::Relaxed));
     }
-    let start = Callback::new(move |_: ()| {
+    let noun = target.noun();
+    let start = Callback::new(move |retry: bool| {
         load.set(Load::Loading);
         let alive = alive.clone();
-        let unit_id = unit_id.clone();
+        let target = target.clone();
         spawn_local(async move {
-            let result = load_lesson(&unit_id, index, &alive, load).await;
+            let result = load_target(&target, retry, &alive, load).await;
             if alive.load(Ordering::Relaxed) {
                 load.set(result);
             }
         });
     });
-    start.run(());
+    start.run(false);
 
-    move || {
-        match load.get() {
-        Load::Loading => view! { <Loading/> }.into_any(),
-        Load::Generating => view! {
+    move || match load.get() {
+        Load::Ready(ready) => view! { <Player ready=*ready restart=start/> }.into_any(),
+        other => view! { <LoadState load=other noun start/> }.into_any(),
+    }
+}
+
+/// Loading, generating and error screens shared by the player and stories.
+#[component]
+pub fn LoadState<T: 'static>(load: Load<T>, noun: &'static str, start: Callback<bool>) -> impl IntoView {
+    match load {
+        Load::Loading | Load::Ready(_) => view! { <Loading/> }.into_any(),
+        Load::Generating(detail) => view! {
             <div class="center-block">
                 <div class="spinner" aria-hidden="true"></div>
-                <h2>"Preparing your lesson…"</h2>
-                <p class="muted">"New lessons are written the first time someone opens them. This can take up to a minute."</p>
+                <h2>{format!("Preparing your {noun}…")}</h2>
+                <p class="muted">{detail}</p>
                 <A href="/" attr:class="btn btn-ghost">"Back to the course"</A>
             </div>
         }
         .into_any(),
         Load::Failed(e) => view! {
             <div class="center-block">
-                <h2>"This lesson couldn't be prepared"</h2>
+                <h2>{format!("This {noun} couldn't be prepared")}</h2>
                 <p class="error-text">{e}</p>
-                <button class="btn btn-primary" on:click=move |_| start.run(())>"Retry"</button>
+                <button class="btn btn-primary" on:click=move |_| start.run(true)>"Retry"</button>
                 <A href="/" attr:class="btn btn-ghost">"Back to the course"</A>
             </div>
         }
@@ -116,61 +171,105 @@ fn LessonPage(unit_id: String, index: u32) -> impl IntoView {
         Load::Error(e) => view! {
             <div class="center-block">
                 <p class="error-text">{e}</p>
-                <button class="btn btn-primary" on:click=move |_| start.run(())>"Try again"</button>
+                <button class="btn btn-primary" on:click=move |_| start.run(false)>"Try again"</button>
                 <A href="/" attr:class="btn btn-ghost">"Back to the course"</A>
             </div>
         }
         .into_any(),
-        Load::Locked => view! { <Message text="This lesson is still locked. Finish the lessons before it first."/> }.into_any(),
-        Load::Ready(ready) => view! { <Player ready=*ready/> }.into_any(),
-    }
+        Load::Locked(text) => view! { <Message text/> }.into_any(),
     }
 }
 
-async fn load_lesson(unit_id: &str, index: u32, alive: &AtomicBool, load: RwSignal<Load>) -> Load {
-    let course = match api::get::<Course>(&course_path()).await {
-        Ok(c) => c,
-        Err(e) => return Load::Error(e),
-    };
+const LESSON_WAIT: &str = "New lessons are written the first time someone opens them. This can take up to a minute.";
+
+async fn load_target(target: &Target, retry: bool, alive: &AtomicBool, load: RwSignal<Load<Ready>>) -> Load<Ready> {
     let before = match api::get::<Progress>(&api::progress_path()).await {
         Ok(p) => p,
         Err(e) => return Load::Error(e),
     };
-    let state = match lesson_state(&course, &before, unit_id, index) {
-        Some(s) => s,
-        None => return Load::Error("This lesson doesn't exist.".into()),
-    };
-    if state == LessonState::Locked {
-        return Load::Locked;
-    }
-    let path = format!("/api/lesson/{}/{}", api::seg(unit_id), index);
-    loop {
-        match api::get::<LessonResp>(&path).await {
-            Ok(LessonResp::Ready { lesson }) if lesson.exercises.is_empty() => {
-                return Load::Failed("The lesson has no exercises.".into());
+    match target {
+        Target::Lesson { unit_id, index } => {
+            let course = match api::get::<Course>(&course_path()).await {
+                Ok(c) => c,
+                Err(e) => return Load::Error(e),
+            };
+            let state = match lesson_state(&course, &before, unit_id, *index) {
+                Some(s) => s,
+                None => return Load::Error("This lesson doesn't exist.".into()),
+            };
+            if state == LessonState::Locked {
+                return Load::Locked("This lesson is still locked. Finish the lessons before it first.".into());
             }
-            Ok(LessonResp::Ready { lesson }) => {
-                let repeat = state == LessonState::Completed;
-                return Load::Ready(Box::new(Ready {
-                    lesson,
-                    repeat,
-                    before,
-                }));
+            let mut path = format!("/api/lesson/{}/{}", api::seg(unit_id), index);
+            if retry {
+                path.push_str("?retry=true");
             }
-            Ok(LessonResp::Generating) => {
-                if !alive.load(Ordering::Relaxed) {
-                    return Load::Generating;
+            loop {
+                match api::get::<LessonResp>(&path).await {
+                    Ok(LessonResp::Ready { lesson }) if lesson.exercises.is_empty() => {
+                        return Load::Failed("The lesson has no exercises.".into());
+                    }
+                    Ok(LessonResp::Ready { lesson }) => {
+                        let repeat = state == LessonState::Completed;
+                        let mode = Mode::Lesson { unit_id: unit_id.clone(), index: *index, repeat };
+                        return Load::Ready(Box::new(Ready { exercises: lesson.exercises, mode, before }));
+                    }
+                    Ok(LessonResp::Generating) => {
+                        if !wait(alive, load, LESSON_WAIT.into()).await {
+                            return Load::Generating(LESSON_WAIT.into());
+                        }
+                        path = path.replace("?retry=true", "");
+                    }
+                    Ok(LessonResp::Failed { error }) => return Load::Failed(error),
+                    Err(e) => return Load::Error(e),
                 }
-                load.set(Load::Generating);
-                util::sleep_ms(POLL_MS).await;
-                if !alive.load(Ordering::Relaxed) {
-                    return Load::Generating;
+            }
+        }
+        Target::Practice => {
+            let path = format!("/api/practice/{}", store::course_lang().code());
+            match api::get::<Lesson>(&path).await {
+                Ok(lesson) => Load::Ready(Box::new(Ready { exercises: lesson.exercises, mode: Mode::Practice, before })),
+                Err(e) => Load::Locked(e),
+            }
+        }
+        Target::SkipTest { unit_id } => {
+            let mut path = format!("/api/skip-test/{}", api::seg(unit_id));
+            if retry {
+                path.push_str("?retry=true");
+            }
+            loop {
+                match api::get::<SkipTestResp>(&path).await {
+                    Ok(SkipTestResp::Ready { test }) => {
+                        let mode = Mode::SkipTest { units: test.units, words: test.words };
+                        return Load::Ready(Box::new(Ready { exercises: test.exercises, mode, before }));
+                    }
+                    Ok(SkipTestResp::Generating { ready, total }) => {
+                        let detail = format!(
+                            "Writing test questions: {ready} of {total} {} ready. This can take a minute or two the first time.",
+                            if total == 1 { "unit" } else { "units" }
+                        );
+                        if !wait(alive, load, detail.clone()).await {
+                            return Load::Generating(detail);
+                        }
+                        path = path.replace("?retry=true", "");
+                    }
+                    Ok(SkipTestResp::Failed { error }) => return Load::Failed(error),
+                    Err(e) => return Load::Locked(e),
                 }
             }
-            Ok(LessonResp::Failed { error }) => return Load::Failed(error),
-            Err(e) => return Load::Error(e),
         }
     }
+}
+
+/// Show the generating screen and wait before polling again.
+/// Returns false when the page has been left.
+async fn wait<T: Send + Sync + 'static>(alive: &AtomicBool, load: RwSignal<Load<T>>, detail: String) -> bool {
+    if !alive.load(Ordering::Relaxed) {
+        return false;
+    }
+    load.set(Load::Generating(detail));
+    util::sleep_ms(POLL_MS).await;
+    alive.load(Ordering::Relaxed)
 }
 
 // ---------------------------------------------------------------------------
@@ -182,9 +281,11 @@ enum Stage {
     Submitting,
     SubmitError(String),
     Done(Option<Progress>),
+    /// A skip test below the pass mark: nothing is saved.
+    TestFailed,
 }
 
-/// Lesson totals derived from the first-try results.
+/// Totals derived from the first-try results.
 struct Summary {
     correct: u32,
     total: u32,
@@ -236,18 +337,29 @@ fn is_scored(kind: Kind) -> bool {
     kind != Kind::ListenRepeat
 }
 
+/// What the end screen shows.
+#[derive(Clone, Default)]
+struct Outcome {
+    xp: u32,
+    correct: u32,
+    total: u32,
+    note: String,
+}
+
 #[component]
-fn Player(ready: Ready) -> impl IntoView {
-    let Ready {
-        lesson,
-        repeat,
-        before,
-    } = ready;
-    let n = lesson.exercises.len();
-    let unit_id = lesson.unit_id.clone();
-    let lesson_index = lesson.lesson_index;
-    let exercises = StoredValue::new(lesson.exercises);
-    // Queue of (exercise index, is retry). Wrong first tries come back once at the end.
+fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
+    let Ready { exercises, mode, before } = ready;
+    let n = exercises.len();
+    let is_test = matches!(mode, Mode::SkipTest { .. });
+    let noun = match mode {
+        Mode::Lesson { .. } => "lesson",
+        Mode::Practice => "practice session",
+        Mode::SkipTest { .. } => "test",
+    };
+    let mode = StoredValue::new(mode);
+    let exercises = StoredValue::new(exercises);
+    // Queue of (exercise index, is retry). In lessons and practice, wrong first
+    // tries come back once at the end; a test asks each question once.
     let queue = RwSignal::new((0..n).map(|i| (i, false)).collect::<Vec<_>>());
     let pos = RwSignal::new(0usize);
     // First-try correctness per exercise (None = unscored or not answered yet).
@@ -258,7 +370,7 @@ fn Player(ready: Ready) -> impl IntoView {
     let current = RwSignal::new(None::<bool>);
     let stage = RwSignal::new(Stage::Playing);
     let event = StoredValue::new(None::<lingo_core::events::Event>);
-    let summary_xp = StoredValue::new((0u32, 0u32, 0u32, 0u32)); // (xp, bonus, correct, total)
+    let outcome = StoredValue::new(Outcome::default());
 
     let combo = Memo::new(move |_| results.with(|r| combo_runs(r).0));
     let progress_pct = move || {
@@ -273,7 +385,7 @@ fn Player(ready: Ready) -> impl IntoView {
         if scored && !retry {
             results.update(|r| r[idx] = Some(correct));
         }
-        resolved.update(|r| r[idx] = correct || retry || !scored);
+        resolved.update(|r| r[idx] = correct || retry || !scored || is_test);
     });
 
     let submit = Callback::new(move |_: ()| {
@@ -292,18 +404,50 @@ fn Player(ready: Ready) -> impl IntoView {
 
     let finish = move || {
         let s = exercises.with_value(|e| results.with_untracked(|r| summarize(e, r)));
-        let xp = lesson_xp(s.max_combo, repeat);
-        let bonus = if repeat { 0 } else { combo_bonus(s.max_combo) };
-        summary_xp.set_value((xp, bonus, s.correct, s.total));
+        let (correct, total) = (s.correct, s.total);
+        let (kind, out) = match mode.get_value() {
+            Mode::Lesson { unit_id, index, repeat } => {
+                let bonus = if repeat { 0 } else { combo_bonus(s.max_combo) };
+                let note = if repeat {
+                    "Practice XP for repeating a finished lesson.".to_string()
+                } else if bonus > 0 {
+                    format!("Includes +{bonus} for {} correct in a row.", s.max_combo)
+                } else {
+                    format!("Longest run: {} in a row.", s.max_combo)
+                };
+                let kind = EventKind::LessonCompleted {
+                    unit_id,
+                    lesson_index: index,
+                    correct,
+                    total,
+                    max_combo: s.max_combo,
+                    words: s.words,
+                };
+                (Some(kind), Outcome { xp: lesson_xp(s.max_combo, repeat), correct, total, note })
+            }
+            Mode::Practice => {
+                let note = "The words you missed will come back sooner.".to_string();
+                let kind = EventKind::PracticeCompleted { correct, total, words: s.words };
+                (Some(kind), Outcome { xp: XP_PRACTICE, correct, total, note })
+            }
+            Mode::SkipTest { units, words } => {
+                let passed = skip_test_passed(correct, total);
+                let skipped = units.len();
+                let note = format!(
+                    "{skipped} {} marked as done. Their words will come up in review.",
+                    if skipped == 1 { "unit is" } else { "units are" }
+                );
+                let kind = passed.then_some(EventKind::SkipTestPassed { units, correct, total, words });
+                (kind, Outcome { xp: XP_SKIP_TEST, correct, total, note })
+            }
+        };
+        outcome.set_value(out);
+        let Some(kind) = kind else {
+            stage.set(Stage::TestFailed);
+            return;
+        };
         if event.with_value(Option::is_none) {
-            event.set_value(Some(util::new_event(EventKind::LessonCompleted {
-                unit_id: unit_id.clone(),
-                lesson_index,
-                correct: s.correct,
-                total: s.total,
-                max_combo: s.max_combo,
-                words: s.words,
-            })));
+            event.set_value(Some(util::new_event(kind)));
         }
         submit.run(());
     };
@@ -311,7 +455,7 @@ fn Player(ready: Ready) -> impl IntoView {
     let on_continue = Callback::new(move |_: ()| {
         let p = pos.get_untracked();
         let (idx, retry) = queue.with_untracked(|q| q[p]);
-        if current.get_untracked() == Some(false) && !retry {
+        if current.get_untracked() == Some(false) && !retry && !is_test {
             queue.update(|q| q.push((idx, true)));
         }
         current.set(None);
@@ -325,7 +469,7 @@ fn Player(ready: Ready) -> impl IntoView {
     let navigate = use_navigate();
     let quit = move |_| {
         let started = pos.get_untracked() > 0 || current.get_untracked().is_some();
-        if !started || util::confirm("Quit this lesson? Your progress in it will be lost.") {
+        if !started || util::confirm(&format!("Quit this {noun}? Your answers so far will be lost.")) {
             navigate("/", Default::default());
         }
     };
@@ -344,13 +488,13 @@ fn Player(ready: Ready) -> impl IntoView {
             view! {
                 <div class="player">
                     <div class="player-top">
-                        <button class="icon-btn" aria-label="Quit lesson" on:click=quit>
+                        <button class="icon-btn" aria-label=format!("Quit {noun}") on:click=quit>
                             <Close/>
                         </button>
                         <div class="bar player-bar" role="progressbar">
                             <div class="bar-fill" style=move || format!("width:{:.1}%", progress_pct())></div>
                         </div>
-                        <Show when=move || { combo.get() >= 3 }>
+                        <Show when=move || { !is_test && combo.get() >= 3 }>
                             <span class="combo" title="Correct answers in a row">
                                 <Bolt/>
                                 {move || combo.get()}
@@ -365,7 +509,7 @@ fn Player(ready: Ready) -> impl IntoView {
         Stage::Submitting => view! { <Loading label="Saving your progress…"/> }.into_any(),
         Stage::SubmitError(e) => view! {
             <div class="center-block">
-                <h2>"Couldn't save your lesson"</h2>
+                <h2>"Couldn't save your progress"</h2>
                 <p class="error-text">{e}</p>
                 <p class="muted">"Your result is kept on this page. Check your connection and try again."</p>
                 <button class="btn btn-primary" on:click=move |_| submit.run(())>"Retry"</button>
@@ -373,17 +517,34 @@ fn Player(ready: Ready) -> impl IntoView {
         }
         .into_any(),
         Stage::Done(after) => {
-            let (xp, bonus, correct, total) = summary_xp.get_value();
-            let max_combo = event.with_value(|e| match e.as_ref().map(|e| &e.kind) {
-                Some(EventKind::LessonCompleted { max_combo, .. }) => *max_combo,
-                _ => 0,
-            });
+            let title = match noun {
+                "lesson" => "Lesson complete",
+                "test" => "Test passed",
+                _ => "Practice complete",
+            };
+            view! { <EndScreen title outcome=outcome.get_value() before=before.clone() after/> }.into_any()
+        }
+        Stage::TestFailed => {
+            let o = outcome.get_value();
+            let need = (o.total * SKIP_PASS_PERCENT).div_ceil(100);
             view! {
-                <EndScreen
-                    xp bonus repeat correct total max_combo
-                    before=before.clone()
-                    after
-                />
+                <div class="end-screen">
+                    <h1>"Not passed this time"</h1>
+                    <div class="end-marks">
+                        <Grade correct=o.correct total=o.total/>
+                    </div>
+                    <p class="end-note">
+                        {format!(
+                            "You needed {need} of {} right ({SKIP_PASS_PERCENT}%). Nothing is lost: keep going \
+                             with the lessons, or try a new test.",
+                            o.total
+                        )}
+                    </p>
+                    <button class="btn btn-primary btn-block btn-big" on:click=move |_| restart.run(false)>
+                        "Try a new test"
+                    </button>
+                    <A href="/" attr:class="btn btn-block">"Back to the course"</A>
+                </div>
             }
             .into_any()
         }
@@ -391,17 +552,40 @@ fn Player(ready: Ready) -> impl IntoView {
     }
 }
 
+/// The score, circled in red pen.
 #[component]
-fn EndScreen(
-    xp: u32,
-    bonus: u32,
-    repeat: bool,
-    correct: u32,
-    total: u32,
-    max_combo: u32,
-    before: Progress,
-    after: Option<Progress>,
-) -> impl IntoView {
+pub fn Grade(correct: u32, total: u32) -> impl IntoView {
+    view! {
+        <div class="grade" role="img" aria-label=format!("{correct} of {total} right first time")>
+            <span class="grade-score">{correct}</span>
+            <span class="grade-total">{format!("/{total}")}</span>
+        </div>
+    }
+}
+
+#[component]
+fn EndScreen(title: &'static str, outcome: Outcome, before: Progress, after: Option<Progress>) -> impl IntoView {
+    let Outcome { xp, correct, total, note } = outcome;
+    view! {
+        <div class="end-screen">
+            <h1>{title}</h1>
+            <div class="end-marks">
+                <Grade correct total/>
+                <div class="xp-earned">
+                    <span class="xp-number">{format!("+{xp}")}</span>
+                    <span class="xp-unit">"XP"</span>
+                </div>
+            </div>
+            <p class="end-note">{format!("{correct} of {total} right first time. {note}")}</p>
+            <EndStats before after/>
+            <A href="/" attr:class="btn btn-primary btn-block btn-big">"Continue"</A>
+        </div>
+    }
+}
+
+/// Streak and daily goal after finishing something.
+#[component]
+pub fn EndStats(before: Progress, after: Option<Progress>) -> impl IntoView {
     let stats = after.map(|p| {
         let started_today = !before.streak_today && p.streak_today;
         let goal = p.daily_goal.max(1);
@@ -426,33 +610,7 @@ fn EndScreen(
             </div>
         }
     });
-    view! {
-        <div class="end-screen">
-            <h1>"Lesson complete"</h1>
-            <div class="end-marks">
-                <div class="grade" role="img" aria-label=format!("{correct} of {total} right first time")>
-                    <span class="grade-score">{correct}</span>
-                    <span class="grade-total">{format!("/{total}")}</span>
-                </div>
-                <div class="xp-earned">
-                    <span class="xp-number">{format!("+{xp}")}</span>
-                    <span class="xp-unit">"XP"</span>
-                </div>
-            </div>
-            <p class="end-note">
-                {format!("{correct} of {total} right first time. ")}
-                {if repeat {
-                    "Practice XP for repeating a finished lesson.".to_string()
-                } else if bonus > 0 {
-                    format!("Includes +{bonus} for {max_combo} correct in a row.")
-                } else {
-                    format!("Longest run: {max_combo} in a row.")
-                }}
-            </p>
-            <div class="end-stats">{stats}</div>
-            <A href="/" attr:class="btn btn-primary btn-block btn-big">"Continue"</A>
-        </div>
-    }
+    view! { <div class="end-stats">{stats}</div> }
 }
 
 // ---------------------------------------------------------------------------
@@ -529,11 +687,14 @@ fn word_bank_tiles(ex: &Exercise) -> Vec<String> {
 }
 
 #[component]
-fn ExerciseView(
+pub fn ExerciseView(
     ex: Exercise,
     retry: bool,
     on_result: Callback<bool>,
     on_continue: Callback<()>,
+    /// Multiple-choice options are English (story questions).
+    #[prop(optional)]
+    english_options: bool,
 ) -> impl IntoView {
     let kind = ex.kind;
     let lang = ex.lang;
@@ -774,7 +935,11 @@ fn ExerciseView(
         Kind::MultipleChoice => {
             let options = ex.with_value(|e| e.options.clone());
             // "What does «el pan» mean?" has English options; "Which one means …?" has target-language ones.
-            let option_lang = if prompt.trim_start().to_lowercase().starts_with("what does") { "en" } else { target_lang };
+            let option_lang = if english_options || prompt.trim_start().to_lowercase().starts_with("what does") {
+                "en"
+            } else {
+                target_lang
+            };
             view! { <Choices options choice locked lang=option_lang/> }.into_any()
         }
         Kind::MatchPairs => {

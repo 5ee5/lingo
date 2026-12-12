@@ -1,5 +1,6 @@
 //! XP, daily goal, streak, freezes and stats, computed from the event log.
 
+use crate::Lang;
 use crate::events::{Event, EventKind, local_day};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -50,6 +51,12 @@ pub struct Progress {
     pub week: Vec<DayXp>,
     /// Completed lesson indexes per unit.
     pub completed: BTreeMap<String, BTreeSet<u32>>,
+    /// Units whose story has been read.
+    #[serde(default)]
+    pub stories: BTreeSet<String>,
+    /// The course last chosen (None = never chosen).
+    #[serde(default)]
+    pub course: Option<Lang>,
 }
 
 impl Progress {
@@ -87,6 +94,21 @@ pub fn compute(events: &[Event], now_ms: i64, tz_offset_min: i32) -> Progress {
             }
             EventKind::GoalChanged { xp } => {
                 p.daily_goal = *xp;
+                0
+            }
+            EventKind::SkipTestPassed { units, .. } => {
+                active_days.insert(day);
+                for u in units {
+                    p.completed.entry(u.unit_id.clone()).or_default().extend(0..u.lessons);
+                }
+                XP_SKIP_TEST
+            }
+            EventKind::StoryCompleted { unit_id, .. } => {
+                active_days.insert(day);
+                if p.stories.insert(unit_id.clone()) { XP_STORY } else { XP_STORY_REPEAT }
+            }
+            EventKind::CourseChanged { lang } => {
+                p.course = Some(*lang);
                 0
             }
         };
@@ -221,6 +243,30 @@ mod tests {
         assert_eq!(p.week[5].xp, 20);
         assert_eq!(p.week[6].xp, 0);
         assert_eq!(p.week[6].date, "2026-12-02");
+    }
+
+    #[test]
+    fn skip_test_completes_units_and_story_xp() {
+        use crate::events::SkippedUnit;
+        let at = |id: &str, kind| Event { id: id.into(), at: BASE, tz_offset_min: 0, kind };
+        let evs = vec![
+            at("s", EventKind::SkipTestPassed {
+                units: vec![SkippedUnit { unit_id: "a".into(), lessons: 3 }, SkippedUnit { unit_id: "b".into(), lessons: 2 }],
+                correct: 9,
+                total: 10,
+                words: vec![],
+            }),
+            at("t1", EventKind::StoryCompleted { unit_id: "a".into(), correct: 3, total: 4 }),
+            at("t2", EventKind::StoryCompleted { unit_id: "a".into(), correct: 4, total: 4 }),
+            at("c", EventKind::CourseChanged { lang: Lang::Fr }),
+        ];
+        let p = compute(&evs, BASE, 0);
+        assert_eq!(p.total_xp, 50 + 20 + 5);
+        assert_eq!(p.completed_in_unit("a"), 3);
+        assert!(p.is_completed("b", 1));
+        assert!(p.stories.contains("a"));
+        assert_eq!(p.course, Some(Lang::Fr));
+        assert!(p.streak_today);
     }
 
     #[test]

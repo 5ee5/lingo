@@ -6,11 +6,12 @@ use crate::llm::{self, Request};
 use crate::state::AppState;
 use anyhow::{Context, bail};
 use lingo_core::exercise::{Exercise, Kind, Lesson, Pair};
+use lingo_core::story::{Story, StoryLine};
 use lingo_core::matching::tiles_of;
 use lingo_core::outline::{Course, Unit, Word, lesson_key};
 use lingo_core::{Lang, srs};
 use rand::seq::SliceRandom;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
@@ -139,49 +140,78 @@ fn word_list(words: &[Word]) -> String {
     words.iter().map(|w| format!("- {} = \"{}\" ({}; {})", w.id, w.text, w.en, w.pos)).collect::<Vec<_>>().join("\n")
 }
 
-fn lesson_prompt(course: &Course, unit: &Unit, index: u32, previous_errors: &[String]) -> String {
-    let new_words = unit.lesson_words(index);
-    let known: Vec<Word> = course
+/// Words taught before this point in the course (all earlier units, plus
+/// `extra` from the current one).
+fn known_words<'a>(course: &'a Course, unit: &Unit, extra: &'a [Word]) -> Vec<Word> {
+    course
         .units
         .iter()
         .take_while(|u| u.id != unit.id)
         .flat_map(|u| u.words.iter().cloned())
-        .chain(unit.earlier_words(index).iter().cloned())
-        .collect();
-    let mix = LESSON_MIX.iter().map(|(k, n)| format!("{n} × {}", k.as_str())).collect::<Vec<_>>().join(", ");
-    let total: u32 = LESSON_MIX.iter().map(|(_, n)| n).sum();
-    let mut p = format!(
+        .chain(extra.iter().cloned())
+        .collect()
+}
+
+fn vocabulary_rule(lang: Lang) -> String {
+    let basics = match lang {
+        Lang::Es => "no/sí, and the most basic forms of ser/estar/tener/haber already taught",
+        Lang::Fr => "ne…pas/oui/non, and the most basic forms of être/avoir/aller already taught",
+    };
+    format!(
+        "Sentences may use only the listed words and very common function words (articles, subject pronouns, basic \
+         prepositions and conjunctions, {basics}). Use only grammar from this unit or earlier."
+    )
+}
+
+/// How each exercise kind's fields are filled in.
+const FIELD_RULES: &str = "Field rules per kind (use \"\" or [] for fields a kind doesn't use):\n\
+     - multiple_choice: prompt is an English question such as 'Which one means \"the bread\"?' or 'What does \"el pan\" mean?'; \
+     options are 3-4 short choices; answers is [the one correct option, copied exactly from options].\n\
+     - match_pairs: pairs are 4-5 {target, en} pairs; prompt is 'Match the pairs'.\n\
+     - word_bank_to_target: prompt is an English sentence; answers are its correct target-language translations; \
+     distractors are 3-4 plausible wrong target-language words (not in the answer); audio_text is answers[0].\n\
+     - word_bank_to_english: prompt is a target-language sentence; answers are its correct English translations; \
+     distractors are 3-4 plausible wrong English words; audio_text is the prompt.\n\
+     - translate_to_target: prompt is an English sentence; answers are correct target-language translations; audio_text is answers[0].\n\
+     - translate_to_english: prompt is a target-language sentence; answers are correct English translations; audio_text is the prompt.\n\
+     - fill_blank: prompt is a target-language sentence with exactly one gap written as ___ followed by its English \
+     translation in parentheses, e.g. 'Yo ___ pan. (I eat bread.)'; answers are the word(s) that fill the gap; \
+     audio_text is the full sentence.\n\
+     - listen_type: audio_text is a short target-language sentence; prompt is 'Type what you hear'; answers is [audio_text] \
+     plus any spellings that sound identical.\n\
+     - listen_repeat: audio_text is a short target-language sentence; prompt is that same sentence; answers is [].\n\n\
+     Accepted answers: list EVERY reasonable correct answer a learner might type, because anything not listed is marked \
+     wrong. Include variants with and without optional subject pronouns, both informal and formal 'you' forms when English \
+     'you' is ambiguous, English contractions and full forms (I'm / I am), and equivalent word orders. Put the most natural \
+     answer first. Write answers with normal capitalisation and punctuation.\n\n\
+     word_ids: list the outline IDs (from the word lists above) of the words each exercise practises.";
+
+fn mix_text(mix: &[(Kind, u32)]) -> (String, u32) {
+    let text = mix.iter().map(|(k, n)| format!("{n} × {}", k.as_str())).collect::<Vec<_>>().join(", ");
+    (text, mix.iter().map(|(_, n)| n).sum())
+}
+
+fn with_errors(mut p: String, previous_errors: &[String]) -> String {
+    if !previous_errors.is_empty() {
+        p.push_str("\n\nA previous attempt was rejected for these problems; avoid them:\n- ");
+        p.push_str(&previous_errors.join("\n- "));
+    }
+    p
+}
+
+fn lesson_prompt(course: &Course, unit: &Unit, index: u32, previous_errors: &[String]) -> String {
+    let known = known_words(course, unit, unit.earlier_words(index));
+    let (mix, total) = mix_text(LESSON_MIX);
+    let p = format!(
         "Write lesson {lesson} of {count} in unit {unit_index} \"{title}\" (CEFR {level}).\n\
          Unit topic: {topic}\n\
          Grammar practised in this unit: {grammar}\n\n\
          NEW words introduced in this lesson (every one must appear in at least one exercise and be listed in its word_ids):\n{new}\n\n\
          Words the learner already KNOWS (you may use them):\n{known}\n\n\
-         Sentences may use only the new words, the known words, and very common function words (articles, subject pronouns, \
-         basic prepositions and conjunctions, no/sí, and the most basic forms of ser/estar/tener/haber already taught). \
-         Use only grammar from this unit or earlier.\n\n\
+         {vocab}\n\n\
          Write exactly {total} exercises in this mix: {mix}. Order them so the lesson starts by introducing the new words \
-         (multiple_choice and match_pairs first) and builds up to full sentences.\n\n\
-         Field rules per kind (use \"\" or [] for fields a kind doesn't use):\n\
-         - multiple_choice: prompt is an English question such as 'Which one means \"the bread\"?' or 'What does \"el pan\" mean?'; \
-         options are 3-4 short choices; answers is [the one correct option, copied exactly from options].\n\
-         - match_pairs: pairs are 4-5 {{target, en}} pairs using this lesson's new words; prompt is 'Match the pairs'.\n\
-         - word_bank_to_target: prompt is an English sentence; answers are its correct target-language translations; \
-         distractors are 3-4 plausible wrong target-language words (not in the answer); audio_text is answers[0].\n\
-         - word_bank_to_english: prompt is a target-language sentence; answers are its correct English translations; \
-         distractors are 3-4 plausible wrong English words; audio_text is the prompt.\n\
-         - translate_to_target: prompt is an English sentence; answers are correct target-language translations; audio_text is answers[0].\n\
-         - translate_to_english: prompt is a target-language sentence; answers are correct English translations; audio_text is the prompt.\n\
-         - fill_blank: prompt is a target-language sentence with exactly one gap written as ___ followed by its English \
-         translation in parentheses, e.g. 'Yo ___ pan. (I eat bread.)'; answers are the word(s) that fill the gap; \
-         audio_text is the full sentence.\n\
-         - listen_type: audio_text is a short target-language sentence; prompt is 'Type what you hear'; answers is [audio_text] \
-         plus any spellings that sound identical.\n\
-         - listen_repeat: audio_text is a short target-language sentence; prompt is that same sentence; answers is [].\n\n\
-         Accepted answers: list EVERY reasonable correct answer a learner might type, because anything not listed is marked \
-         wrong. Include variants with and without optional subject pronouns, both tú and usted forms when English 'you' is \
-         ambiguous, English contractions and full forms (I'm / I am), and equivalent word orders. Put the most natural answer \
-         first. Write answers with normal capitalisation and punctuation.\n\n\
-         word_ids: list the outline IDs (from the two lists above) of the new and known words each exercise practises.",
+         (multiple_choice and match_pairs first) and builds up to full sentences. match_pairs uses this lesson's new words.\n\n\
+         {FIELD_RULES}",
         lesson = index + 1,
         count = unit.lesson_count(),
         unit_index = unit.index,
@@ -189,14 +219,49 @@ fn lesson_prompt(course: &Course, unit: &Unit, index: u32, previous_errors: &[St
         level = unit.level,
         topic = unit.topic,
         grammar = unit.grammar.join("; "),
-        new = word_list(new_words),
+        new = word_list(unit.lesson_words(index)),
         known = if known.is_empty() { "(none yet; this is the first lesson)".to_string() } else { word_list(&known) },
+        vocab = vocabulary_rule(course.lang),
     );
-    if !previous_errors.is_empty() {
-        p.push_str("\n\nA previous attempt was rejected for these problems; avoid them:\n- ");
-        p.push_str(&previous_errors.join("\n- "));
-    }
-    p
+    with_errors(p, previous_errors)
+}
+
+/// The exercise mix for a unit's skip-test question pool (all auto-scored).
+const UNIT_TEST_MIX: &[(Kind, u32)] = &[
+    (Kind::MultipleChoice, 3),
+    (Kind::WordBankToTarget, 2),
+    (Kind::WordBankToEnglish, 2),
+    (Kind::TranslateToTarget, 2),
+    (Kind::TranslateToEnglish, 1),
+    (Kind::FillBlank, 1),
+    (Kind::ListenType, 1),
+];
+
+fn unit_test_prompt(course: &Course, unit: &Unit, previous_errors: &[String]) -> String {
+    let known = known_words(course, unit, &[]);
+    let (mix, total) = mix_text(UNIT_TEST_MIX);
+    let p = format!(
+        "Write a test on the whole of unit {unit_index} \"{title}\" (CEFR {level}), for a learner who wants to skip \
+         this unit and must show they already know it.\n\
+         Unit topic: {topic}\n\
+         Grammar of this unit: {grammar}\n\n\
+         Words of this unit:\n{unit_words}\n\n\
+         Words from earlier units (you may use them):\n{known}\n\n\
+         {vocab}\n\n\
+         Write exactly {total} exercises in this mix: {mix}. Each exercise should test different words and grammar \
+         points, so that together they cover as much of the unit as possible. Make the sentences typical of the unit, \
+         neither trick questions nor trivially easy.\n\n\
+         {FIELD_RULES}",
+        unit_index = unit.index,
+        title = unit.title,
+        level = unit.level,
+        topic = unit.topic,
+        grammar = unit.grammar.join("; "),
+        unit_words = word_list(&unit.words),
+        known = if known.is_empty() { "(none; this is the first unit)".to_string() } else { word_list(&known) },
+        vocab = vocabulary_rule(course.lang),
+    );
+    with_errors(p, previous_errors)
 }
 
 const ENGLISH_MARKERS: &[&str] =
@@ -252,10 +317,11 @@ fn exercise_problems(ex: &GenExercise) -> Vec<String> {
 
 /// Minimum usable exercises for a lesson to be accepted.
 const MIN_EXERCISES: usize = 8;
+const MIN_TEST_EXERCISES: usize = 9;
 
 /// Drop unusable exercises, then check the lesson as a whole.
 /// Returns the lesson-level problems (empty = accept) and the dropped-exercise problems.
-fn validate(lesson: &mut GenLesson, new_words: &[Word]) -> (Vec<String>, Vec<String>) {
+fn validate(lesson: &mut GenLesson, new_words: &[Word], min: usize) -> (Vec<String>, Vec<String>) {
     let mut dropped = Vec::new();
     lesson.exercises.retain(|ex| {
         let problems = exercise_problems(ex);
@@ -267,8 +333,8 @@ fn validate(lesson: &mut GenLesson, new_words: &[Word]) -> (Vec<String>, Vec<Str
         }
     });
     let mut errors = Vec::new();
-    if lesson.exercises.len() < MIN_EXERCISES {
-        errors.push(format!("only {} usable exercises; expected about 11", lesson.exercises.len()));
+    if lesson.exercises.len() < min {
+        errors.push(format!("only {} usable exercises; expected at least {min}", lesson.exercises.len()));
         errors.extend(dropped.iter().cloned());
     }
     let used: HashSet<&str> = lesson.exercises.iter().flat_map(|e| e.word_ids.iter().map(String::as_str)).collect();
@@ -311,32 +377,116 @@ fn build_exercises(lesson: GenLesson, lang: Lang, allowed_ids: &HashSet<String>)
         .collect()
 }
 
-/// Generate, validate, voice and store one lesson's shared content.
-async fn generate(state: &AppState, lang: Lang, unit_id: &str, index: u32, user_id: Option<i64>) -> anyhow::Result<()> {
-    let llm = llm::require(&state.llm)?;
+/// Something generated in the background and shared by every learner.
+/// Its status lives in the `lessons` table under `key()`.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Job {
+    Lesson { unit_id: String, index: u32 },
+    /// A pool of questions on a whole unit, sampled for skip tests.
+    UnitTest { unit_id: String },
+    Story { unit_id: String },
+}
+
+impl Job {
+    pub fn key(&self) -> String {
+        match self {
+            Job::Lesson { unit_id, index } => lesson_key(unit_id, *index),
+            Job::UnitTest { unit_id } => format!("{unit_id}:test"),
+            Job::Story { unit_id } => format!("{unit_id}:story"),
+        }
+    }
+
+    pub fn from_key(key: &str) -> Option<Job> {
+        let (unit_id, rest) = key.rsplit_once(':')?;
+        let unit_id = unit_id.to_string();
+        Some(match rest {
+            "test" => Job::UnitTest { unit_id },
+            "story" => Job::Story { unit_id },
+            n => Job::Lesson { unit_id, index: n.parse().ok()? },
+        })
+    }
+
+    pub fn unit_id(&self) -> &str {
+        match self {
+            Job::Lesson { unit_id, .. } | Job::UnitTest { unit_id } | Job::Story { unit_id } => unit_id,
+        }
+    }
+
+    fn purpose(&self) -> &'static str {
+        match self {
+            Job::Lesson { .. } => "lesson",
+            Job::UnitTest { .. } => "skip_test",
+            Job::Story { .. } => "story",
+        }
+    }
+}
+
+/// The language of a unit, from its ID prefix ("es-a1-01").
+pub fn unit_lang(unit_id: &str) -> Option<Lang> {
+    unit_id.split('-').next()?.parse().ok()
+}
+
+async fn generate(state: &AppState, lang: Lang, job: &Job, user_id: Option<i64>) -> anyhow::Result<()> {
     let course = state.courses.get(&lang).context("no course for language")?;
-    let unit = course.unit(unit_id).context("unknown unit")?;
-    let new_words = unit.lesson_words(index);
-    let allowed: HashSet<String> = course
+    let unit = course.unit(job.unit_id()).context("unknown unit")?;
+    match job {
+        Job::Lesson { index, .. } => {
+            let new_words = unit.lesson_words(*index);
+            let allowed = allowed_ids(course, unit, unit.earlier_words(*index).iter().chain(new_words));
+            let exercises = generate_exercises(state, lang, job, user_id, &allowed, new_words, MIN_EXERCISES, |errors| {
+                lesson_prompt(course, unit, *index, errors)
+            })
+            .await?;
+            store_exercises(state, &job.key(), &exercises).await
+        }
+        Job::UnitTest { .. } => {
+            let allowed = allowed_ids(course, unit, unit.words.iter());
+            let exercises = generate_exercises(state, lang, job, user_id, &allowed, &[], MIN_TEST_EXERCISES, |errors| {
+                unit_test_prompt(course, unit, errors)
+            })
+            .await?;
+            store_exercises(state, &job.key(), &exercises).await
+        }
+        Job::Story { .. } => generate_story(state, course, unit, job, user_id).await,
+    }
+}
+
+/// Word IDs an exercise may be tagged with: earlier units plus `current`.
+fn allowed_ids<'a>(course: &'a Course, unit: &Unit, current: impl Iterator<Item = &'a Word>) -> HashSet<String> {
+    course
         .units
         .iter()
         .take_while(|u| u.id != unit.id)
         .flat_map(|u| u.words.iter())
-        .chain(unit.earlier_words(index))
-        .chain(new_words)
+        .chain(current)
         .map(|w| w.id.clone())
-        .collect();
+        .collect()
+}
 
+/// Ask the model for exercises until a reply validates (3 attempts), then voice them.
+#[allow(clippy::too_many_arguments)]
+async fn generate_exercises(
+    state: &AppState,
+    lang: Lang,
+    job: &Job,
+    user_id: Option<i64>,
+    allowed: &HashSet<String>,
+    must_cover: &[Word],
+    min: usize,
+    prompt: impl Fn(&[String]) -> String,
+) -> anyhow::Result<Vec<Exercise>> {
+    let llm = llm::require(&state.llm)?;
+    let key = job.key();
     let mut errors: Vec<String> = Vec::new();
     let mut exercises = None;
     for attempt in 1..=3 {
         let raw: serde_json::Value = match llm
             .structured(Request {
-                purpose: "lesson",
+                purpose: job.purpose(),
                 user_id,
                 effort: &state.cfg.lesson_effort,
                 system: &system_prompt(lang),
-                prompt: lesson_prompt(course, unit, index, &errors),
+                prompt: prompt(&errors),
                 schema: lesson_schema(),
                 max_tokens: 16000,
             })
@@ -344,7 +494,7 @@ async fn generate(state: &AppState, lang: Lang, unit_id: &str, index: u32, user_
         {
             Ok(r) => r,
             Err(e) if attempt < 3 => {
-                tracing::warn!("lesson {unit_id}:{index} attempt {attempt} failed: {e:#}");
+                tracing::warn!("{key} attempt {attempt} failed: {e:#}");
                 errors = vec![format!("{e:#}")];
                 continue;
             }
@@ -354,53 +504,297 @@ async fn generate(state: &AppState, lang: Lang, unit_id: &str, index: u32, user_
             Ok(r) => r,
             Err(e) => {
                 errors = vec![format!("reply didn't match the schema: {e}")];
-                tracing::warn!("lesson {unit_id}:{index} attempt {attempt}: {e}; raw: {raw}");
+                tracing::warn!("{key} attempt {attempt}: {e}; raw: {raw}");
                 continue;
             }
         };
-        let (lesson_errors, dropped) = validate(&mut reply, new_words);
-        errors = lesson_errors;
+        let (problems, dropped) = validate(&mut reply, must_cover, min);
+        errors = problems;
         if !dropped.is_empty() {
-            tracing::warn!("lesson {unit_id}:{index} attempt {attempt} dropped {} exercises: {}", dropped.len(), dropped.join("; "));
-        }
-        if !errors.is_empty() {
-            tracing::debug!("lesson {unit_id}:{index} attempt {attempt} raw reply: {raw}");
+            tracing::warn!("{key} attempt {attempt} dropped {} exercises: {}", dropped.len(), dropped.join("; "));
         }
         if errors.is_empty() {
-            exercises = Some(build_exercises(reply, lang, &allowed));
+            exercises = Some(build_exercises(reply, lang, allowed));
             break;
         }
-        tracing::warn!("lesson {unit_id}:{index} attempt {attempt} rejected: {}", errors.join("; "));
+        tracing::debug!("{key} attempt {attempt} raw reply: {raw}");
+        tracing::warn!("{key} attempt {attempt} rejected: {}", errors.join("; "));
     }
     let Some(mut exercises) = exercises else {
-        bail!("generated lesson failed validation 3 times: {}", errors.join("; "));
+        bail!("generated content failed validation 3 times: {}", errors.join("; "));
     };
-
-    if let Some(tts) = state.tts.as_ref().filter(|t| t.has_voice(lang)) {
-        for ex in exercises.iter_mut() {
-            if let Some(text) = &ex.audio_text {
-                match tts.synthesize(lang, text).await {
-                    Ok(id) => ex.audio = Some(id),
-                    Err(e) => tracing::warn!("audio for \"{text}\" failed: {e:#}"),
-                }
-            }
+    for ex in exercises.iter_mut() {
+        if let Some(text) = ex.audio_text.clone() {
+            ex.audio = voice(state, lang, &text).await;
         }
     }
+    Ok(exercises)
+}
 
-    let key = lesson_key(unit_id, index);
+/// Piper audio for a sentence, if a voice is configured.
+async fn voice(state: &AppState, lang: Lang, text: &str) -> Option<String> {
+    let tts = state.tts.as_ref().filter(|t| t.has_voice(lang))?;
+    match tts.synthesize(lang, text).await {
+        Ok(id) => Some(id),
+        Err(e) => {
+            tracing::warn!("audio for \"{text}\" failed: {e:#}");
+            None
+        }
+    }
+}
+
+async fn store_exercises(state: &AppState, key: &str, exercises: &[Exercise]) -> anyhow::Result<()> {
     let now = now_ms();
     let mut tx = state.db.begin().await?;
     for (pos, ex) in exercises.iter().enumerate() {
-        insert_exercise(&mut tx, &key, pos as i64, ex, now).await?;
+        insert_exercise(&mut tx, key, pos as i64, ex, now).await?;
     }
+    mark_ready(&mut tx, key, now).await?;
+    tx.commit().await?;
+    tracing::info!(key, exercises = exercises.len(), "content ready");
+    Ok(())
+}
+
+async fn mark_ready(tx: &mut sqlx::SqliteConnection, key: &str, now: i64) -> sqlx::Result<()> {
     sqlx::query("UPDATE lessons SET status = 'ready', error = NULL, updated_at = ? WHERE key = ?")
         .bind(now)
-        .bind(&key)
+        .bind(key)
         .execute(&mut *tx)
         .await?;
-    tx.commit().await?;
-    tracing::info!(key, exercises = exercises.len(), "lesson ready");
     Ok(())
+}
+
+// ---------------------------------------------------------------------------
+// Stories
+
+#[derive(Deserialize, Debug)]
+struct GenStory {
+    title: String,
+    title_en: String,
+    lines: Vec<GenLine>,
+    questions: Vec<GenQuestion>,
+}
+
+#[derive(Deserialize, Debug)]
+struct GenLine {
+    speaker: String,
+    text: String,
+    en: String,
+}
+
+#[derive(Deserialize, Debug)]
+struct GenQuestion {
+    question: String,
+    options: Vec<String>,
+    answer: String,
+}
+
+fn story_schema() -> serde_json::Value {
+    let strings = json!({"type": "array", "items": {"type": "string"}});
+    json!({
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "title_en", "lines", "questions"],
+        "properties": {
+            "title": {"type": "string"},
+            "title_en": {"type": "string"},
+            "lines": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["speaker", "text", "en"],
+                    "properties": {"speaker": {"type": "string"}, "text": {"type": "string"}, "en": {"type": "string"}}
+                }
+            },
+            "questions": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["question", "options", "answer"],
+                    "properties": {"question": {"type": "string"}, "options": strings, "answer": {"type": "string"}}
+                }
+            }
+        }
+    })
+}
+
+fn story_prompt(course: &Course, unit: &Unit, previous_errors: &[String]) -> String {
+    let known = known_words(course, unit, &[]);
+    let p = format!(
+        "Write the story for unit {unit_index} \"{title}\" (CEFR {level}). The learner has finished the unit's lessons.\n\
+         Unit topic: {topic}\n\
+         Grammar of this unit: {grammar}\n\n\
+         Words of this unit (use as many as fit naturally):\n{unit_words}\n\n\
+         Words from earlier units (you may use them):\n{known}\n\n\
+         {vocab}\n\n\
+         The story is a short scene of 8 to 12 lines: mostly dialogue between two or three characters with common \
+         first names, set in an everyday situation that fits the topic, with a small twist or a funny moment so it is \
+         pleasant to read. A line may be narration, with speaker \"\". Keep each line to one or two short sentences.\n\
+         - title: a short title in the target language; title_en: its English translation.\n\
+         - lines: speaker (first name or \"\"), text (in the target language), en (a natural English translation).\n\
+         - questions: 4 comprehension questions in English about what happens in the story (not vocabulary drills), \
+         each with 3 short English options; answer is the correct option copied exactly from options.",
+        unit_index = unit.index,
+        title = unit.title,
+        level = unit.level,
+        topic = unit.topic,
+        grammar = unit.grammar.join("; "),
+        unit_words = word_list(&unit.words),
+        known = if known.is_empty() { "(none; this is the first unit)".to_string() } else { word_list(&known) },
+        vocab = vocabulary_rule(course.lang),
+    );
+    with_errors(p, previous_errors)
+}
+
+fn story_problems(story: &GenStory) -> Vec<String> {
+    let mut errors = Vec::new();
+    if story.title.trim().is_empty() {
+        errors.push("the title is empty".into());
+    }
+    if !(6..=16).contains(&story.lines.len()) {
+        errors.push(format!("the story has {} lines; write 8 to 12", story.lines.len()));
+    }
+    for (i, l) in story.lines.iter().enumerate() {
+        if l.text.trim().is_empty() || l.en.trim().is_empty() {
+            errors.push(format!("line {} has an empty text or translation", i + 1));
+        } else if looks_english(&l.text) {
+            errors.push(format!("line {} (\"{}\") looks like English but must be in the target language", i + 1, l.text));
+        }
+    }
+    let good = story
+        .questions
+        .iter()
+        .filter(|q| !q.question.trim().is_empty() && q.options.len() >= 3 && q.options.contains(&q.answer))
+        .count();
+    if good < 3 {
+        errors.push(format!(
+            "only {good} usable questions; each needs a question, 3 options and an answer copied exactly from the options"
+        ));
+    }
+    errors
+}
+
+async fn generate_story(state: &AppState, course: &Course, unit: &Unit, job: &Job, user_id: Option<i64>) -> anyhow::Result<()> {
+    let llm = llm::require(&state.llm)?;
+    let lang = course.lang;
+    let key = job.key();
+    let mut errors: Vec<String> = Vec::new();
+    let mut story = None;
+    for attempt in 1..=3 {
+        let raw: serde_json::Value = match llm
+            .structured(Request {
+                purpose: job.purpose(),
+                user_id,
+                effort: &state.cfg.lesson_effort,
+                system: &system_prompt(lang),
+                prompt: story_prompt(course, unit, &errors),
+                schema: story_schema(),
+                max_tokens: 16000,
+            })
+            .await
+        {
+            Ok(r) => r,
+            Err(e) if attempt < 3 => {
+                tracing::warn!("{key} attempt {attempt} failed: {e:#}");
+                errors = vec![format!("{e:#}")];
+                continue;
+            }
+            Err(e) => return Err(e),
+        };
+        let reply: GenStory = match serde_json::from_value(raw.clone()) {
+            Ok(r) => r,
+            Err(e) => {
+                errors = vec![format!("reply didn't match the schema: {e}")];
+                continue;
+            }
+        };
+        errors = story_problems(&reply);
+        if errors.is_empty() {
+            story = Some(reply);
+            break;
+        }
+        tracing::warn!("{key} attempt {attempt} rejected: {}", errors.join("; "));
+    }
+    let Some(g) = story else {
+        bail!("generated story failed validation 3 times: {}", errors.join("; "));
+    };
+
+    let mut lines = Vec::new();
+    for l in g.lines {
+        let text = l.text.trim().to_string();
+        let audio = voice(state, lang, &text).await;
+        lines.push(StoryLine { speaker: l.speaker.trim().to_string(), text, en: l.en.trim().to_string(), audio });
+    }
+    let questions: Vec<Exercise> = g
+        .questions
+        .into_iter()
+        .filter(|q| !q.question.trim().is_empty() && q.options.len() >= 3 && q.options.contains(&q.answer))
+        .map(|q| Exercise {
+            id: uuid::Uuid::new_v4().simple().to_string(),
+            lang,
+            kind: Kind::MultipleChoice,
+            prompt: q.question.trim().to_string(),
+            audio_text: None,
+            audio: None,
+            answers: vec![q.answer],
+            options: q.options,
+            pairs: vec![],
+            word_ids: vec![],
+        })
+        .collect();
+    let stored = StoredStory { title: g.title.trim().to_string(), title_en: g.title_en.trim().to_string(), lines };
+
+    let now = now_ms();
+    let mut tx = state.db.begin().await?;
+    sqlx::query(
+        "INSERT INTO stories (unit_id, lang, data, created_at) VALUES (?, ?, ?, ?)
+         ON CONFLICT(unit_id) DO UPDATE SET data = excluded.data, created_at = excluded.created_at",
+    )
+    .bind(&unit.id)
+    .bind(lang.code())
+    .bind(serde_json::to_string(&stored)?)
+    .bind(now)
+    .execute(&mut *tx)
+    .await?;
+    for (pos, ex) in questions.iter().enumerate() {
+        insert_exercise(&mut tx, &key, pos as i64, ex, now).await?;
+    }
+    mark_ready(&mut tx, &key, now).await?;
+    tx.commit().await?;
+    tracing::info!(key, "story ready");
+    Ok(())
+}
+
+/// The part of a story kept in the `stories` table (questions are exercises).
+#[derive(Serialize, Deserialize)]
+struct StoredStory {
+    title: String,
+    title_en: String,
+    lines: Vec<StoryLine>,
+}
+
+/// A unit's story for one learner, if it has been generated.
+pub async fn story_content(state: &AppState, user_id: i64, unit_id: &str) -> anyhow::Result<Option<Story>> {
+    let Some(lang) = unit_lang(unit_id) else { return Ok(None) };
+    let row: Option<(String,)> =
+        sqlx::query_as("SELECT data FROM stories WHERE unit_id = ?").bind(unit_id).fetch_optional(&state.db).await?;
+    let Some((data,)) = row else { return Ok(None) };
+    let stored: StoredStory = serde_json::from_str(&data)?;
+    let hidden = hidden_for(state, user_id).await?;
+    let questions = match lesson_content(state, &Job::Story { unit_id: unit_id.into() }.key()).await? {
+        LessonStatus::Ready(q) => q.into_iter().filter(|e| usable(e, &hidden)).collect(),
+        _ => vec![],
+    };
+    Ok(Some(Story {
+        unit_id: unit_id.to_string(),
+        lang,
+        title: stored.title,
+        title_en: stored.title_en,
+        lines: stored.lines,
+        questions,
+    }))
 }
 
 pub async fn insert_exercise(
@@ -434,21 +828,20 @@ pub async fn set_exercise_words(tx: &mut sqlx::SqliteConnection, ex: &Exercise) 
     Ok(())
 }
 
-/// Start generating a lesson in the background unless it is ready or underway.
-/// A lesson whose generation failed is only retried when `retry_failed` is set
-/// (an explicit retry by the learner or a regenerate by the admin), never by prefetch.
+/// Start a generation job in the background unless it is ready or underway.
+/// A job that failed is only retried when `retry_failed` is set (an explicit
+/// retry by the learner or a regenerate by the admin), never by prefetch.
 pub async fn request_generation(
     state: &AppState,
     lang: Lang,
-    unit_id: &str,
-    index: u32,
+    job: Job,
     user_id: Option<i64>,
     retry_failed: bool,
 ) -> anyhow::Result<()> {
     if state.llm.is_none() {
         return Ok(());
     }
-    let key = lesson_key(unit_id, index);
+    let key = job.key();
     {
         let mut inflight = state.inflight.lock().expect("inflight lock");
         if !inflight.insert(key.clone()) {
@@ -472,12 +865,11 @@ pub async fn request_generation(
     .await?;
 
     let state = state.clone();
-    let unit_id = unit_id.to_string();
     tokio::spawn(async move {
         let _permit = state.gen_permits.clone().acquire_owned().await;
-        tracing::info!(key, "generating lesson");
-        if let Err(e) = generate(&state, lang, &unit_id, index, user_id).await {
-            tracing::error!(key, "lesson generation failed: {e:#}");
+        tracing::info!(key, "generating");
+        if let Err(e) = generate(&state, lang, &job, user_id).await {
+            tracing::error!(key, "generation failed: {e:#}");
             let _ = sqlx::query("UPDATE lessons SET status = 'failed', error = ?, updated_at = ? WHERE key = ?")
                 .bind(format!("{e:#}"))
                 .bind(now_ms())
@@ -533,6 +925,113 @@ fn usable(ex: &Exercise, hidden: &HashSet<String>) -> bool {
     !hidden.contains(&ex.id) && !(ex.kind.needs_audio() && ex.audio.is_none())
 }
 
+/// A random shared exercise practising `word_id` that passes `ok`, from the
+/// per-word pool. Match-pairs and listen-and-repeat are left out of review.
+async fn pick_for_word(
+    state: &AppState,
+    lang: Lang,
+    word_id: &str,
+    ok: impl Fn(&Exercise) -> bool,
+) -> anyhow::Result<Option<Exercise>> {
+    let rows: Vec<(String,)> = sqlx::query_as(
+        "SELECT e.data FROM exercise_words w JOIN exercises e ON e.id = w.exercise_id
+         WHERE w.word_id = ? AND e.lang = ? AND e.deleted = 0 ORDER BY random() LIMIT 8",
+    )
+    .bind(word_id)
+    .bind(lang.code())
+    .fetch_all(&state.db)
+    .await?;
+    Ok(rows
+        .into_iter()
+        .filter_map(|(d,)| serde_json::from_str::<Exercise>(&d).ok())
+        .find(|e| !matches!(e.kind, Kind::MatchPairs | Kind::ListenRepeat) && ok(e)))
+}
+
+/// How many exercises a practice session has.
+const PRACTICE_SIZE: usize = 12;
+
+/// A practice session: due words first, then the least-known of the rest.
+pub async fn practice(state: &AppState, user_id: i64, lang: Lang) -> anyhow::Result<Lesson> {
+    let events = crate::handlers::load_events(&state.db, user_id).await?;
+    let cards = srs::cards(&events);
+    let prefix = format!("{}.", lang.code());
+    let mut words: Vec<String> = srs::due_words(&cards, now_ms()).into_iter().filter(|w| w.starts_with(&prefix)).collect();
+    let mut rest: Vec<(&String, f64)> = cards
+        .iter()
+        .filter(|(w, _)| w.starts_with(&prefix) && !words.contains(w))
+        .map(|(w, c)| (w, c.stability))
+        .collect();
+    rest.sort_by(|a, b| a.1.total_cmp(&b.1).then_with(|| a.0.cmp(b.0)));
+    words.extend(rest.into_iter().map(|(w, _)| w.clone()));
+
+    let hidden = hidden_for(state, user_id).await?;
+    let mut exercises: Vec<Exercise> = Vec::new();
+    for word_id in words {
+        if exercises.len() >= PRACTICE_SIZE {
+            break;
+        }
+        let chosen: HashSet<String> = exercises.iter().map(|e| e.id.clone()).collect();
+        if let Some(ex) = pick_for_word(state, lang, &word_id, |e| usable(e, &hidden) && !chosen.contains(&e.id)).await? {
+            exercises.push(ex);
+        }
+    }
+    let review_count = exercises.len() as u32;
+    Ok(Lesson { unit_id: "practice".into(), lesson_index: 0, exercises, review_count })
+}
+
+/// Where each unit's skip-test question pool stands.
+pub enum PoolStatus {
+    Ready(Vec<Vec<Exercise>>),
+    Generating { ready: u32, total: u32 },
+    Failed(String),
+}
+
+/// The question pools for `units`, starting generation of any that are missing.
+pub async fn unit_test_pools(
+    state: &AppState,
+    user_id: i64,
+    lang: Lang,
+    units: &[&Unit],
+    retry: bool,
+) -> anyhow::Result<PoolStatus> {
+    let hidden = hidden_for(state, user_id).await?;
+    let mut pools = Vec::new();
+    let mut ready = 0;
+    for unit in units {
+        let job = Job::UnitTest { unit_id: unit.id.clone() };
+        match lesson_content(state, &job.key()).await? {
+            LessonStatus::Ready(exs) => {
+                ready += 1;
+                pools.push(exs.into_iter().filter(|e| usable(e, &hidden)).collect());
+            }
+            LessonStatus::Generating => {}
+            LessonStatus::Failed(error) if !retry => return Ok(PoolStatus::Failed(error)),
+            LessonStatus::Failed(_) | LessonStatus::Missing => {
+                if state.llm.is_none() {
+                    return Ok(PoolStatus::Failed("The server has no Claude API key configured.".into()));
+                }
+                request_generation(state, lang, job, Some(user_id), true).await?;
+            }
+        }
+    }
+    let total = units.len() as u32;
+    Ok(if ready == total { PoolStatus::Ready(pools) } else { PoolStatus::Generating { ready, total } })
+}
+
+/// Pick a skip test from the unit pools: about 4 per unit, at most 30, in unit order.
+pub fn sample_skip_test(pools: Vec<Vec<Exercise>>) -> Vec<Exercise> {
+    use lingo_core::api::{SKIP_MAX_QUESTIONS, SKIP_QUESTIONS_PER_UNIT};
+    let per_unit = (SKIP_MAX_QUESTIONS / pools.len().max(1)).clamp(1, SKIP_QUESTIONS_PER_UNIT);
+    let mut rng = rand::rng();
+    let mut out = Vec::new();
+    for mut pool in pools {
+        pool.shuffle(&mut rng);
+        out.extend(pool.into_iter().take(per_unit));
+    }
+    out.truncate(SKIP_MAX_QUESTIONS);
+    out
+}
+
 /// How many review exercises to mix into a lesson (about 30%).
 const REVIEW_COUNT: usize = 4;
 
@@ -562,18 +1061,10 @@ pub async fn assemble(
         if lesson_word_ids.contains(word_id.as_str()) {
             continue;
         }
-        let rows: Vec<(String,)> = sqlx::query_as(
-            "SELECT e.data FROM exercise_words w JOIN exercises e ON e.id = w.exercise_id
-             WHERE w.word_id = ? AND e.lang = ? AND e.deleted = 0 ORDER BY random() LIMIT 8",
-        )
-        .bind(&word_id)
-        .bind(lang.code())
-        .fetch_all(&state.db)
+        let pick = pick_for_word(state, lang, &word_id, |e| {
+            usable(e, &hidden) && !in_lesson.contains(&e.id) && !chosen.contains(&e.id)
+        })
         .await?;
-        let pick = rows
-            .into_iter()
-            .filter_map(|(d,)| serde_json::from_str::<Exercise>(&d).ok())
-            .find(|e| usable(e, &hidden) && !in_lesson.contains(&e.id) && !chosen.contains(&e.id) && e.kind != Kind::MatchPairs);
         if let Some(ex) = pick {
             chosen.insert(ex.id.clone());
             reviews.push(ex);
@@ -588,11 +1079,11 @@ pub async fn assemble(
     Ok(Lesson { unit_id: unit.id.clone(), lesson_index: index, exercises, review_count })
 }
 
-/// Mark a lesson's exercises deleted and generate it again.
+/// Throw away generated content (a lesson, a unit's test pool or its story)
+/// and generate it again.
 pub async fn regenerate(state: &AppState, key: &str, user_id: Option<i64>) -> anyhow::Result<()> {
-    let (unit_id, index) = key.rsplit_once(':').context("bad lesson key")?;
-    let index: u32 = index.parse()?;
-    let lang: Lang = unit_id.split('-').next().unwrap_or_default().parse().map_err(anyhow::Error::msg)?;
+    let job = Job::from_key(key).context("bad content key")?;
+    let lang = unit_lang(job.unit_id()).context("bad unit id")?;
     let mut tx = state.db.begin().await?;
     sqlx::query(
         "UPDATE reports SET resolved = 1 WHERE exercise_id IN (SELECT id FROM exercises WHERE lesson_key = ?)",
@@ -601,14 +1092,77 @@ pub async fn regenerate(state: &AppState, key: &str, user_id: Option<i64>) -> an
     .execute(&mut *tx)
     .await?;
     sqlx::query("UPDATE exercises SET deleted = 1 WHERE lesson_key = ?").bind(key).execute(&mut *tx).await?;
+    if let Job::Story { unit_id } = &job {
+        sqlx::query("DELETE FROM stories WHERE unit_id = ?").bind(unit_id).execute(&mut *tx).await?;
+    }
     sqlx::query("DELETE FROM lessons WHERE key = ?").bind(key).execute(&mut *tx).await?;
     tx.commit().await?;
-    request_generation(state, lang, unit_id, index, user_id, true).await
+    request_generation(state, lang, job, user_id, true).await
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn job_keys_round_trip() {
+        for job in [
+            Job::Lesson { unit_id: "es-a1-01".into(), index: 3 },
+            Job::UnitTest { unit_id: "fr-a2-04".into() },
+            Job::Story { unit_id: "es-b1-10".into() },
+        ] {
+            assert_eq!(Job::from_key(&job.key()), Some(job.clone()));
+        }
+        assert_eq!(unit_lang("fr-a1-01"), Some(Lang::Fr));
+        assert_eq!(Job::from_key("nonsense"), None);
+    }
+
+    fn ex(id: &str) -> Exercise {
+        Exercise {
+            id: id.into(),
+            lang: Lang::Es,
+            kind: Kind::MultipleChoice,
+            prompt: String::new(),
+            audio_text: None,
+            audio: None,
+            answers: vec![],
+            options: vec![],
+            pairs: vec![],
+            word_ids: vec![],
+        }
+    }
+
+    #[test]
+    fn skip_test_sampling() {
+        let pool = |u: &str| (0..12).map(|i| ex(&format!("{u}{i}"))).collect::<Vec<_>>();
+        // Two units: 4 each, first unit's questions first.
+        let t = sample_skip_test(vec![pool("a"), pool("b")]);
+        assert_eq!(t.len(), 8);
+        assert!(t[..4].iter().all(|e| e.id.starts_with('a')));
+        // Twelve units: capped at 30, at least 2 from each.
+        let t = sample_skip_test((0..12).map(|u| pool(&format!("u{u}-"))).collect());
+        assert_eq!(t.len(), 24);
+        let t = sample_skip_test((0..40).map(|u| pool(&format!("u{u}-"))).collect());
+        assert_eq!(t.len(), 30);
+    }
+
+    #[test]
+    fn story_validation() {
+        let line = |t: &str| GenLine { speaker: "Ana".into(), text: t.into(), en: "x".into() };
+        let q = GenQuestion { question: "Who?".into(), options: vec!["A".into(), "B".into(), "C".into()], answer: "A".into() };
+        let mut story = GenStory {
+            title: "Hola".into(),
+            title_en: "Hello".into(),
+            lines: (0..8).map(|_| line("¿Cómo estás?")).collect(),
+            questions: (0..4).map(|_| GenQuestion { question: q.question.clone(), options: q.options.clone(), answer: q.answer.clone() }).collect(),
+        };
+        assert!(story_problems(&story).is_empty());
+        story.lines[2] = line("I am fine and you are my friend");
+        story.questions[0].answer = "D".into();
+        story.questions[1].options.truncate(2);
+        let errors = story_problems(&story);
+        assert_eq!(errors.len(), 2, "{errors:?}");
+    }
 
     #[test]
     fn english_detection() {
@@ -639,7 +1193,7 @@ mod tests {
         let mut exercises: Vec<_> = (0..9).map(|_| mk(Kind::TranslateToTarget, &["Hola."], &["es.hola"])).collect();
         exercises.push(mk(Kind::MultipleChoice, &[], &["es.hola"]));
         let mut lesson = GenLesson { exercises };
-        let (errors, dropped) = validate(&mut lesson, &[word("es.hola")]);
+        let (errors, dropped) = validate(&mut lesson, &[word("es.hola")], MIN_EXERCISES);
         assert!(errors.is_empty(), "{errors:?}");
         assert_eq!(dropped.len(), 1);
         assert_eq!(lesson.exercises.len(), 9);
@@ -648,7 +1202,7 @@ mod tests {
     #[test]
     fn too_few_or_missing_words_rejects_lesson() {
         let mut lesson = GenLesson { exercises: vec![mk(Kind::TranslateToTarget, &["Hola."], &["es.hola"])] };
-        let (errors, _) = validate(&mut lesson, &[word("es.hola"), word("es.adios")]);
+        let (errors, _) = validate(&mut lesson, &[word("es.hola"), word("es.adios")], MIN_EXERCISES);
         assert_eq!(errors.len(), 2, "{errors:?}");
     }
 

@@ -10,11 +10,15 @@
 //! | POST | /api/auth/login | LoginReq | AuthResp |
 //! | POST | /api/auth/logout | - | Ok |
 //! | GET | /api/me | - | UserInfo |
+//! | GET | /api/courses | - | Vec<CourseInfo> |
 //! | GET | /api/course/{lang} | - | outline::Course |
 //! | GET | /api/progress?tz=<min east of UTC> | - | progress::Progress |
 //! | GET | /api/events | - | Vec<events::Event> |
 //! | POST | /api/events | Vec<events::Event> | EventsResp |
-//! | GET | /api/lesson/{unit_id}/{index} | - | LessonResp |
+//! | GET | /api/lesson/{unit_id}/{index}?retry | - | LessonResp |
+//! | GET | /api/practice/{lang} | - | exercise::Lesson (unit_id "practice") |
+//! | GET | /api/skip-test/{unit_id}?retry | - | SkipTestResp |
+//! | GET | /api/story/{unit_id}?retry | - | StoryResp |
 //! | POST | /api/dispute | DisputeReq | DisputeResp |
 //! | POST | /api/report | ReportReq | Ok |
 //! | GET | /api/audio/{id}.mp3 | - | audio/mpeg (no auth) |
@@ -30,7 +34,9 @@
 //! | DELETE | /api/admin/exercises/{id} | - | Ok |
 //! | POST | /api/admin/exercises/{id}/regenerate | - | Ok |
 
+use crate::events::SkippedUnit;
 use crate::exercise::{Exercise, Lesson};
+use crate::story::Story;
 use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -82,6 +88,51 @@ pub struct EventsResp {
 pub enum LessonResp {
     Ready { lesson: Lesson },
     /// Not generated yet; poll again in a few seconds.
+    Generating,
+    Failed { error: String },
+}
+
+/// A course the server has an outline for.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct CourseInfo {
+    pub lang: crate::Lang,
+    pub units: u32,
+    pub levels: Vec<crate::Level>,
+}
+
+/// Questions per skipped unit, and the cap for one test.
+pub const SKIP_QUESTIONS_PER_UNIT: usize = 4;
+pub const SKIP_MAX_QUESTIONS: usize = 30;
+/// A skip test is passed with at least this share right, in percent.
+pub const SKIP_PASS_PERCENT: u32 = 80;
+
+pub fn skip_test_passed(correct: u32, total: u32) -> bool {
+    total > 0 && correct * 100 >= total * SKIP_PASS_PERCENT
+}
+
+/// A test on every unit from the learner's current one up to (not including) the target.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct SkipTest {
+    pub target_unit_id: String,
+    pub units: Vec<SkippedUnit>,
+    /// Every word of the skipped units; they go into review as known.
+    pub words: Vec<String>,
+    pub exercises: Vec<Exercise>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(tag = "status", rename_all = "snake_case")]
+pub enum SkipTestResp {
+    Ready { test: SkipTest },
+    /// Question pools for some units are still being written.
+    Generating { ready: u32, total: u32 },
+    Failed { error: String },
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+#[serde(tag = "status", rename_all = "snake_case")]
+pub enum StoryResp {
+    Ready { story: Story },
     Generating,
     Failed { error: String },
 }
