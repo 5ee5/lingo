@@ -1,0 +1,4 @@
+# Labels of this repository's self-hosted runners, for actionlint.
+self-hosted-runner:
+  labels:
+    - lingo-prod

@@ -29,6 +29,34 @@ backups (03:30 UTC, 14 days kept) go to `LINGO_BACKUP_HOST_DIR` (default `./back
 **The first account you register becomes the admin and doesn't need an invite.** Every later
 account needs an invite code from the admin page.
 
+### Automatic deploys
+
+Every push to `main` that passes CI is deployed by
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), on a self-hosted GitHub Actions
+runner on the production host. Production runs from a checkout of its own, separate from any
+working copy, with its `.env` (including `COMPOSE_PROJECT_NAME=lingo-prod`) and `data/` next to it.
+Each deploy:
+
+1. checks the commit is on `main` (and skips one older than what is running),
+2. takes a backup,
+3. resets the checkout to the commit and runs `docker compose up -d --build`,
+4. waits for the web app and API to answer, and rolls back to the previous commit if they don't.
+
+A deploy can also be started by hand from the Actions tab (**Deploy → Run workflow**).
+
+Setting up the runner (once, on the production host):
+
+1. Clone the repository into the production folder and put `.env` and `data/` there.
+2. Download the runner from **Settings → Actions → Runners → New self-hosted runner**, then
+   configure it with the label `lingo-prod` (`./config.sh … --labels lingo-prod`).
+3. Add `LINGO_PROD_DIR=<path to the production folder>` to the runner's own `.env` file; the
+   path stays off GitHub.
+4. Install it as a service: `sudo ./svc.sh install $USER && sudo ./svc.sh start`.
+
+Because the repository is public, **Settings → Actions → General** must require approval for
+workflows from all outside contributors, so pull requests from forks can't run code on the
+runner. Only approve a fork's workflow run after reading its changes.
+
 ## Run for development
 
 ```bash
