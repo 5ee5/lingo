@@ -1,0 +1,59 @@
+name: Android
+
+# Checks that the Android app still builds (a debug APK, unsigned by the
+# release key). It runs apart from CI, so a broken Android build never holds
+# up a deploy of the server.
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "core/**", "src-tauri/**", "Cargo.lock", ".github/workflows/android.yml"]
+  pull_request:
+    paths: ["app/**", "core/**", "src-tauri/**", "Cargo.lock", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android, wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            . -> target
+            src-tauri -> src-tauri/target
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: trunk@0.22.2,tauri-cli@2
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # The runner image has the Android SDK and NDK installed.
+      - name: Build
+        working-directory: src-tauri
+        env:
+          LINGO_SERVER: https://lingo.example.com
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo tauri android build --apk --debug --target aarch64
