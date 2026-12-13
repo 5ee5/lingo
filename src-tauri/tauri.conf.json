@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lingo",
+  "version": "0.1.0",
+  "identifier": "dev.e5.lingo",
+  "build": {
+    "frontendDist": "../target/app-native",
+    "beforeBuildCommand": {
+      "cwd": "../app",
+      "script": "test -n \"$LINGO_SERVER\" || { echo 'Set LINGO_SERVER to the server address, e.g. https://lingo.example.com' >&2; exit 1; }; trunk build --release --dist ../target/app-native"
+    }
+  },
+  "app": {
+    "windows": [{ "title": "Lingo" }],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "android": { "debugApplicationIdSuffix": ".debug" }
+  }
+}

@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. The background matches the page's (app/style.css),
+         so the strips behind the status and navigation bars blend in. -->
+    <style name="Theme.lingo_android" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+    </style>
+    <color name="page">#FFFAFBFD</color>
+</resources>

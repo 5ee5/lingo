@@ -33,7 +33,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
 
       - name: Formatting
-        run: cargo fmt --check
+        run: |
+          cargo fmt --check
+          cargo fmt --check --manifest-path src-tauri/Cargo.toml
 
       - name: Clippy (core and server)
         run: cargo clippy --locked -p lingo-core -p lingo-server --all-targets -- -D warnings

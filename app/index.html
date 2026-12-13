@@ -14,7 +14,8 @@
         if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
       // Keep the app and ready lessons on the device for offline use (needs HTTPS).
-      if ("serviceWorker" in navigator) {
+      // The Android app carries its own files and caches from the page instead.
+      if ("serviceWorker" in navigator && !window.__TAURI_INTERNALS__) {
         addEventListener("load", function () { navigator.serviceWorker.register("/sw.js?v=2").catch(function () {}); });
       }
     </script>

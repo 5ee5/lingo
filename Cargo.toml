@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
 members = ["core", "server", "app"]
+# The Android wrapper is its own workspace (see src-tauri/Cargo.toml).
+exclude = ["src-tauri"]
 
 [workspace.package]
 version = "0.1.0"
