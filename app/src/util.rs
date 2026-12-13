@@ -1,7 +1,7 @@
 //! Small browser helpers: time, randomness, audio, events.
 
 use lingo_core::events::{Event, EventKind};
-use wasm_bindgen::JsValue;
+use wasm_bindgen::{JsCast, JsValue};
 
 pub fn now_ms() -> i64 {
     js_sys::Date::now() as i64
@@ -40,19 +40,42 @@ pub fn shuffle<T>(v: &mut [T]) {
 }
 
 pub fn audio_url(id: &str) -> String {
-    format!("/api/audio/{}.mp3", crate::api::seg(id))
+    crate::api::url(&format!("/api/audio/{}.mp3", crate::api::seg(id)))
 }
 
 /// Play an audio file; errors (e.g. autoplay blocked) are ignored.
+///
+/// Without a service worker the kept copy (if any) is played from the cache,
+/// so audio works offline in the Android app too.
 pub fn play_audio(url: &str) {
-    if let Ok(audio) = web_sys::HtmlAudioElement::new_with_src(url)
-        && let Ok(p) = audio.play()
-    {
+    if !crate::offline::page_caching() {
+        start_audio(url);
+        return;
+    }
+    let url = url.to_string();
+    wasm_bindgen_futures::spawn_local(async move {
+        let src = crate::offline::audio_src(&url).await.ok().and_then(|v| v.as_string());
+        let src = src.unwrap_or(url);
+        if let Some(audio) = start_audio(&src)
+            && src.starts_with("blob:")
+        {
+            let revoke = wasm_bindgen::closure::Closure::once_into_js(move || {
+                let _ = web_sys::Url::revoke_object_url(&src);
+            });
+            let _ = audio.add_event_listener_with_callback("ended", revoke.unchecked_ref());
+        }
+    });
+}
+
+fn start_audio(src: &str) -> Option<web_sys::HtmlAudioElement> {
+    let audio = web_sys::HtmlAudioElement::new_with_src(src).ok()?;
+    if let Ok(p) = audio.play() {
         // Await it so a rejection doesn't surface as an uncaught error.
         wasm_bindgen_futures::spawn_local(async move {
             let _ = wasm_bindgen_futures::JsFuture::from(p).await;
         });
     }
+    Some(audio)
 }
 
 /// Local date as `YYYY-MM-DD` for a Unix-ms timestamp.

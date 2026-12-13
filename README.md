@@ -3,8 +3,9 @@
 # Lingo
 
 A personal language-learning app: English → Latin American Spanish and the French of France,
-CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestone **M2** is in progress:
-practice, skip tests, stories, offline use and both full courses on the web.
+CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestones **M1** and **M2** are
+done: both full courses on the web with practice, skip tests, stories and offline use.
+**M3**, the Android app, is in progress.
 
 ## Layout
 

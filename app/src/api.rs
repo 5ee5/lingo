@@ -1,4 +1,8 @@
-//! HTTP calls to the server (`/api/...`, same origin).
+//! HTTP calls to the server (`/api/...`).
+//!
+//! The web app is served by the server itself, so paths are same-origin. The
+//! Android app carries its own copy of the app and calls the server at the
+//! address set with `LINGO_SERVER` when it was built.
 //!
 //! Errors are returned as user-facing strings. A 401 on an authenticated
 //! call clears the stored session, which sends the user to /login.
@@ -8,30 +12,50 @@ use lingo_core::api::ApiError;
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 
-use crate::store;
+use wasm_bindgen::JsCast;
+
+use crate::{offline, store};
 
 pub type ApiResult<T> = Result<T, String>;
 
-fn builder(method: Method, path: &str) -> (RequestBuilder, bool) {
-    let mut b = RequestBuilder::new(path).method(method);
-    let token = store::token();
+const UNREACHABLE: &str = "Could not reach the server. Check your connection.";
+
+/// The server's address (`https://host`), or "" when the server serves the app.
+pub fn server() -> &'static str {
+    option_env!("LINGO_SERVER").unwrap_or("").trim_end_matches('/')
+}
+
+/// Full URL for a server path such as `/api/courses`.
+pub fn url(path: &str) -> String {
+    format!("{}{path}", server())
+}
+
+async fn fetch(method: Method, url: &str, token: Option<String>, body: Option<String>) -> ApiResult<Response> {
+    if method == Method::GET && offline::page_caching() && offline::cached_path(url) {
+        let raw = offline::cached_get(url, token)
+            .await
+            .map_err(|_| UNREACHABLE.to_string())?;
+        return raw
+            .dyn_into::<web_sys::Response>()
+            .map(Response::from)
+            .map_err(|_| "Unexpected response from server".to_string());
+    }
+    let mut b = RequestBuilder::new(url).method(method);
     if let Some(t) = &token {
         b = b.header("Authorization", &format!("Bearer {t}"));
     }
-    (b, token.is_some())
-}
-
-async fn send(method: Method, path: &str, body: Option<String>) -> ApiResult<Response> {
-    let (b, had_token) = builder(method, path);
     let req = match body {
         Some(json) => b.header("Content-Type", "application/json").body(json),
         None => b.build(),
     }
     .map_err(|e| e.to_string())?;
-    let resp = req
-        .send()
-        .await
-        .map_err(|_| "Could not reach the server. Check your connection.".to_string())?;
+    req.send().await.map_err(|_| UNREACHABLE.to_string())
+}
+
+async fn send(method: Method, path: &str, body: Option<String>) -> ApiResult<Response> {
+    let token = store::token();
+    let had_token = token.is_some();
+    let resp = fetch(method, &url(path), token, body).await?;
     if resp.ok() {
         return Ok(resp);
     }

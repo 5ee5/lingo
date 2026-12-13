@@ -1,6 +1,8 @@
 // Lingo service worker: keeps the app, ready lessons and their audio on the
 // device so lessons work offline. Progress itself lives in IndexedDB (see
-// src/sync.rs); this only caches GET responses.
+// src/sync.rs); this only caches GET responses. Where no service worker runs
+// (the Android app), src/offline.rs does the same from the page, in the same
+// caches, so keep the cache names and rules here and there in step.
 //
 //   pages            network first, falling back to the cached app shell
 //   /api/audio/*     cache first (audio files never change)

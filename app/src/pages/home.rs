@@ -13,7 +13,7 @@ use lingo_core::events::EventKind;
 use lingo_core::exercise::Lesson;
 
 use crate::icons::{Book, Check, Flame, Snowflake};
-use crate::{api, store, sync, util};
+use crate::{api, offline, store, sync, util};
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum LessonState {
@@ -123,24 +123,11 @@ thread_local! {
     static LAST_AHEAD: std::cell::Cell<i64> = const { std::cell::Cell::new(0) };
 }
 
-/// Whether a service worker is caching for this page (it needs HTTPS).
-fn caching() -> bool {
-    let get = |v: &wasm_bindgen::JsValue, k: &str| {
-        js_sys::Reflect::get(v, &k.into())
-            .ok()
-            .filter(|x| !x.is_undefined() && !x.is_null())
-    };
-    web_sys::window()
-        .and_then(|w| get(&w.navigator().into(), "serviceWorker"))
-        .and_then(|sw| get(&sw, "controller"))
-        .is_some()
-}
-
 /// Fetch the next lessons, unread stories and a practice set with their
-/// audio, so the service worker has them for offline use.
+/// audio, so they're kept for offline use (see `offline`).
 fn download_ahead(course: &Course, progress: &Progress) {
     let now = util::now_ms();
-    if !caching() || now - LAST_AHEAD.get() < 5 * 60_000 {
+    if !offline::available() || now - LAST_AHEAD.get() < 5 * 60_000 {
         return;
     }
     LAST_AHEAD.set(now);
@@ -179,7 +166,7 @@ fn download_ahead(course: &Course, progress: &Progress) {
         audio.sort();
         audio.dedup();
         for id in audio {
-            let _ = gloo_net::http::Request::get(&util::audio_url(&id)).send().await;
+            let _ = offline::keep_audio(&util::audio_url(&id)).await;
         }
     });
 }

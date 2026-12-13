@@ -20,5 +20,5 @@ web-sys = { version = "0.3", features = [
   "HtmlAudioElement", "HtmlMediaElement", "Storage", "Navigator", "Clipboard",
   "MediaDevices", "MediaStream", "MediaStreamTrack", "MediaStreamConstraints",
   "MediaRecorder", "BlobEvent", "Blob", "Url", "Location",
-  "ScrollIntoViewOptions", "ScrollLogicalPosition", "KeyboardEvent", "RecordingState",
+  "Response", "EventTarget", "ScrollIntoViewOptions", "ScrollLogicalPosition", "KeyboardEvent", "RecordingState",
 ] }
