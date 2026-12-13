@@ -1,0 +1,150 @@
+name: Release
+
+# Publishes a signed Android APK as a GitHub release whenever main has an app
+# version (`version` in src-tauri/tauri.conf.json) with no release yet. So to
+# release, bump the version; other pushes do nothing here.
+#
+# Needs these settings (see README: "Releases"):
+# - secrets ANDROID_KEYSTORE_BASE64 (the release keystore, base64),
+#   ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS;
+# - variable LINGO_SERVER, the server address built into the app.
+#
+# Safety: this file is always read from main (workflow_run), and it ignores CI
+# runs started by pull requests or forks, so the signing key is only ever used
+# on commits that are on main.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  release:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Is this version released yet?
+        id: version
+        run: |
+          version=$(jq -r .version src-tauri/tauri.conf.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version is already released; nothing to do."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check the settings
+        if: steps.version.outputs.new == 'true'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          LINGO_SERVER: ${{ vars.LINGO_SERVER }}
+        run: |
+          missing=""
+          [ -n "$KEYSTORE" ] || missing="$missing ANDROID_KEYSTORE_BASE64"
+          [ -n "$PASSWORD" ] || missing="$missing ANDROID_KEYSTORE_PASSWORD"
+          [ -n "$ALIAS" ] || missing="$missing ANDROID_KEY_ALIAS"
+          [ -n "$LINGO_SERVER" ] || missing="$missing LINGO_SERVER (variable)"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository settings:$missing"
+            exit 1
+          fi
+
+      - uses: dtolnay/rust-toolchain@stable
+        if: steps.version.outputs.new == 'true'
+        with:
+          targets: aarch64-linux-android, wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        if: steps.version.outputs.new == 'true'
+        with:
+          workspaces: |
+            . -> target
+            src-tauri -> src-tauri/target
+
+      - uses: taiki-e/install-action@v2
+        if: steps.version.outputs.new == 'true'
+        with:
+          tool: trunk@0.22.2,tauri-cli@2
+
+      - uses: actions/setup-java@v6
+        if: steps.version.outputs.new == 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      # The keystore is written outside the checkout and deleted afterwards.
+      - name: Signing key
+        if: steps.version.outputs.new == 'true'
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/release.jks"
+            echo "password=$PASSWORD"
+            echo "keyAlias=$ALIAS"
+          } > src-tauri/gen/android/keystore.properties
+
+      # The runner image has the Android SDK and NDK installed.
+      - name: Build
+        if: steps.version.outputs.new == 'true'
+        working-directory: src-tauri
+        env:
+          LINGO_SERVER: ${{ vars.LINGO_SERVER }}
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          cargo tauri android build --apk --target aarch64
+          apk=gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk
+          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$apksigner" verify "$apk"
+          cp "$apk" "$RUNNER_TEMP/lingo-${{ steps.version.outputs.version }}.apk"
+
+      - name: Remove the signing key
+        if: always() && steps.version.outputs.new == 'true'
+        run: rm -f "$RUNNER_TEMP/release.jks" src-tauri/gen/android/keystore.properties
+
+      - name: Publish
+        if: steps.version.outputs.new == 'true'
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<EOF
+          Lingo $VERSION for Android phones (64-bit ARM, Android 7 or later).
+
+          To install, open this page on your phone, download \`lingo-$VERSION.apk\` and open it.
+          Android asks once to allow installs from your browser. It installs over an earlier
+          version and keeps your progress.
+          EOF
+          gh release create "v$VERSION" "$RUNNER_TEMP/lingo-$VERSION.apk" \
+            --target "$SHA" --title "Lingo $VERSION" \
+            --notes-file "$RUNNER_TEMP/notes.md" --generate-notes

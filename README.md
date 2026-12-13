@@ -145,6 +145,25 @@ once to allow installs from that app).
 Bump `version` in `src-tauri/tauri.conf.json` for each release you hand out: Android uses it
 for the version code and won't install an older one over a newer one.
 
+### Releases
+
+When a push to main passes CI and carries an app version that has no release yet, the Release
+workflow (`.github/workflows/release.yml`) builds the signed APK on GitHub and publishes it as
+release `v<version>` with `lingo-<version>.apk` attached. So releasing is: bump the version,
+merge, push. Learners download the APK from the repository's Releases page on their phone.
+
+It needs these repository settings (Settings → Secrets and variables → Actions):
+
+| Name | Kind | Value |
+|---|---|---|
+| `ANDROID_KEYSTORE_BASE64` | secret | `base64 -w0 lingo-release.jks` |
+| `ANDROID_KEYSTORE_PASSWORD` | secret | the keystore's password |
+| `ANDROID_KEY_ALIAS` | secret | `lingo` |
+| `LINGO_SERVER` | variable | the server address built into the app |
+
+Releases are public, and the server address can be read from the APK; accounts still need an
+invite.
+
 The app is a snapshot of the web app, while the server updates itself on every push, so keep
 API changes backward compatible (add fields, don't rename or remove them) until everyone has
 the new APK.
