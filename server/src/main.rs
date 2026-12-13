@@ -10,6 +10,7 @@
 //!   lingo-server draft-outline LANG LEVEL UNITS WORDS
 //!                                             draft one level of an outline with Claude
 
+mod access_log;
 mod admin;
 mod auth;
 mod backup;
@@ -33,7 +34,6 @@ use state::AppState;
 use std::sync::{Arc, Mutex};
 use tower_http::cors::CorsLayer;
 use tower_http::services::{ServeDir, ServeFile};
-use tower_http::trace::TraceLayer;
 
 fn api_router() -> Router<AppState> {
     Router::new()
@@ -165,12 +165,13 @@ async fn serve(state: AppState) -> anyhow::Result<()> {
         .fallback_service(ServeDir::new(&cfg.static_dir).fallback(ServeFile::new(index)))
         .layer(axum::middleware::map_response(cache_headers))
         .layer(CorsLayer::permissive())
-        .layer(TraceLayer::new_for_http())
+        .layer(axum::middleware::from_fn(access_log::log))
         .with_state(state);
     let listener = tokio::net::TcpListener::bind(&cfg.bind)
         .await
         .with_context(|| format!("binding {}", cfg.bind))?;
     tracing::info!("listening on http://{}", cfg.bind);
+    let app = app.into_make_service_with_connect_info::<std::net::SocketAddr>();
     axum::serve(listener, app).with_graceful_shutdown(shutdown()).await?;
     Ok(())
 }

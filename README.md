@@ -38,6 +38,10 @@ capability](https://developer.nvidia.com/cuda-gpus) without the dot (an RTX 3060
 machine without a GPU, run `docker compose up -d --build lingo` to leave it out: speaking
 exercises then can't be checked, and learners skip them.
 
+The log (`docker compose logs -f lingo`) has a line for each API call and page load, with its
+status, time taken and the visitor's address (from Cloudflare when the tunnel is used). Set
+`RUST_LOG=lingo_server=debug` in `.env` to see audio and other file downloads too.
+
 **The first account you register becomes the admin and doesn't need an invite.** Every later
 account needs an invite code from the admin page.
 
