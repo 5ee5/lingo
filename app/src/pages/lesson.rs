@@ -12,13 +12,15 @@ use leptos_router::components::A;
 use leptos_router::hooks::{use_navigate, use_params_map};
 use lingo_core::Lang;
 use lingo_core::api::{
-    DisputeReq, DisputeResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp, skip_test_passed,
+    DisputeReq, DisputeResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp, SpeakResp,
+    skip_test_passed,
 };
 use lingo_core::events::{EventKind, SkippedUnit, WordResult};
 use lingo_core::exercise::{Exercise, Kind, Lesson, Pair};
 use lingo_core::matching::{Verdict, check, check_tiles, tiles_of};
 use lingo_core::outline::Course;
 use lingo_core::progress::{Progress, XP_PRACTICE, XP_SKIP_TEST, combo_bonus, lesson_xp};
+use lingo_core::speech::SpeechScore;
 use wasm_bindgen::JsCast;
 
 use super::home::{LessonState, Loading, course_path, lesson_state};
@@ -335,10 +337,8 @@ fn summarize(exercises: &[Exercise], results: &[Option<bool>]) -> Summary {
     let mut words: BTreeMap<String, bool> = BTreeMap::new();
     let (mut correct, mut total) = (0, 0);
     for (ex, r) in exercises.iter().zip(results) {
-        if !is_scored(ex.kind) {
-            continue;
-        }
-        let ok = r.unwrap_or(false);
+        // None: skipped (a speaking exercise the learner couldn't do).
+        let Some(ok) = *r else { continue };
         total += 1;
         correct += ok as u32;
         for w in &ex.word_ids {
@@ -355,10 +355,6 @@ fn summarize(exercises: &[Exercise], results: &[Option<bool>]) -> Summary {
             .map(|(word_id, correct)| WordResult { word_id, correct })
             .collect(),
     }
-}
-
-fn is_scored(kind: Kind) -> bool {
-    kind != Kind::ListenRepeat
 }
 
 /// What the end screen shows.
@@ -390,7 +386,7 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
     // tries come back once at the end; a test asks each question once.
     let queue = RwSignal::new((0..n).map(|i| (i, false)).collect::<Vec<_>>());
     let pos = RwSignal::new(0usize);
-    // First-try correctness per exercise (None = unscored or not answered yet).
+    // First-try correctness per exercise (None = skipped or not answered yet).
     let results = RwSignal::new(vec![None::<bool>; n]);
     // Exercises that no longer need answering (for the progress bar).
     let resolved = RwSignal::new(vec![false; n]);
@@ -408,12 +404,17 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
 
     let on_result = Callback::new(move |correct: bool| {
         let (idx, retry) = queue.with_untracked(|q| q[pos.get_untracked()]);
-        let scored = exercises.with_value(|e| is_scored(e[idx].kind));
         current.set(Some(correct));
-        if scored && !retry {
+        if !retry {
             results.update(|r| r[idx] = Some(correct));
         }
-        resolved.update(|r| r[idx] = correct || retry || !scored || is_test);
+        resolved.update(|r| r[idx] = correct || retry || is_test);
+    });
+    // A skipped exercise isn't scored and doesn't come back.
+    let on_skip = Callback::new(move |_: ()| {
+        let (idx, _) = queue.with_untracked(|q| q[pos.get_untracked()]);
+        current.set(None);
+        resolved.update(|r| r[idx] = true);
     });
 
     let submit = Callback::new(move |_: ()| {
@@ -534,7 +535,7 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
         let p = pos.get();
         let (idx, retry) = queue.with_untracked(|q| q[p]);
         let ex = exercises.with_value(|e| e[idx].clone());
-        view! { <ExerciseView ex retry on_result on_continue/> }
+        view! { <ExerciseView ex retry on_result on_continue on_skip/> }
     };
 
     move || match stage.get() {
@@ -682,6 +683,11 @@ enum Feedback {
     Matched {
         clean: bool,
     },
+    /// A spoken sentence, with what the speech recogniser heard.
+    Spoken {
+        passed: bool,
+        transcript: String,
+    },
 }
 
 #[derive(Clone, PartialEq)]
@@ -752,6 +758,9 @@ pub fn ExerciseView(
     /// Multiple-choice options are English (story questions).
     #[prop(optional)]
     english_options: bool,
+    /// Called instead of `on_result` when a speaking exercise is skipped.
+    #[prop(optional)]
+    on_skip: Option<Callback<()>>,
 ) -> impl IntoView {
     let kind = ex.kind;
     let lang = ex.lang;
@@ -769,6 +778,8 @@ pub fn ExerciseView(
     });
     let picked = RwSignal::new(Vec::<usize>::new());
     let choice = RwSignal::new(None::<usize>);
+    // Which words of a spoken sentence were heard.
+    let spoken = RwSignal::new(None::<SpeechScore>);
     // Audio of the answer itself, played with the feedback.
     let answer_audio = StoredValue::new(
         ex.audio
@@ -876,6 +887,27 @@ pub fn ExerciseView(
         }
     });
 
+    let on_scored = Callback::new(move |resp: SpeakResp| {
+        let passed = resp.score.passed();
+        spoken.set(Some(resp.score));
+        if feedback
+            .try_set(Some(Feedback::Spoken {
+                passed,
+                transcript: resp.transcript,
+            }))
+            .is_none()
+        {
+            on_result.run(passed);
+        }
+    });
+    let skip = move |_| {
+        match on_skip {
+            Some(cb) => cb.run(()),
+            None => on_result.run(true),
+        }
+        on_continue.run(());
+    };
+
     let start_dispute = move |_| {
         let answer = answer_text();
         let exercise_id = ex.with_value(|e| e.id.clone());
@@ -934,16 +966,39 @@ pub fn ExerciseView(
         }
         None => None,
     };
+    // The sentence to say; after scoring, words that weren't heard are marked.
+    let sentence = move |text: String| {
+        view! {
+            <p class="prompt" lang=target_lang>
+                {move || match spoken.get() {
+                    Some(score) => score
+                        .words
+                        .into_iter()
+                        .enumerate()
+                        .map(|(i, w)| {
+                            let space = if i > 0 { " " } else { "" };
+                            view! {
+                                {space}
+                                <span class:word-missed=!w.heard>{w.text}</span>
+                            }
+                        })
+                        .collect_view()
+                        .into_any(),
+                    None => text.clone().into_any(),
+                }}
+            </p>
+        }
+    };
     let missing_audio = (big_audio && audio.is_none()).then(|| {
         view! {
             <p class="muted">"Audio isn't available for this exercise."</p>
-            <p class="prompt" lang=target_lang>{audio_text.clone().unwrap_or_default()}</p>
+            {sentence(audio_text.clone().unwrap_or_default())}
         }
     });
     let repeat_text = (kind == Kind::ListenRepeat && audio.is_some())
         .then(|| audio_text.clone())
         .flatten()
-        .map(|t| view! { <p class="prompt" lang=target_lang>{t}</p> });
+        .map(sentence);
 
     // --- Answer area
     let answer_view = match kind {
@@ -976,7 +1031,10 @@ pub fn ExerciseView(
             let pairs = ex.with_value(|e| e.pairs.clone());
             view! { <MatchPairs pairs on_done=on_matched lang=target_lang/> }.into_any()
         }
-        _ => view! { <ListenRepeat/> }.into_any(),
+        _ => {
+            let exercise_id = ex.with_value(|e| e.id.clone());
+            view! { <ListenRepeat exercise_id locked on_scored/> }.into_any()
+        }
     };
 
     // --- Footer: Check button or feedback panel
@@ -985,14 +1043,8 @@ pub fn ExerciseView(
         None => match kind {
             Kind::ListenRepeat => view! {
                 <div class="footer">
-                    <button
-                        class="btn btn-primary btn-block btn-big"
-                        on:click=move |_| {
-                            on_result.run(true);
-                            on_continue.run(());
-                        }
-                    >
-                        "Continue"
+                    <button class="btn btn-block btn-big" on:click=skip>
+                        "Can't speak now"
                     </button>
                 </div>
             }
@@ -1008,12 +1060,35 @@ pub fn ExerciseView(
             .into_any(),
         },
         Some(fb) => {
-            let correct = matches!(fb, Feedback::Correct { .. } | Feedback::Matched { clean: true });
+            let correct = matches!(
+                fb,
+                Feedback::Correct { .. } | Feedback::Matched { clean: true } | Feedback::Spoken { passed: true, .. }
+            );
             let (title, detail) = match &fb {
                 Feedback::Correct { note } => ("Correct".to_string(), note.clone()),
                 Feedback::Wrong { .. } => ("Not quite".to_string(), None),
                 Feedback::Matched { clean: true } => ("Correct".to_string(), None),
                 Feedback::Matched { clean: false } => ("All matched".to_string(), Some("Some pairs were mixed up on the way.".to_string())),
+                Feedback::Spoken { transcript, .. } if transcript.is_empty() => (
+                    "Nothing heard".to_string(),
+                    Some("Check that the microphone is on and speak up.".to_string()),
+                ),
+                Feedback::Spoken { passed, .. } => {
+                    let title = if *passed { "Well said" } else { "Not quite" };
+                    let detail = spoken.with_untracked(|s| s.as_ref().map(|s| s.total - s.heard)).filter(|n| *n > 0).map(|n| {
+                        if n == 1 { "One word wasn't clear: it's marked above.".to_string() } else { format!("{n} words weren't clear: they're marked above.") }
+                    });
+                    (title.to_string(), detail)
+                }
+            };
+            let heard = match &fb {
+                Feedback::Spoken { transcript, .. } if !transcript.is_empty() => Some(view! {
+                    <p class="feedback-detail heard">
+                        "We heard: "
+                        <q lang=target_lang>{transcript.clone()}</q>
+                    </p>
+                }),
+                _ => None,
             };
             let answer_lang = if kind.answer_in_target() { target_lang } else { "en" };
             let correction = match &fb {
@@ -1046,7 +1121,11 @@ pub fn ExerciseView(
                             })}
                         </div>
                         {correction}
-                        {detail.map(|d| view! { <p class="feedback-detail" lang=target_lang>{d}</p> })}
+                        {detail.map(|d| {
+                            let lang = if kind == Kind::ListenRepeat { "en" } else { target_lang };
+                            view! { <p class="feedback-detail" lang=lang>{d}</p> }
+                        })}
+                        {heard}
                         {move || match dispute.get() {
                             Dispute::Idle if can_dispute => view! {
                                 <button class="link-btn" on:click=start_dispute>"My answer was right"</button>
@@ -1385,14 +1464,19 @@ fn MatchPairs(pairs: Vec<Pair>, on_done: Callback<bool>, lang: &'static str) -> 
 }
 
 // ---------------------------------------------------------------------------
-// Listen & repeat: record yourself and compare.
+// Listen & repeat: record yourself saying the sentence; the server checks it.
+
+/// Recordings stop by themselves after this long.
+const MAX_RECORDING_MS: u64 = 15_000;
 
 #[component]
-fn ListenRepeat() -> impl IntoView {
+fn ListenRepeat(exercise_id: String, locked: Signal<bool>, on_scored: Callback<SpeakResp>) -> impl IntoView {
     let recording = RwSignal::new(false);
+    let checking = RwSignal::new(false);
     let rec_url = RwSignal::new(None::<String>);
     let error = RwSignal::new(None::<String>);
     let recorder = StoredValue::new_local(None::<web_sys::MediaRecorder>);
+    let exercise_id = StoredValue::new(exercise_id);
 
     on_cleanup(move || {
         let _ = recorder.try_with_value(|r| {
@@ -1407,24 +1491,62 @@ fn ListenRepeat() -> impl IntoView {
         }
     });
 
+    let stop = move || {
+        let _ = recorder.try_with_value(|r| {
+            if let Some(r) = r
+                && r.state() == web_sys::RecordingState::Recording
+            {
+                let _ = r.stop();
+            }
+        });
+        let _ = recorder.try_set_value(None);
+        let _ = recording.try_set(false);
+    };
+
+    let check_recording = move |blob: web_sys::Blob| {
+        let Some(id) = exercise_id.try_get_value() else { return };
+        let _ = checking.try_set(true);
+        spawn_local(async move {
+            let result = api::post_blob::<SpeakResp>(&format!("/api/speak/{}", api::seg(&id)), blob).await;
+            if checking.try_set(false).is_some() {
+                return; // moved on to another exercise
+            }
+            match result {
+                Ok(resp) => on_scored.run(resp),
+                Err(e) => error.set(Some(e)),
+            }
+        });
+    };
+
     let start = move |_| {
         error.set(None);
         spawn_local(async move {
-            let on_url = move |url: String| {
+            let on_done = move |url: String, blob: web_sys::Blob| {
                 if let Some(Some(old)) = rec_url.try_get_untracked() {
                     let _ = web_sys::Url::revoke_object_url(&old);
                 }
                 if rec_url.try_set(Some(url.clone())).is_some() {
                     let _ = web_sys::Url::revoke_object_url(&url);
+                    return;
                 }
+                check_recording(blob);
             };
-            match start_recording(on_url).await {
+            match start_recording(on_done).await {
                 Ok(rec) => {
                     if recording.try_set(true).is_some() {
                         let _ = rec.stop();
                         return;
                     }
-                    recorder.set_value(Some(rec));
+                    recorder.set_value(Some(rec.clone()));
+                    // Stop a recording that was left running.
+                    set_timeout(
+                        move || {
+                            if rec.state() == web_sys::RecordingState::Recording {
+                                stop();
+                            }
+                        },
+                        std::time::Duration::from_millis(MAX_RECORDING_MS),
+                    );
                 }
                 Err(e) => {
                     error.try_set(Some(e));
@@ -1432,23 +1554,23 @@ fn ListenRepeat() -> impl IntoView {
             }
         });
     };
-    let stop = move |_| {
-        recorder.with_value(|r| {
-            if let Some(r) = r {
-                let _ = r.stop();
-            }
-        });
-        recorder.set_value(None);
-        recording.set(false);
-    };
 
     view! {
         <div class="repeat">
-            {move || if recording.get() {
+            {move || if locked.get() {
+                ().into_any()
+            } else if recording.get() {
                 view! {
-                    <button class="btn btn-record recording" on:click=stop>
+                    <button class="btn btn-record recording" on:click=move |_| stop()>
                         <Stop/>
                         "Stop"
+                    </button>
+                }.into_any()
+            } else if checking.get() {
+                view! {
+                    <button class="btn btn-record" disabled=true>
+                        <Mic/>
+                        "Checking…"
                     </button>
                 }.into_any()
             } else {
@@ -1466,12 +1588,16 @@ fn ListenRepeat() -> impl IntoView {
                 </div>
             })}
             {move || error.get().map(|e| view! { <p class="error-text">{e}</p> })}
-            <p class="muted small">"Listen, say it out loud, then compare. This one isn't scored."</p>
+            {move || (!locked.get()).then(|| view! {
+                <p class="muted small">"Listen, then record yourself saying the sentence."</p>
+            })}
         </div>
     }
 }
 
-async fn start_recording(on_url: impl Fn(String) + 'static) -> Result<web_sys::MediaRecorder, String> {
+/// Start recording from the microphone. When it stops, `on_done` gets an
+/// object URL for playback and the recording itself.
+async fn start_recording(on_done: impl Fn(String, web_sys::Blob) + 'static) -> Result<web_sys::MediaRecorder, String> {
     use std::cell::RefCell;
     use std::rc::Rc;
     use wasm_bindgen::prelude::*;
@@ -1503,6 +1629,7 @@ async fn start_recording(on_url: impl Fn(String) + 'static) -> Result<web_sys::M
             }
         })
     };
+    let mime = recorder.mime_type();
     let on_stop = {
         let stream = stream.clone();
         Closure::<dyn FnMut()>::new(move || {
@@ -1515,10 +1642,12 @@ async fn start_recording(on_url: impl Fn(String) + 'static) -> Result<web_sys::M
             for blob in chunks.borrow_mut().drain(..) {
                 parts.push(&blob);
             }
-            if let Ok(blob) = web_sys::Blob::new_with_blob_sequence(&parts)
+            let options = web_sys::BlobPropertyBag::new();
+            options.set_type(&mime);
+            if let Ok(blob) = web_sys::Blob::new_with_blob_sequence_and_options(&parts, &options)
                 && let Ok(url) = web_sys::Url::create_object_url_with_blob(&blob)
             {
-                on_url(url);
+                on_done(url, blob);
             }
         })
     };

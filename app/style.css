@@ -1813,3 +1813,13 @@ textarea.code {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* listen & repeat: words the speech recogniser didn't hear, underlined in red pen */
+.word-missed {
+  color: var(--red);
+  text-decoration: underline wavy var(--red);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.feedback .heard q { font-family: var(--serif); font-style: italic; }

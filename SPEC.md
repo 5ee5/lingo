@@ -121,8 +121,12 @@ Android ─▶│ same app bundled in Tauri 2   │ HTTPS  │  SQLite, Claude c
    the LLM, and if it agrees, the answer is added to that exercise's accepted list for everyone
    and the attempt is re-scored as correct.
 
-Speaking (v1): **listen and repeat**. The user records themselves and plays the recording back
-next to the reference audio. There is no automatic scoring (Whisper scoring comes in M4).
+Speaking: **listen and repeat**. The user records themselves saying the sentence. The server
+transcribes the recording with Whisper (whisper.cpp, large-v3-turbo, on the GPU) and lines the
+transcript up with the sentence word by word, ignoring accents, punctuation and capitals and
+forgiving a letter or two in longer words. At least 80% of the words heard counts as correct;
+the words that weren't heard are marked. A learner who can't speak at the moment can skip it,
+and a skipped exercise isn't scored. Recordings aren't kept.
 
 ---
 

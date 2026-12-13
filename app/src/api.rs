@@ -30,7 +30,13 @@ pub fn url(path: &str) -> String {
     format!("{}{path}", server())
 }
 
-async fn fetch(method: Method, url: &str, token: Option<String>, body: Option<String>) -> ApiResult<Response> {
+/// A request body: JSON text, or a blob (such as a recording) sent as is.
+enum Body {
+    Json(String),
+    Blob(web_sys::Blob),
+}
+
+async fn fetch(method: Method, url: &str, token: Option<String>, body: Option<Body>) -> ApiResult<Response> {
     if method == Method::GET && offline::page_caching() && offline::cached_path(url) {
         let raw = offline::cached_get(url, token)
             .await
@@ -45,14 +51,23 @@ async fn fetch(method: Method, url: &str, token: Option<String>, body: Option<St
         b = b.header("Authorization", &format!("Bearer {t}"));
     }
     let req = match body {
-        Some(json) => b.header("Content-Type", "application/json").body(json),
+        Some(Body::Json(json)) => b.header("Content-Type", "application/json").body(json),
+        Some(Body::Blob(blob)) => {
+            let kind = blob.type_();
+            let kind = if kind.is_empty() {
+                "application/octet-stream".to_string()
+            } else {
+                kind
+            };
+            b.header("Content-Type", &kind).body(blob)
+        }
         None => b.build(),
     }
     .map_err(|e| e.to_string())?;
     req.send().await.map_err(|_| UNREACHABLE.to_string())
 }
 
-async fn send(method: Method, path: &str, body: Option<String>) -> ApiResult<Response> {
+async fn send(method: Method, path: &str, body: Option<Body>) -> ApiResult<Response> {
     let token = store::token();
     let had_token = token.is_some();
     let resp = fetch(method, &url(path), token, body).await?;
@@ -81,8 +96,8 @@ async fn json<T: DeserializeOwned>(resp: Response) -> ApiResult<T> {
     serde_json::from_str(&text).map_err(|e| format!("Unexpected response from server: {e}"))
 }
 
-fn encode<B: Serialize + ?Sized>(body: &B) -> ApiResult<String> {
-    serde_json::to_string(body).map_err(|e| e.to_string())
+fn encode<B: Serialize + ?Sized>(body: &B) -> ApiResult<Body> {
+    serde_json::to_string(body).map(Body::Json).map_err(|e| e.to_string())
 }
 
 pub async fn get<T: DeserializeOwned>(path: &str) -> ApiResult<T> {
@@ -101,6 +116,11 @@ pub async fn post_empty(path: &str) -> ApiResult<()> {
 /// POST without a body, decoding the response.
 pub async fn post_for<T: DeserializeOwned>(path: &str) -> ApiResult<T> {
     json(send(Method::POST, path, None).await?).await
+}
+
+/// POST a blob as the raw request body, decoding the response.
+pub async fn post_blob<T: DeserializeOwned>(path: &str, blob: web_sys::Blob) -> ApiResult<T> {
+    json(send(Method::POST, path, Some(Body::Blob(blob))).await?).await
 }
 
 /// POST with a body; the response body is ignored.
