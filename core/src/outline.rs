@@ -134,7 +134,10 @@ impl Course {
             }
             for word in &unit.words {
                 if !word.id.starts_with(&format!("{}.", self.lang)) {
-                    errors.push(format!("{}: word id '{}' must start with '{}.'", unit.id, word.id, self.lang));
+                    errors.push(format!(
+                        "{}: word id '{}' must start with '{}.'",
+                        unit.id, word.id, self.lang
+                    ));
                 }
                 if !word_ids.insert(word.id.clone()) {
                     errors.push(format!("{}: duplicate word id '{}'", unit.id, word.id));

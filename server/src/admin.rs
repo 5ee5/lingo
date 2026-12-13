@@ -8,15 +8,26 @@ use crate::handlers::{load_exercise, save_exercise};
 use crate::state::AppState;
 use axum::Json;
 use axum::extract::{Path, State};
-use lingo_core::api::{AdminUser as AdminUserRow, CostReport, CostRow, Invite, Ok as OkResp, PasswordReq, ReportItem, ReportReason};
+use lingo_core::api::{
+    AdminUser as AdminUserRow, CostReport, CostRow, Invite, Ok as OkResp, PasswordReq, ReportItem, ReportReason,
+};
 use lingo_core::exercise::Exercise;
 use sqlx::SqlitePool;
 
 pub async fn create_invite_code(db: &SqlitePool) -> sqlx::Result<Invite> {
     let code = new_invite_code();
     let now = now_ms();
-    sqlx::query("INSERT INTO invites (code, created_at) VALUES (?, ?)").bind(&code).bind(now).execute(db).await?;
-    Ok(Invite { code, created_at: now, used_by: None, revoked: false })
+    sqlx::query("INSERT INTO invites (code, created_at) VALUES (?, ?)")
+        .bind(&code)
+        .bind(now)
+        .execute(db)
+        .await?;
+    Ok(Invite {
+        code,
+        created_at: now,
+        used_by: None,
+        revoked: false,
+    })
 }
 
 pub async fn list_invites(State(state): State<AppState>, _: AdminUser) -> AppResult<Json<Vec<Invite>>> {
@@ -28,7 +39,12 @@ pub async fn list_invites(State(state): State<AppState>, _: AdminUser) -> AppRes
     .await?;
     Ok(Json(
         rows.into_iter()
-            .map(|(code, created_at, used_by, revoked)| Invite { code, created_at, used_by, revoked })
+            .map(|(code, created_at, used_by, revoked)| Invite {
+                code,
+                created_at,
+                used_by,
+                revoked,
+            })
             .collect(),
     ))
 }
@@ -37,8 +53,15 @@ pub async fn create_invite(State(state): State<AppState>, _: AdminUser) -> AppRe
     Ok(Json(create_invite_code(&state.db).await?))
 }
 
-pub async fn revoke_invite(State(state): State<AppState>, _: AdminUser, Path(code): Path<String>) -> AppResult<Json<OkResp>> {
-    let res = sqlx::query("UPDATE invites SET revoked = 1 WHERE code = ?").bind(&code).execute(&state.db).await?;
+pub async fn revoke_invite(
+    State(state): State<AppState>,
+    _: AdminUser,
+    Path(code): Path<String>,
+) -> AppResult<Json<OkResp>> {
+    let res = sqlx::query("UPDATE invites SET revoked = 1 WHERE code = ?")
+        .bind(&code)
+        .execute(&state.db)
+        .await?;
     if res.rows_affected() == 0 {
         return Err(AppError::not_found("Invite"));
     }
@@ -54,7 +77,13 @@ pub async fn list_users(State(state): State<AppState>, _: AdminUser) -> AppResul
     .await?;
     Ok(Json(
         rows.into_iter()
-            .map(|(id, email, is_admin, created_at, llm_cost_usd)| AdminUserRow { id, email, is_admin, created_at, llm_cost_usd })
+            .map(|(id, email, is_admin, created_at, llm_cost_usd)| AdminUserRow {
+                id,
+                email,
+                is_admin,
+                created_at,
+                llm_cost_usd,
+            })
             .collect(),
     ))
 }
@@ -62,12 +91,19 @@ pub async fn list_users(State(state): State<AppState>, _: AdminUser) -> AppResul
 pub async fn set_password(db: &SqlitePool, user_id: i64, password: &str) -> AppResult<()> {
     check_password_rules(password)?;
     let hash = hash_password(password)?;
-    let res = sqlx::query("UPDATE users SET pw_hash = ? WHERE id = ?").bind(hash).bind(user_id).execute(db).await?;
+    let res = sqlx::query("UPDATE users SET pw_hash = ? WHERE id = ?")
+        .bind(hash)
+        .bind(user_id)
+        .execute(db)
+        .await?;
     if res.rows_affected() == 0 {
         return Err(AppError::not_found("User"));
     }
     // Log the user out everywhere.
-    sqlx::query("DELETE FROM sessions WHERE user_id = ?").bind(user_id).execute(db).await?;
+    sqlx::query("DELETE FROM sessions WHERE user_id = ?")
+        .bind(user_id)
+        .execute(db)
+        .await?;
     Ok(())
 }
 
@@ -90,7 +126,13 @@ async fn cost_rows(db: &SqlitePool, key_sql: &str, order: &str) -> sqlx::Result<
     let rows: Vec<(String, i64, i64, i64, f64)> = sqlx::query_as(&sql).fetch_all(db).await?;
     Ok(rows
         .into_iter()
-        .map(|(key, calls, i, o, cost)| CostRow { key, calls: calls as u32, input_tokens: i as u64, output_tokens: o as u64, cost_usd: cost })
+        .map(|(key, calls, i, o, cost)| CostRow {
+            key,
+            calls: calls as u32,
+            input_tokens: i as u64,
+            output_tokens: o as u64,
+            cost_usd: cost,
+        })
         .collect())
 }
 
@@ -99,7 +141,12 @@ pub async fn costs(State(state): State<AppState>, _: AdminUser) -> AppResult<Jso
     let by_day = cost_rows(&state.db, "date(c.created_at / 1000, 'unixepoch')", "k DESC").await?;
     let by_purpose = cost_rows(&state.db, "c.purpose", "5 DESC").await?;
     let total_usd = by_purpose.iter().fold(0.0, |acc, r| acc + r.cost_usd);
-    Ok(Json(CostReport { total_usd, by_user, by_day, by_purpose }))
+    Ok(Json(CostReport {
+        total_usd,
+        by_user,
+        by_day,
+        by_purpose,
+    }))
 }
 
 pub async fn list_reports(State(state): State<AppState>, _: AdminUser) -> AppResult<Json<Vec<ReportItem>>> {
@@ -127,13 +174,23 @@ pub async fn list_reports(State(state): State<AppState>, _: AdminUser) -> AppRes
     ))
 }
 
-pub async fn dismiss_report(State(state): State<AppState>, _: AdminUser, Path(id): Path<i64>) -> AppResult<Json<OkResp>> {
-    sqlx::query("UPDATE reports SET resolved = 1 WHERE id = ?").bind(id).execute(&state.db).await?;
+pub async fn dismiss_report(
+    State(state): State<AppState>,
+    _: AdminUser,
+    Path(id): Path<i64>,
+) -> AppResult<Json<OkResp>> {
+    sqlx::query("UPDATE reports SET resolved = 1 WHERE id = ?")
+        .bind(id)
+        .execute(&state.db)
+        .await?;
     Ok(Json(OkResp { ok: true }))
 }
 
 async fn resolve_reports_for(db: &SqlitePool, exercise_id: &str) -> sqlx::Result<()> {
-    sqlx::query("UPDATE reports SET resolved = 1 WHERE exercise_id = ?").bind(exercise_id).execute(db).await?;
+    sqlx::query("UPDATE reports SET resolved = 1 WHERE exercise_id = ?")
+        .bind(exercise_id)
+        .execute(db)
+        .await?;
     Ok(())
 }
 
@@ -162,9 +219,16 @@ pub async fn update_exercise(
     Ok(Json(OkResp { ok: true }))
 }
 
-pub async fn delete_exercise(State(state): State<AppState>, _: AdminUser, Path(id): Path<String>) -> AppResult<Json<OkResp>> {
+pub async fn delete_exercise(
+    State(state): State<AppState>,
+    _: AdminUser,
+    Path(id): Path<String>,
+) -> AppResult<Json<OkResp>> {
     load_exercise(&state.db, &id).await?;
-    sqlx::query("UPDATE exercises SET deleted = 1 WHERE id = ?").bind(&id).execute(&state.db).await?;
+    sqlx::query("UPDATE exercises SET deleted = 1 WHERE id = ?")
+        .bind(&id)
+        .execute(&state.db)
+        .await?;
     resolve_reports_for(&state.db, &id).await?;
     Ok(Json(OkResp { ok: true }))
 }

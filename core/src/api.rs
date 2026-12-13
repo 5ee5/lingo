@@ -87,10 +87,14 @@ pub struct EventsResp {
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(tag = "status", rename_all = "snake_case")]
 pub enum LessonResp {
-    Ready { lesson: Lesson },
+    Ready {
+        lesson: Lesson,
+    },
     /// Not generated yet; poll again in a few seconds.
     Generating,
-    Failed { error: String },
+    Failed {
+        error: String,
+    },
 }
 
 /// Events the server received at or after the client's cursor. The client
@@ -133,10 +137,17 @@ pub struct SkipTest {
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(tag = "status", rename_all = "snake_case")]
 pub enum SkipTestResp {
-    Ready { test: SkipTest },
+    Ready {
+        test: SkipTest,
+    },
     /// Question pools for some units are still being written.
-    Generating { ready: u32, total: u32 },
-    Failed { error: String },
+    Generating {
+        ready: u32,
+        total: u32,
+    },
+    Failed {
+        error: String,
+    },
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]

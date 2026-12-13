@@ -9,8 +9,8 @@ use wasm_bindgen::JsCast;
 use leptos::task::spawn_local;
 use lingo_core::Lang;
 use lingo_core::api::{CourseInfo, LessonResp, StoryResp};
-use lingo_core::exercise::Lesson;
 use lingo_core::events::EventKind;
+use lingo_core::exercise::Lesson;
 
 use crate::icons::{Book, Check, Flame, Snowflake};
 use crate::{api, store, sync, util};
@@ -31,12 +31,7 @@ pub fn current_lesson(course: &Course, progress: &Progress) -> Option<(String, u
 }
 
 /// Unlocking is strictly linear: everything after the current lesson is locked.
-pub fn lesson_state(
-    course: &Course,
-    progress: &Progress,
-    unit_id: &str,
-    index: u32,
-) -> Option<LessonState> {
+pub fn lesson_state(course: &Course, progress: &Progress, unit_id: &str, index: u32) -> Option<LessonState> {
     let path = course.lesson_path();
     let pos = path.iter().position(|(u, i)| u == unit_id && *i == index)?;
     if progress.is_completed(unit_id, index) {
@@ -62,8 +57,7 @@ pub fn HomePage() -> impl IntoView {
         let l = lang.get();
         async move { api::get::<Course>(&format!("/api/course/{}", l.code())).await }
     });
-    let progress =
-        LocalResource::new(|| async { sync::progress().await });
+    let progress = LocalResource::new(|| async { sync::progress().await });
 
     Effect::new(move |_| {
         if let Some(Ok(p)) = progress.get()
@@ -131,7 +125,11 @@ thread_local! {
 
 /// Whether a service worker is caching for this page (it needs HTTPS).
 fn caching() -> bool {
-    let get = |v: &wasm_bindgen::JsValue, k: &str| js_sys::Reflect::get(v, &k.into()).ok().filter(|x| !x.is_undefined() && !x.is_null());
+    let get = |v: &wasm_bindgen::JsValue, k: &str| {
+        js_sys::Reflect::get(v, &k.into())
+            .ok()
+            .filter(|x| !x.is_undefined() && !x.is_null())
+    };
     web_sys::window()
         .and_then(|w| get(&w.navigator().into(), "serviceWorker"))
         .and_then(|sw| get(&sw, "controller"))
@@ -328,7 +326,9 @@ fn CoursePath(
         return view! { {title} <p class="muted">"This course has no units yet."</p> }.into_any();
     }
     let current_unit = current.as_ref().map(|(u, _)| u.clone());
-    let current_pos = current_unit.as_ref().and_then(|cu| course.units.iter().position(|u| &u.id == cu));
+    let current_pos = current_unit
+        .as_ref()
+        .and_then(|cu| course.units.iter().position(|u| &u.id == cu));
     let mut last_level = None;
     let rows = course
         .units

@@ -65,10 +65,7 @@ pub async fn get<T: DeserializeOwned>(path: &str) -> ApiResult<T> {
     json(send(Method::GET, path, None).await?).await
 }
 
-pub async fn post<B: Serialize + ?Sized, T: DeserializeOwned>(
-    path: &str,
-    body: &B,
-) -> ApiResult<T> {
+pub async fn post<B: Serialize + ?Sized, T: DeserializeOwned>(path: &str, body: &B) -> ApiResult<T> {
     json(send(Method::POST, path, Some(encode(body)?)).await?).await
 }
 
@@ -84,15 +81,11 @@ pub async fn post_for<T: DeserializeOwned>(path: &str) -> ApiResult<T> {
 
 /// POST with a body; the response body is ignored.
 pub async fn post_ok<B: Serialize + ?Sized>(path: &str, body: &B) -> ApiResult<()> {
-    send(Method::POST, path, Some(encode(body)?))
-        .await
-        .map(|_| ())
+    send(Method::POST, path, Some(encode(body)?)).await.map(|_| ())
 }
 
 pub async fn put_ok<B: Serialize + ?Sized>(path: &str, body: &B) -> ApiResult<()> {
-    send(Method::PUT, path, Some(encode(body)?))
-        .await
-        .map(|_| ())
+    send(Method::PUT, path, Some(encode(body)?)).await.map(|_| ())
 }
 
 pub async fn delete_ok(path: &str) -> ApiResult<()> {

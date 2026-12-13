@@ -96,7 +96,9 @@ pub async fn connect(path: &Path) -> anyhow::Result<SqlitePool> {
     let pool = SqlitePoolOptions::new().max_connections(8).connect_with(opts).await?;
     sqlx::raw_sql(SCHEMA).execute(&pool).await?;
     // A generation that was running when the server stopped will never finish.
-    sqlx::query("DELETE FROM lessons WHERE status = 'generating'").execute(&pool).await?;
+    sqlx::query("DELETE FROM lessons WHERE status = 'generating'")
+        .execute(&pool)
+        .await?;
     Ok(pool)
 }
 

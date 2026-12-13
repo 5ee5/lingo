@@ -28,7 +28,9 @@ impl Tts {
 
     /// Synthesize `text` and return the audio ID.
     pub async fn synthesize(&self, lang: Lang, text: &str) -> anyhow::Result<String> {
-        let voice = self.voice(lang).with_context(|| format!("no Piper voice configured for {lang}"))?;
+        let voice = self
+            .voice(lang)
+            .with_context(|| format!("no Piper voice configured for {lang}"))?;
         let text = text.trim();
         let id = {
             let mut h = Sha256::new();

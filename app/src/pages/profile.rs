@@ -13,8 +13,7 @@ use crate::{api, util};
 #[component]
 pub fn ProfilePage() -> impl IntoView {
     let auth = store::use_auth();
-    let progress =
-        LocalResource::new(|| async { crate::sync::progress().await });
+    let progress = LocalResource::new(|| async { crate::sync::progress().await });
     let email = move || auth.with(|u| u.as_ref().map(|u| u.email.clone()).unwrap_or_default());
 
     let content = move || match progress.get() {
@@ -91,14 +90,7 @@ fn Stats(progress: Progress) -> impl IntoView {
 #[component]
 fn WeekChart(progress: Progress) -> impl IntoView {
     let goal = progress.daily_goal;
-    let max = progress
-        .week
-        .iter()
-        .map(|d| d.xp)
-        .max()
-        .unwrap_or(0)
-        .max(goal)
-        .max(1) as f64;
+    let max = progress.week.iter().map(|d| d.xp).max().unwrap_or(0).max(goal).max(1) as f64;
     let goal_pct = goal as f64 / max * 100.0;
     let last = progress.week.len().saturating_sub(1);
     let bars = progress

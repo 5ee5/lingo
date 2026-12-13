@@ -104,7 +104,9 @@ impl Theme {
 
 /// The course being studied on this device (Spanish until one is chosen).
 pub fn course_lang() -> lingo_core::Lang {
-    read(COURSE_KEY).and_then(|c| c.parse().ok()).unwrap_or(lingo_core::Lang::Es)
+    read(COURSE_KEY)
+        .and_then(|c| c.parse().ok())
+        .unwrap_or(lingo_core::Lang::Es)
 }
 
 pub fn set_course_lang(lang: lingo_core::Lang) {

@@ -25,7 +25,11 @@ pub fn combo_bonus(max_combo: u32) -> u32 {
 
 /// XP for finishing a lesson.
 pub fn lesson_xp(max_combo: u32, repeat: bool) -> u32 {
-    if repeat { XP_LESSON_REPEAT } else { XP_LESSON + combo_bonus(max_combo) }
+    if repeat {
+        XP_LESSON_REPEAT
+    } else {
+        XP_LESSON + combo_bonus(max_combo)
+    }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
@@ -75,14 +79,22 @@ pub fn compute(events: &[Event], now_ms: i64, tz_offset_min: i32) -> Progress {
     events.sort_by(|a, b| a.at.cmp(&b.at).then_with(|| a.id.cmp(&b.id)));
 
     let today = local_day(now_ms, tz_offset_min);
-    let mut p = Progress { daily_goal: DEFAULT_GOAL, ..Default::default() };
+    let mut p = Progress {
+        daily_goal: DEFAULT_GOAL,
+        ..Default::default()
+    };
     let mut xp_by_day: BTreeMap<i64, u32> = BTreeMap::new();
     let mut active_days: BTreeSet<i64> = BTreeSet::new();
 
     for ev in events {
         let day = ev.local_day();
         let xp = match &ev.kind {
-            EventKind::LessonCompleted { unit_id, lesson_index, max_combo, .. } => {
+            EventKind::LessonCompleted {
+                unit_id,
+                lesson_index,
+                max_combo,
+                ..
+            } => {
                 active_days.insert(day);
                 let done = p.completed.entry(unit_id.clone()).or_default();
                 let repeat = !done.insert(*lesson_index);
@@ -105,7 +117,11 @@ pub fn compute(events: &[Event], now_ms: i64, tz_offset_min: i32) -> Progress {
             }
             EventKind::StoryCompleted { unit_id, .. } => {
                 active_days.insert(day);
-                if p.stories.insert(unit_id.clone()) { XP_STORY } else { XP_STORY_REPEAT }
+                if p.stories.insert(unit_id.clone()) {
+                    XP_STORY
+                } else {
+                    XP_STORY_REPEAT
+                }
             }
             EventKind::CourseChanged { lang } => {
                 p.course = Some(*lang);
@@ -144,7 +160,10 @@ pub fn compute(events: &[Event], now_ms: i64, tz_offset_min: i32) -> Progress {
     p.today_xp = xp_by_day.get(&today).copied().unwrap_or(0);
     p.best_day_xp = xp_by_day.values().copied().max().unwrap_or(0);
     p.week = (today - 6..=today)
-        .map(|d| DayXp { date: iso_date(d), xp: xp_by_day.get(&d).copied().unwrap_or(0) })
+        .map(|d| DayXp {
+            date: iso_date(d),
+            xp: xp_by_day.get(&d).copied().unwrap_or(0),
+        })
         .collect();
     p
 }
@@ -236,7 +255,12 @@ mod tests {
     #[test]
     fn goal_and_week() {
         let mut evs = vec![lesson(0, "u", 0, 0)];
-        evs.push(Event { id: "g".into(), at: BASE, tz_offset_min: 0, kind: EventKind::GoalChanged { xp: 30 } });
+        evs.push(Event {
+            id: "g".into(),
+            at: BASE,
+            tz_offset_min: 0,
+            kind: EventKind::GoalChanged { xp: 30 },
+        });
         let p = compute(&evs, BASE + DAY, 0);
         assert_eq!(p.daily_goal, 30);
         assert_eq!(p.week.len(), 7);
@@ -248,16 +272,47 @@ mod tests {
     #[test]
     fn skip_test_completes_units_and_story_xp() {
         use crate::events::SkippedUnit;
-        let at = |id: &str, kind| Event { id: id.into(), at: BASE, tz_offset_min: 0, kind };
+        let at = |id: &str, kind| Event {
+            id: id.into(),
+            at: BASE,
+            tz_offset_min: 0,
+            kind,
+        };
         let evs = vec![
-            at("s", EventKind::SkipTestPassed {
-                units: vec![SkippedUnit { unit_id: "a".into(), lessons: 3 }, SkippedUnit { unit_id: "b".into(), lessons: 2 }],
-                correct: 9,
-                total: 10,
-                words: vec![],
-            }),
-            at("t1", EventKind::StoryCompleted { unit_id: "a".into(), correct: 3, total: 4 }),
-            at("t2", EventKind::StoryCompleted { unit_id: "a".into(), correct: 4, total: 4 }),
+            at(
+                "s",
+                EventKind::SkipTestPassed {
+                    units: vec![
+                        SkippedUnit {
+                            unit_id: "a".into(),
+                            lessons: 3,
+                        },
+                        SkippedUnit {
+                            unit_id: "b".into(),
+                            lessons: 2,
+                        },
+                    ],
+                    correct: 9,
+                    total: 10,
+                    words: vec![],
+                },
+            ),
+            at(
+                "t1",
+                EventKind::StoryCompleted {
+                    unit_id: "a".into(),
+                    correct: 3,
+                    total: 4,
+                },
+            ),
+            at(
+                "t2",
+                EventKind::StoryCompleted {
+                    unit_id: "a".into(),
+                    correct: 4,
+                    total: 4,
+                },
+            ),
             at("c", EventKind::CourseChanged { lang: Lang::Fr }),
         ];
         let p = compute(&evs, BASE, 0);

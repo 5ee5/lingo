@@ -6,7 +6,9 @@ use std::fs;
 use std::path::Path;
 
 fn load(lang: Lang) -> Vec<Unit> {
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../outline").join(lang.code());
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../outline")
+        .join(lang.code());
     let mut levels: Vec<_> = fs::read_dir(&dir)
         .unwrap_or_else(|e| panic!("cannot read {}: {e}", dir.display()))
         .map(|entry| entry.unwrap().path())
@@ -37,14 +39,23 @@ fn outlines_are_valid() {
         let mut errors: Vec<String> = units
             .iter()
             .filter(|u| !u.words.len().is_multiple_of(WORDS_PER_LESSON))
-            .map(|u| format!("{}: {} words is not a multiple of {WORDS_PER_LESSON}", u.id, u.words.len()))
+            .map(|u| {
+                format!(
+                    "{}: {} words is not a multiple of {WORDS_PER_LESSON}",
+                    u.id,
+                    u.words.len()
+                )
+            })
             .collect();
         let course = Course::from_units(lang, units);
         errors.extend(course.validate());
         // Levels run in order: no A1 unit after an A2 one.
         for pair in course.units.windows(2) {
             if pair[1].level < pair[0].level {
-                errors.push(format!("{} comes after {} but is a lower level", pair[1].id, pair[0].id));
+                errors.push(format!(
+                    "{} comes after {} but is a lower level",
+                    pair[1].id, pair[0].id
+                ));
             }
         }
         assert!(errors.is_empty(), "{lang} outline errors:\n{}", errors.join("\n"));

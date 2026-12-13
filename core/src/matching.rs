@@ -79,11 +79,15 @@ fn no_accents(s: &str) -> String {
 /// Check a typed answer against the accepted answers.
 pub fn check(answer: &str, accepted: &[String]) -> Verdict {
     let Some(first) = accepted.first() else {
-        return Verdict::Wrong { expected: String::new() };
+        return Verdict::Wrong {
+            expected: String::new(),
+        };
     };
     let given = base(answer);
     if given.is_empty() {
-        return Verdict::Wrong { expected: first.clone() };
+        return Verdict::Wrong {
+            expected: first.clone(),
+        };
     }
 
     // Exact match first, across all accepted answers.
@@ -93,22 +97,33 @@ pub fn check(answer: &str, accepted: &[String]) -> Verdict {
 
     // Capitalisation only.
     if let Some(a) = accepted.iter().find(|a| base(a).to_lowercase() == given.to_lowercase()) {
-        return Verdict::CorrectWithNote { note: NoteKind::Capitalization, expected: a.clone() };
+        return Verdict::CorrectWithNote {
+            note: NoteKind::Capitalization,
+            expected: a.clone(),
+        };
     }
 
     // Punctuation (and possibly capitalisation).
     let given_np = no_punct(&given);
     if let Some(a) = accepted.iter().find(|a| no_punct(&base(a)) == given_np) {
-        return Verdict::CorrectWithNote { note: NoteKind::Punctuation, expected: a.clone() };
+        return Verdict::CorrectWithNote {
+            note: NoteKind::Punctuation,
+            expected: a.clone(),
+        };
     }
 
     // Accents (and possibly punctuation/capitalisation).
     let given_na = no_accents(&given_np);
     if let Some(a) = accepted.iter().find(|a| no_accents(&no_punct(&base(a))) == given_na) {
-        return Verdict::CorrectWithNote { note: NoteKind::Accent, expected: a.clone() };
+        return Verdict::CorrectWithNote {
+            note: NoteKind::Accent,
+            expected: a.clone(),
+        };
     }
 
-    Verdict::Wrong { expected: first.clone() }
+    Verdict::Wrong {
+        expected: first.clone(),
+    }
 }
 
 /// Check a word-bank answer (tiles joined with spaces). Tiles carry no
@@ -116,9 +131,10 @@ pub fn check(answer: &str, accepted: &[String]) -> Verdict {
 pub fn check_tiles(tiles: &[String], accepted: &[String]) -> Verdict {
     let answer = tiles.join(" ");
     match check(&answer, accepted) {
-        Verdict::CorrectWithNote { note: NoteKind::Punctuation | NoteKind::Capitalization, .. } => {
-            Verdict::Correct
-        }
+        Verdict::CorrectWithNote {
+            note: NoteKind::Punctuation | NoteKind::Capitalization,
+            ..
+        } => Verdict::Correct,
         other => other,
     }
 }
@@ -149,14 +165,20 @@ mod tests {
 
     #[test]
     fn second_accepted_answer() {
-        assert_eq!(check("Como pan.", &acc(&["Yo como pan.", "Como pan."])), Verdict::Correct);
+        assert_eq!(
+            check("Como pan.", &acc(&["Yo como pan.", "Como pan."])),
+            Verdict::Correct
+        );
     }
 
     #[test]
     fn capitalisation_note() {
         assert!(matches!(
             check("yo como pan.", &acc(&["Yo como pan."])),
-            Verdict::CorrectWithNote { note: NoteKind::Capitalization, .. }
+            Verdict::CorrectWithNote {
+                note: NoteKind::Capitalization,
+                ..
+            }
         ));
     }
 
@@ -164,11 +186,17 @@ mod tests {
     fn punctuation_note() {
         assert!(matches!(
             check("Como estas?", &acc(&["¿Cómo estás?"])),
-            Verdict::CorrectWithNote { note: NoteKind::Accent, .. }
+            Verdict::CorrectWithNote {
+                note: NoteKind::Accent,
+                ..
+            }
         ));
         assert!(matches!(
             check("cómo estás", &acc(&["¿Cómo estás?"])),
-            Verdict::CorrectWithNote { note: NoteKind::Punctuation, .. }
+            Verdict::CorrectWithNote {
+                note: NoteKind::Punctuation,
+                ..
+            }
         ));
     }
 
@@ -176,7 +204,10 @@ mod tests {
     fn accent_note_shows_expected() {
         assert_eq!(
             check("El esta aqui", &acc(&["Él está aquí."])),
-            Verdict::CorrectWithNote { note: NoteKind::Accent, expected: "Él está aquí.".into() }
+            Verdict::CorrectWithNote {
+                note: NoteKind::Accent,
+                expected: "Él está aquí.".into()
+            }
         );
     }
 
@@ -190,7 +221,9 @@ mod tests {
     fn wrong() {
         assert_eq!(
             check("Yo bebo agua.", &acc(&["Yo como pan."])),
-            Verdict::Wrong { expected: "Yo como pan.".into() }
+            Verdict::Wrong {
+                expected: "Yo como pan.".into()
+            }
         );
         assert!(!check("", &acc(&["Hola"])).is_correct());
     }
@@ -198,10 +231,16 @@ mod tests {
     #[test]
     fn tiles() {
         assert_eq!(tiles_of("¿Cómo estás, Ana?"), acc(&["cómo", "estás", "ana"]));
-        assert_eq!(check_tiles(&acc(&["cómo", "estás", "ana"]), &acc(&["¿Cómo estás, Ana?"])), Verdict::Correct);
+        assert_eq!(
+            check_tiles(&acc(&["cómo", "estás", "ana"]), &acc(&["¿Cómo estás, Ana?"])),
+            Verdict::Correct
+        );
         assert!(matches!(
             check_tiles(&acc(&["como", "estas", "ana"]), &acc(&["¿Cómo estás, Ana?"])),
-            Verdict::CorrectWithNote { note: NoteKind::Accent, .. }
+            Verdict::CorrectWithNote {
+                note: NoteKind::Accent,
+                ..
+            }
         ));
     }
 }

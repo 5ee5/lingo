@@ -99,15 +99,21 @@ fn slug(s: &str) -> String {
 /// gloss added (`es.tu_your`). None if no free id can be made.
 fn word_id(lang: Lang, text: &str, en: &str, taken: &HashSet<String>) -> Option<String> {
     let lower = text.trim().to_lowercase();
-    let bare = articles(lang).iter().find_map(|a| lower.strip_prefix(a)).unwrap_or(&lower);
+    let bare = articles(lang)
+        .iter()
+        .find_map(|a| lower.strip_prefix(a))
+        .unwrap_or(&lower);
     let base = slug(bare);
     if base.is_empty() {
         return None;
     }
     let gloss = slug(en.split([',', ';', '(']).next().unwrap_or(en).trim_start_matches("to "));
-    [format!("{}.{base}", lang.code()), format!("{}.{base}_{gloss}", lang.code())]
-        .into_iter()
-        .find(|id| !taken.contains(id) && !id.ends_with('_'))
+    [
+        format!("{}.{base}", lang.code()),
+        format!("{}.{base}_{gloss}", lang.code()),
+    ]
+    .into_iter()
+    .find(|id| !taken.contains(id) && !id.ends_with('_'))
 }
 
 fn plan_schema() -> serde_json::Value {
@@ -161,11 +167,22 @@ fn vocab_schema() -> serde_json::Value {
 }
 
 fn earlier_units(course: Option<&Course>) -> String {
-    let Some(course) = course else { return "(none: this is the start of the course)".into() };
+    let Some(course) = course else {
+        return "(none: this is the start of the course)".into();
+    };
     course
         .units
         .iter()
-        .map(|u| format!("- {} {}: {} — {}. Grammar: {}", u.level, u.index, u.title, u.topic, u.grammar.join("; ")))
+        .map(|u| {
+            format!(
+                "- {} {}: {} — {}. Grammar: {}",
+                u.level,
+                u.index,
+                u.title,
+                u.topic,
+                u.grammar.join("; ")
+            )
+        })
         .collect::<Vec<_>>()
         .join("\n")
 }
@@ -196,8 +213,12 @@ fn vocab_prompt(
 ) -> String {
     let lessons = words / WORDS_PER_LESSON;
     let noun_rule = match lang {
-        Lang::Es => "Nouns take their definite article (\"el idioma\", \"la ciudad\"); give both forms as separate words only when they are common (el amigo / la amiga).",
-        Lang::Fr => "Nouns take their definite article (\"le livre\", \"la ville\", \"l'école\"); where the article is l' or les, add the gender in the gloss: \"school (f)\".",
+        Lang::Es => {
+            "Nouns take their definite article (\"el idioma\", \"la ciudad\"); give both forms as separate words only when they are common (el amigo / la amiga)."
+        }
+        Lang::Fr => {
+            "Nouns take their definite article (\"le livre\", \"la ville\", \"l'école\"); where the article is l' or les, add the gender in the gloss: \"school (f)\"."
+        }
     };
     let mut p = format!(
         "Choose the vocabulary for this CEFR {level} unit of the {name} course.\n\
@@ -216,10 +237,17 @@ fn vocab_prompt(
         grammar = unit.grammar.join("; "),
         total = words + WORDS_PER_LESSON,
         per = WORDS_PER_LESSON,
-        known = if known.is_empty() { "(none yet)".to_string() } else { known.join(", ") },
+        known = if known.is_empty() {
+            "(none yet)".to_string()
+        } else {
+            known.join(", ")
+        },
     );
     if !avoid.is_empty() {
-        p.push_str(&format!("\n\nAlso avoid these, which were already rejected: {}", avoid.join(", ")));
+        p.push_str(&format!(
+            "\n\nAlso avoid these, which were already rejected: {}",
+            avoid.join(", ")
+        ));
     }
     if let Some(prev) = previous {
         p.push_str(&format!("\n\nThe previous attempt was rejected: {prev}"));
@@ -230,7 +258,10 @@ fn vocab_prompt(
 /// Words with the same bare text (no article, lowercase), to catch repeats.
 fn bare(lang: Lang, text: &str) -> String {
     let lower = text.trim().to_lowercase();
-    let b = articles(lang).iter().find_map(|a| lower.strip_prefix(a)).unwrap_or(&lower);
+    let b = articles(lang)
+        .iter()
+        .find_map(|a| lower.strip_prefix(a))
+        .unwrap_or(&lower);
     slug(b)
 }
 
@@ -247,7 +278,10 @@ pub async fn run(llm: &Llm, outline_dir: &Path, args: &[&str]) -> anyhow::Result
     }
     let dir = outline_dir.join(lang.code()).join(level.code().to_lowercase());
     if dir.read_dir().is_ok_and(|mut d| d.next().is_some()) {
-        bail!("{} already has files; move them away to redraft the level", dir.display());
+        bail!(
+            "{} already has files; move them away to redraft the level",
+            dir.display()
+        );
     }
     let courses = load_courses(outline_dir)?;
     let course = courses.get(&lang);
@@ -325,7 +359,12 @@ pub async fn run(llm: &Llm, outline_dir: &Path, args: &[&str]) -> anyhow::Result
                 };
                 ids.insert(wid.clone());
                 bares.insert(b);
-                chosen.push(Word { id: wid, text, en, pos: w.pos });
+                chosen.push(Word {
+                    id: wid,
+                    text,
+                    en,
+                    pos: w.pos,
+                });
             }
             if chosen.len() == words {
                 break;
@@ -379,11 +418,23 @@ mod tests {
     #[test]
     fn ids() {
         let mut taken = HashSet::new();
-        assert_eq!(word_id(Lang::Es, "el idioma", "language", &taken).as_deref(), Some("es.idioma"));
-        assert_eq!(word_id(Lang::Fr, "l'école", "school (f)", &taken).as_deref(), Some("fr.ecole"));
-        assert_eq!(word_id(Lang::Es, "buenos días", "good morning", &taken).as_deref(), Some("es.buenos_dias"));
+        assert_eq!(
+            word_id(Lang::Es, "el idioma", "language", &taken).as_deref(),
+            Some("es.idioma")
+        );
+        assert_eq!(
+            word_id(Lang::Fr, "l'école", "school (f)", &taken).as_deref(),
+            Some("fr.ecole")
+        );
+        assert_eq!(
+            word_id(Lang::Es, "buenos días", "good morning", &taken).as_deref(),
+            Some("es.buenos_dias")
+        );
         taken.insert("es.tu".to_string());
-        assert_eq!(word_id(Lang::Es, "tu", "your (informal)", &taken).as_deref(), Some("es.tu_your"));
+        assert_eq!(
+            word_id(Lang::Es, "tu", "your (informal)", &taken).as_deref(),
+            Some("es.tu_your")
+        );
         assert_eq!(word_id(Lang::Fr, "être", "to be", &taken).as_deref(), Some("fr.etre"));
         assert_eq!(bare(Lang::Fr, "la voiture"), bare(Lang::Fr, "voiture"));
     }

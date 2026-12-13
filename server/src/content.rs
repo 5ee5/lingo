@@ -6,9 +6,9 @@ use crate::llm::{self, Request};
 use crate::state::AppState;
 use anyhow::{Context, bail};
 use lingo_core::exercise::{Exercise, Kind, Lesson, Pair};
-use lingo_core::story::{Story, StoryLine};
 use lingo_core::matching::tiles_of;
 use lingo_core::outline::{Course, Unit, Word, lesson_key};
+use lingo_core::story::{Story, StoryLine};
 use lingo_core::{Lang, srs};
 use rand::seq::SliceRandom;
 use serde::{Deserialize, Serialize};
@@ -25,7 +25,10 @@ pub fn load_courses(dir: &Path) -> anyhow::Result<HashMap<Lang, Course>> {
             continue;
         }
         let mut units: Vec<Unit> = Vec::new();
-        let mut level_dirs: Vec<_> = std::fs::read_dir(&lang_dir)?.filter_map(|e| e.ok()).map(|e| e.path()).collect();
+        let mut level_dirs: Vec<_> = std::fs::read_dir(&lang_dir)?
+            .filter_map(|e| e.ok())
+            .map(|e| e.path())
+            .collect();
         level_dirs.sort();
         for level_dir in level_dirs.into_iter().filter(|p| p.is_dir()) {
             let mut files: Vec<_> = std::fs::read_dir(&level_dir)?
@@ -137,7 +140,11 @@ fn system_prompt(lang: Lang) -> String {
 }
 
 fn word_list(words: &[Word]) -> String {
-    words.iter().map(|w| format!("- {} = \"{}\" ({}; {})", w.id, w.text, w.en, w.pos)).collect::<Vec<_>>().join("\n")
+    words
+        .iter()
+        .map(|w| format!("- {} = \"{}\" ({}; {})", w.id, w.text, w.en, w.pos))
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 /// Words taught before this point in the course (all earlier units, plus
@@ -187,7 +194,11 @@ const FIELD_RULES: &str = "Field rules per kind (use \"\" or [] for fields a kin
      word_ids: list the outline IDs (from the word lists above) of the words each exercise practises.";
 
 fn mix_text(mix: &[(Kind, u32)]) -> (String, u32) {
-    let text = mix.iter().map(|(k, n)| format!("{n} × {}", k.as_str())).collect::<Vec<_>>().join(", ");
+    let text = mix
+        .iter()
+        .map(|(k, n)| format!("{n} × {}", k.as_str()))
+        .collect::<Vec<_>>()
+        .join(", ");
     (text, mix.iter().map(|(_, n)| n).sum())
 }
 
@@ -220,7 +231,11 @@ fn lesson_prompt(course: &Course, unit: &Unit, index: u32, previous_errors: &[St
         topic = unit.topic,
         grammar = unit.grammar.join("; "),
         new = word_list(unit.lesson_words(index)),
-        known = if known.is_empty() { "(none yet; this is the first lesson)".to_string() } else { word_list(&known) },
+        known = if known.is_empty() {
+            "(none yet; this is the first lesson)".to_string()
+        } else {
+            word_list(&known)
+        },
         vocab = vocabulary_rule(course.lang),
     );
     with_errors(p, previous_errors)
@@ -258,14 +273,19 @@ fn unit_test_prompt(course: &Course, unit: &Unit, previous_errors: &[String]) ->
         topic = unit.topic,
         grammar = unit.grammar.join("; "),
         unit_words = word_list(&unit.words),
-        known = if known.is_empty() { "(none; this is the first unit)".to_string() } else { word_list(&known) },
+        known = if known.is_empty() {
+            "(none; this is the first unit)".to_string()
+        } else {
+            word_list(&known)
+        },
         vocab = vocabulary_rule(course.lang),
     );
     with_errors(p, previous_errors)
 }
 
-const ENGLISH_MARKERS: &[&str] =
-    &["the", "is", "are", "you", "what", "this", "with", "have", "my", "your", "and", "of", "i'm", "it's", "i"];
+const ENGLISH_MARKERS: &[&str] = &[
+    "the", "is", "are", "you", "what", "this", "with", "have", "my", "your", "and", "of", "i'm", "it's", "i",
+];
 
 fn looks_english(text: &str) -> bool {
     let tiles = tiles_of(text);
@@ -296,7 +316,9 @@ fn exercise_problems(ex: &GenExercise) -> Vec<String> {
         }
         Kind::MatchPairs if ex.pairs.len() < 3 => errors.push("match_pairs needs 4-5 pairs".into()),
         Kind::FillBlank if !ex.prompt.contains("___") => errors.push("fill_blank: prompt must contain ___".into()),
-        Kind::WordBankToTarget | Kind::WordBankToEnglish if ex.answers.first().is_some_and(|a| tiles_of(a).is_empty()) => {
+        Kind::WordBankToTarget | Kind::WordBankToEnglish
+            if ex.answers.first().is_some_and(|a| tiles_of(a).is_empty()) =>
+        {
             errors.push(format!("{k}: answer has no words"))
         }
         _ => {}
@@ -307,7 +329,9 @@ fn exercise_problems(ex: &GenExercise) -> Vec<String> {
     if kind.answer_in_target()
         && let Some(a) = ex.answers.iter().find(|a| looks_english(a))
     {
-        errors.push(format!("{k}: answer \"{a}\" looks like English but must be in the target language"));
+        errors.push(format!(
+            "{k}: answer \"{a}\" looks like English but must be in the target language"
+        ));
     }
     if kind.needs_audio() && looks_english(&ex.audio_text) {
         errors.push(format!("{k}: audio_text looks like English"));
@@ -334,13 +358,23 @@ fn validate(lesson: &mut GenLesson, new_words: &[Word], min: usize) -> (Vec<Stri
     });
     let mut errors = Vec::new();
     if lesson.exercises.len() < min {
-        errors.push(format!("only {} usable exercises; expected at least {min}", lesson.exercises.len()));
+        errors.push(format!(
+            "only {} usable exercises; expected at least {min}",
+            lesson.exercises.len()
+        ));
         errors.extend(dropped.iter().cloned());
     }
-    let used: HashSet<&str> = lesson.exercises.iter().flat_map(|e| e.word_ids.iter().map(String::as_str)).collect();
+    let used: HashSet<&str> = lesson
+        .exercises
+        .iter()
+        .flat_map(|e| e.word_ids.iter().map(String::as_str))
+        .collect();
     for w in new_words {
         if !used.contains(w.id.as_str()) {
-            errors.push(format!("new word {} (\"{}\") is not practised in any exercise's word_ids", w.id, w.text));
+            errors.push(format!(
+                "new word {} (\"{}\") is not practised in any exercise's word_ids",
+                w.id, w.text
+            ));
         }
     }
     (errors, dropped)
@@ -348,10 +382,16 @@ fn validate(lesson: &mut GenLesson, new_words: &[Word], min: usize) -> (Vec<Stri
 
 fn build_exercises(lesson: GenLesson, lang: Lang, allowed_ids: &HashSet<String>) -> Vec<Exercise> {
     let mut rng = rand::rng();
-    lesson.exercises
+    lesson
+        .exercises
         .into_iter()
         .map(|g| {
-            let answers: Vec<String> = g.answers.into_iter().map(|a| a.trim().to_string()).filter(|a| !a.is_empty()).collect();
+            let answers: Vec<String> = g
+                .answers
+                .into_iter()
+                .map(|a| a.trim().to_string())
+                .filter(|a| !a.is_empty())
+                .collect();
             let options = if g.kind.is_word_bank() {
                 let mut tiles = answers.first().map(|a| tiles_of(a)).unwrap_or_default();
                 tiles.extend(g.distractors.iter().flat_map(|d| tiles_of(d)));
@@ -381,10 +421,17 @@ fn build_exercises(lesson: GenLesson, lang: Lang, allowed_ids: &HashSet<String>)
 /// Its status lives in the `lessons` table under `key()`.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Job {
-    Lesson { unit_id: String, index: u32 },
+    Lesson {
+        unit_id: String,
+        index: u32,
+    },
     /// A pool of questions on a whole unit, sampled for skip tests.
-    UnitTest { unit_id: String },
-    Story { unit_id: String },
+    UnitTest {
+        unit_id: String,
+    },
+    Story {
+        unit_id: String,
+    },
 }
 
 impl Job {
@@ -402,7 +449,10 @@ impl Job {
         Some(match rest {
             "test" => Job::UnitTest { unit_id },
             "story" => Job::Story { unit_id },
-            n => Job::Lesson { unit_id, index: n.parse().ok()? },
+            n => Job::Lesson {
+                unit_id,
+                index: n.parse().ok()?,
+            },
         })
     }
 
@@ -433,18 +483,26 @@ async fn generate(state: &AppState, lang: Lang, job: &Job, user_id: Option<i64>)
         Job::Lesson { index, .. } => {
             let new_words = unit.lesson_words(*index);
             let allowed = allowed_ids(course, unit, unit.earlier_words(*index).iter().chain(new_words));
-            let exercises = generate_exercises(state, lang, job, user_id, &allowed, new_words, MIN_EXERCISES, |errors| {
-                lesson_prompt(course, unit, *index, errors)
-            })
+            let exercises = generate_exercises(
+                state,
+                lang,
+                job,
+                user_id,
+                &allowed,
+                new_words,
+                MIN_EXERCISES,
+                |errors| lesson_prompt(course, unit, *index, errors),
+            )
             .await?;
             store_exercises(state, &job.key(), &exercises).await
         }
         Job::UnitTest { .. } => {
             let allowed = allowed_ids(course, unit, unit.words.iter());
-            let exercises = generate_exercises(state, lang, job, user_id, &allowed, &[], MIN_TEST_EXERCISES, |errors| {
-                unit_test_prompt(course, unit, errors)
-            })
-            .await?;
+            let exercises =
+                generate_exercises(state, lang, job, user_id, &allowed, &[], MIN_TEST_EXERCISES, |errors| {
+                    unit_test_prompt(course, unit, errors)
+                })
+                .await?;
             store_exercises(state, &job.key(), &exercises).await
         }
         Job::Story { .. } => generate_story(state, course, unit, job, user_id).await,
@@ -511,7 +569,11 @@ async fn generate_exercises(
         let (problems, dropped) = validate(&mut reply, must_cover, min);
         errors = problems;
         if !dropped.is_empty() {
-            tracing::warn!("{key} attempt {attempt} dropped {} exercises: {}", dropped.len(), dropped.join("; "));
+            tracing::warn!(
+                "{key} attempt {attempt} dropped {} exercises: {}",
+                dropped.len(),
+                dropped.join("; ")
+            );
         }
         if errors.is_empty() {
             exercises = Some(build_exercises(reply, lang, allowed));
@@ -642,7 +704,11 @@ fn story_prompt(course: &Course, unit: &Unit, previous_errors: &[String]) -> Str
         topic = unit.topic,
         grammar = unit.grammar.join("; "),
         unit_words = word_list(&unit.words),
-        known = if known.is_empty() { "(none; this is the first unit)".to_string() } else { word_list(&known) },
+        known = if known.is_empty() {
+            "(none; this is the first unit)".to_string()
+        } else {
+            word_list(&known)
+        },
         vocab = vocabulary_rule(course.lang),
     );
     with_errors(p, previous_errors)
@@ -660,7 +726,11 @@ fn story_problems(story: &GenStory) -> Vec<String> {
         if l.text.trim().is_empty() || l.en.trim().is_empty() {
             errors.push(format!("line {} has an empty text or translation", i + 1));
         } else if looks_english(&l.text) {
-            errors.push(format!("line {} (\"{}\") looks like English but must be in the target language", i + 1, l.text));
+            errors.push(format!(
+                "line {} (\"{}\") looks like English but must be in the target language",
+                i + 1,
+                l.text
+            ));
         }
     }
     let good = story
@@ -676,7 +746,13 @@ fn story_problems(story: &GenStory) -> Vec<String> {
     errors
 }
 
-async fn generate_story(state: &AppState, course: &Course, unit: &Unit, job: &Job, user_id: Option<i64>) -> anyhow::Result<()> {
+async fn generate_story(
+    state: &AppState,
+    course: &Course,
+    unit: &Unit,
+    job: &Job,
+    user_id: Option<i64>,
+) -> anyhow::Result<()> {
     let llm = llm::require(&state.llm)?;
     let lang = course.lang;
     let key = job.key();
@@ -725,7 +801,12 @@ async fn generate_story(state: &AppState, course: &Course, unit: &Unit, job: &Jo
     for l in g.lines {
         let text = l.text.trim().to_string();
         let audio = voice(state, lang, &text).await;
-        lines.push(StoryLine { speaker: l.speaker.trim().to_string(), text, en: l.en.trim().to_string(), audio });
+        lines.push(StoryLine {
+            speaker: l.speaker.trim().to_string(),
+            text,
+            en: l.en.trim().to_string(),
+            audio,
+        });
     }
     let questions: Vec<Exercise> = g
         .questions
@@ -744,7 +825,11 @@ async fn generate_story(state: &AppState, course: &Course, unit: &Unit, job: &Jo
             word_ids: vec![],
         })
         .collect();
-    let stored = StoredStory { title: g.title.trim().to_string(), title_en: g.title_en.trim().to_string(), lines };
+    let stored = StoredStory {
+        title: g.title.trim().to_string(),
+        title_en: g.title_en.trim().to_string(),
+        lines,
+    };
 
     let now = now_ms();
     let mut tx = state.db.begin().await?;
@@ -777,13 +862,25 @@ struct StoredStory {
 
 /// A unit's story for one learner, if it has been generated.
 pub async fn story_content(state: &AppState, user_id: i64, unit_id: &str) -> anyhow::Result<Option<Story>> {
-    let Some(lang) = unit_lang(unit_id) else { return Ok(None) };
-    let row: Option<(String,)> =
-        sqlx::query_as("SELECT data FROM stories WHERE unit_id = ?").bind(unit_id).fetch_optional(&state.db).await?;
+    let Some(lang) = unit_lang(unit_id) else {
+        return Ok(None);
+    };
+    let row: Option<(String,)> = sqlx::query_as("SELECT data FROM stories WHERE unit_id = ?")
+        .bind(unit_id)
+        .fetch_optional(&state.db)
+        .await?;
     let Some((data,)) = row else { return Ok(None) };
     let stored: StoredStory = serde_json::from_str(&data)?;
     let hidden = hidden_for(state, user_id).await?;
-    let questions = match lesson_content(state, &Job::Story { unit_id: unit_id.into() }.key()).await? {
+    let questions = match lesson_content(
+        state,
+        &Job::Story {
+            unit_id: unit_id.into(),
+        }
+        .key(),
+    )
+    .await?
+    {
         LessonStatus::Ready(q) => q.into_iter().filter(|e| usable(e, &hidden)).collect(),
         _ => vec![],
     };
@@ -817,7 +914,10 @@ pub async fn insert_exercise(
 }
 
 pub async fn set_exercise_words(tx: &mut sqlx::SqliteConnection, ex: &Exercise) -> sqlx::Result<()> {
-    sqlx::query("DELETE FROM exercise_words WHERE exercise_id = ?").bind(&ex.id).execute(&mut *tx).await?;
+    sqlx::query("DELETE FROM exercise_words WHERE exercise_id = ?")
+        .bind(&ex.id)
+        .execute(&mut *tx)
+        .await?;
     for w in ex.word_ids.iter().collect::<HashSet<_>>() {
         sqlx::query("INSERT INTO exercise_words (exercise_id, word_id) VALUES (?, ?)")
             .bind(&ex.id)
@@ -848,8 +948,10 @@ pub async fn request_generation(
             return Ok(());
         }
     }
-    let status: Option<String> =
-        sqlx::query_scalar("SELECT status FROM lessons WHERE key = ?").bind(&key).fetch_optional(&state.db).await?;
+    let status: Option<String> = sqlx::query_scalar("SELECT status FROM lessons WHERE key = ?")
+        .bind(&key)
+        .fetch_optional(&state.db)
+        .await?;
     if status.as_deref() == Some("ready") || (status.as_deref() == Some("failed") && !retry_failed) {
         state.inflight.lock().expect("inflight lock").remove(&key);
         return Ok(());
@@ -894,20 +996,25 @@ pub enum LessonStatus {
 
 /// The shared exercises of a lesson, if generated.
 pub async fn lesson_content(state: &AppState, key: &str) -> anyhow::Result<LessonStatus> {
-    let row: Option<(String, Option<String>)> =
-        sqlx::query_as("SELECT status, error FROM lessons WHERE key = ?").bind(key).fetch_optional(&state.db).await?;
+    let row: Option<(String, Option<String>)> = sqlx::query_as("SELECT status, error FROM lessons WHERE key = ?")
+        .bind(key)
+        .fetch_optional(&state.db)
+        .await?;
     Ok(match row {
         None => LessonStatus::Missing,
         Some((s, _)) if s == "generating" => LessonStatus::Generating,
         Some((s, e)) if s == "failed" => LessonStatus::Failed(e.unwrap_or_default()),
         Some(_) => {
-            let rows: Vec<(String,)> = sqlx::query_as(
-                "SELECT data FROM exercises WHERE lesson_key = ? AND deleted = 0 ORDER BY position",
+            let rows: Vec<(String,)> =
+                sqlx::query_as("SELECT data FROM exercises WHERE lesson_key = ? AND deleted = 0 ORDER BY position")
+                    .bind(key)
+                    .fetch_all(&state.db)
+                    .await?;
+            LessonStatus::Ready(
+                rows.into_iter()
+                    .filter_map(|(d,)| serde_json::from_str(&d).ok())
+                    .collect(),
             )
-            .bind(key)
-            .fetch_all(&state.db)
-            .await?;
-            LessonStatus::Ready(rows.into_iter().filter_map(|(d,)| serde_json::from_str(&d).ok()).collect())
         }
     })
 }
@@ -955,7 +1062,10 @@ pub async fn practice(state: &AppState, user_id: i64, lang: Lang) -> anyhow::Res
     let events = crate::handlers::load_events(&state.db, user_id).await?;
     let cards = srs::cards(&events);
     let prefix = format!("{}.", lang.code());
-    let mut words: Vec<String> = srs::due_words(&cards, now_ms()).into_iter().filter(|w| w.starts_with(&prefix)).collect();
+    let mut words: Vec<String> = srs::due_words(&cards, now_ms())
+        .into_iter()
+        .filter(|w| w.starts_with(&prefix))
+        .collect();
     let mut rest: Vec<(&String, f64)> = cards
         .iter()
         .filter(|(w, _)| w.starts_with(&prefix) && !words.contains(w))
@@ -971,12 +1081,19 @@ pub async fn practice(state: &AppState, user_id: i64, lang: Lang) -> anyhow::Res
             break;
         }
         let chosen: HashSet<String> = exercises.iter().map(|e| e.id.clone()).collect();
-        if let Some(ex) = pick_for_word(state, lang, &word_id, |e| usable(e, &hidden) && !chosen.contains(&e.id)).await? {
+        if let Some(ex) =
+            pick_for_word(state, lang, &word_id, |e| usable(e, &hidden) && !chosen.contains(&e.id)).await?
+        {
             exercises.push(ex);
         }
     }
     let review_count = exercises.len() as u32;
-    Ok(Lesson { unit_id: "practice".into(), lesson_index: 0, exercises, review_count })
+    Ok(Lesson {
+        unit_id: "practice".into(),
+        lesson_index: 0,
+        exercises,
+        review_count,
+    })
 }
 
 /// Where each unit's skip-test question pool stands.
@@ -998,7 +1115,9 @@ pub async fn unit_test_pools(
     let mut pools = Vec::new();
     let mut ready = 0;
     for unit in units {
-        let job = Job::UnitTest { unit_id: unit.id.clone() };
+        let job = Job::UnitTest {
+            unit_id: unit.id.clone(),
+        };
         match lesson_content(state, &job.key()).await? {
             LessonStatus::Ready(exs) => {
                 ready += 1;
@@ -1008,14 +1127,20 @@ pub async fn unit_test_pools(
             LessonStatus::Failed(error) if !retry => return Ok(PoolStatus::Failed(error)),
             LessonStatus::Failed(_) | LessonStatus::Missing => {
                 if state.llm.is_none() {
-                    return Ok(PoolStatus::Failed("The server has no Claude API key configured.".into()));
+                    return Ok(PoolStatus::Failed(
+                        "The server has no Claude API key configured.".into(),
+                    ));
                 }
                 request_generation(state, lang, job, Some(user_id), true).await?;
             }
         }
     }
     let total = units.len() as u32;
-    Ok(if ready == total { PoolStatus::Ready(pools) } else { PoolStatus::Generating { ready, total } })
+    Ok(if ready == total {
+        PoolStatus::Ready(pools)
+    } else {
+        PoolStatus::Generating { ready, total }
+    })
 }
 
 /// Pick a skip test from the unit pools: about 4 per unit, at most 30, in unit order.
@@ -1076,7 +1201,12 @@ pub async fn assemble(
         let pos = (4 + k * 3).min(exercises.len());
         exercises.insert(pos, ex);
     }
-    Ok(Lesson { unit_id: unit.id.clone(), lesson_index: index, exercises, review_count })
+    Ok(Lesson {
+        unit_id: unit.id.clone(),
+        lesson_index: index,
+        exercises,
+        review_count,
+    })
 }
 
 /// Throw away generated content (a lesson, a unit's test pool or its story)
@@ -1085,17 +1215,24 @@ pub async fn regenerate(state: &AppState, key: &str, user_id: Option<i64>) -> an
     let job = Job::from_key(key).context("bad content key")?;
     let lang = unit_lang(job.unit_id()).context("bad unit id")?;
     let mut tx = state.db.begin().await?;
-    sqlx::query(
-        "UPDATE reports SET resolved = 1 WHERE exercise_id IN (SELECT id FROM exercises WHERE lesson_key = ?)",
-    )
-    .bind(key)
-    .execute(&mut *tx)
-    .await?;
-    sqlx::query("UPDATE exercises SET deleted = 1 WHERE lesson_key = ?").bind(key).execute(&mut *tx).await?;
+    sqlx::query("UPDATE reports SET resolved = 1 WHERE exercise_id IN (SELECT id FROM exercises WHERE lesson_key = ?)")
+        .bind(key)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query("UPDATE exercises SET deleted = 1 WHERE lesson_key = ?")
+        .bind(key)
+        .execute(&mut *tx)
+        .await?;
     if let Job::Story { unit_id } = &job {
-        sqlx::query("DELETE FROM stories WHERE unit_id = ?").bind(unit_id).execute(&mut *tx).await?;
+        sqlx::query("DELETE FROM stories WHERE unit_id = ?")
+            .bind(unit_id)
+            .execute(&mut *tx)
+            .await?;
     }
-    sqlx::query("DELETE FROM lessons WHERE key = ?").bind(key).execute(&mut *tx).await?;
+    sqlx::query("DELETE FROM lessons WHERE key = ?")
+        .bind(key)
+        .execute(&mut *tx)
+        .await?;
     tx.commit().await?;
     request_generation(state, lang, job, user_id, true).await
 }
@@ -1107,9 +1244,16 @@ mod tests {
     #[test]
     fn job_keys_round_trip() {
         for job in [
-            Job::Lesson { unit_id: "es-a1-01".into(), index: 3 },
-            Job::UnitTest { unit_id: "fr-a2-04".into() },
-            Job::Story { unit_id: "es-b1-10".into() },
+            Job::Lesson {
+                unit_id: "es-a1-01".into(),
+                index: 3,
+            },
+            Job::UnitTest {
+                unit_id: "fr-a2-04".into(),
+            },
+            Job::Story {
+                unit_id: "es-b1-10".into(),
+            },
         ] {
             assert_eq!(Job::from_key(&job.key()), Some(job.clone()));
         }
@@ -1148,13 +1292,27 @@ mod tests {
 
     #[test]
     fn story_validation() {
-        let line = |t: &str| GenLine { speaker: "Ana".into(), text: t.into(), en: "x".into() };
-        let q = GenQuestion { question: "Who?".into(), options: vec!["A".into(), "B".into(), "C".into()], answer: "A".into() };
+        let line = |t: &str| GenLine {
+            speaker: "Ana".into(),
+            text: t.into(),
+            en: "x".into(),
+        };
+        let q = GenQuestion {
+            question: "Who?".into(),
+            options: vec!["A".into(), "B".into(), "C".into()],
+            answer: "A".into(),
+        };
         let mut story = GenStory {
             title: "Hola".into(),
             title_en: "Hello".into(),
             lines: (0..8).map(|_| line("¿Cómo estás?")).collect(),
-            questions: (0..4).map(|_| GenQuestion { question: q.question.clone(), options: q.options.clone(), answer: q.answer.clone() }).collect(),
+            questions: (0..4)
+                .map(|_| GenQuestion {
+                    question: q.question.clone(),
+                    options: q.options.clone(),
+                    answer: q.answer.clone(),
+                })
+                .collect(),
         };
         assert!(story_problems(&story).is_empty());
         story.lines[2] = line("I am fine and you are my friend");
@@ -1185,12 +1343,19 @@ mod tests {
     }
 
     fn word(id: &str) -> Word {
-        Word { id: id.into(), text: id.into(), en: id.into(), pos: String::new() }
+        Word {
+            id: id.into(),
+            text: id.into(),
+            en: id.into(),
+            pos: String::new(),
+        }
     }
 
     #[test]
     fn broken_exercises_are_dropped_not_fatal() {
-        let mut exercises: Vec<_> = (0..9).map(|_| mk(Kind::TranslateToTarget, &["Hola."], &["es.hola"])).collect();
+        let mut exercises: Vec<_> = (0..9)
+            .map(|_| mk(Kind::TranslateToTarget, &["Hola."], &["es.hola"]))
+            .collect();
         exercises.push(mk(Kind::MultipleChoice, &[], &["es.hola"]));
         let mut lesson = GenLesson { exercises };
         let (errors, dropped) = validate(&mut lesson, &[word("es.hola")], MIN_EXERCISES);
@@ -1201,7 +1366,9 @@ mod tests {
 
     #[test]
     fn too_few_or_missing_words_rejects_lesson() {
-        let mut lesson = GenLesson { exercises: vec![mk(Kind::TranslateToTarget, &["Hola."], &["es.hola"])] };
+        let mut lesson = GenLesson {
+            exercises: vec![mk(Kind::TranslateToTarget, &["Hola."], &["es.hola"])],
+        };
         let (errors, _) = validate(&mut lesson, &[word("es.hola"), word("es.adios")], MIN_EXERCISES);
         assert_eq!(errors.len(), 2, "{errors:?}");
     }

@@ -7,13 +7,18 @@ use std::path::{Path, PathBuf};
 
 /// Write `lingo-YYYY-MM-DD.db` into `dir` and prune old snapshots.
 pub async fn run_once(db: &SqlitePool, dir: &Path, keep_days: u32) -> anyhow::Result<PathBuf> {
-    tokio::fs::create_dir_all(dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    tokio::fs::create_dir_all(dir)
+        .await
+        .with_context(|| format!("creating {}", dir.display()))?;
     let today = Utc::now().date_naive();
     let file = dir.join(format!("lingo-{today}.db"));
     if tokio::fs::try_exists(&file).await.unwrap_or(false) {
         tokio::fs::remove_file(&file).await?;
     }
-    sqlx::query("VACUUM INTO ?").bind(file.to_string_lossy().to_string()).execute(db).await?;
+    sqlx::query("VACUUM INTO ?")
+        .bind(file.to_string_lossy().to_string())
+        .execute(db)
+        .await?;
 
     let cutoff = today - Duration::days(keep_days as i64);
     let mut entries = tokio::fs::read_dir(dir).await?;
@@ -21,10 +26,11 @@ pub async fn run_once(db: &SqlitePool, dir: &Path, keep_days: u32) -> anyhow::Re
         let name = entry.file_name().to_string_lossy().to_string();
         let date = name.strip_prefix("lingo-").and_then(|s| s.strip_suffix(".db"));
         if let Some(d) = date.and_then(|d| chrono::NaiveDate::parse_from_str(d, "%Y-%m-%d").ok())
-            && d < cutoff {
-                tokio::fs::remove_file(entry.path()).await?;
-                tracing::info!("removed old backup {name}");
-            }
+            && d < cutoff
+        {
+            tokio::fs::remove_file(entry.path()).await?;
+            tracing::info!("removed old backup {name}");
+        }
     }
     Ok(file)
 }

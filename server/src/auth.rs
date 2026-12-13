@@ -4,9 +4,9 @@ use crate::state::AppState;
 use argon2::password_hash::SaltString;
 use argon2::password_hash::rand_core::OsRng;
 use argon2::{Argon2, PasswordHash, PasswordHasher, PasswordVerifier};
+use axum::Json;
 use axum::extract::{FromRequestParts, State};
 use axum::http::request::Parts;
-use axum::Json;
 use lingo_core::api::{AuthResp, LoginReq, MIN_PASSWORD_LEN, Ok as OkResp, RegisterReq, UserInfo};
 use rand::Rng;
 use sha2::{Digest, Sha256};
@@ -77,7 +77,14 @@ async fn create_session(state: &AppState, user: AuthUser) -> AppResult<AuthResp>
         .bind(now_ms() + SESSION_DAYS * DAY_MS)
         .execute(&state.db)
         .await?;
-    Ok(AuthResp { token, user: UserInfo { id: user.id, email: user.email, is_admin: user.is_admin } })
+    Ok(AuthResp {
+        token,
+        user: UserInfo {
+            id: user.id,
+            email: user.email,
+            is_admin: user.is_admin,
+        },
+    })
 }
 
 pub async fn register(State(state): State<AppState>, Json(req): Json<RegisterReq>) -> AppResult<Json<AuthResp>> {
@@ -86,19 +93,24 @@ pub async fn register(State(state): State<AppState>, Json(req): Json<RegisterReq
     let pw_hash = hash_password(&req.password)?;
 
     let mut tx = state.db.begin().await?;
-    let user_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users").fetch_one(&mut *tx).await?;
+    let user_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users")
+        .fetch_one(&mut *tx)
+        .await?;
     let is_admin = user_count == 0;
-    let invite = req.invite.as_deref().map(|c| c.trim().to_uppercase()).filter(|c| !c.is_empty());
+    let invite = req
+        .invite
+        .as_deref()
+        .map(|c| c.trim().to_uppercase())
+        .filter(|c| !c.is_empty());
     if !is_admin {
         let Some(code) = &invite else {
             return Err(AppError::bad_request("An invite code is required."));
         };
-        let valid: Option<i64> = sqlx::query_scalar(
-            "SELECT 1 FROM invites WHERE code = ? AND revoked = 0 AND used_by IS NULL",
-        )
-        .bind(code)
-        .fetch_optional(&mut *tx)
-        .await?;
+        let valid: Option<i64> =
+            sqlx::query_scalar("SELECT 1 FROM invites WHERE code = ? AND revoked = 0 AND used_by IS NULL")
+                .bind(code)
+                .fetch_optional(&mut *tx)
+                .await?;
         if valid.is_none() {
             return Err(AppError::bad_request("That invite code is invalid or already used."));
         }
@@ -110,17 +122,20 @@ pub async fn register(State(state): State<AppState>, Json(req): Json<RegisterReq
     if exists.is_some() {
         return Err(AppError::bad_request("An account with that email already exists."));
     }
-    let id: i64 = sqlx::query_scalar(
-        "INSERT INTO users (email, pw_hash, is_admin, created_at) VALUES (?, ?, ?, ?) RETURNING id",
-    )
-    .bind(&email)
-    .bind(&pw_hash)
-    .bind(is_admin)
-    .bind(now_ms())
-    .fetch_one(&mut *tx)
-    .await?;
+    let id: i64 =
+        sqlx::query_scalar("INSERT INTO users (email, pw_hash, is_admin, created_at) VALUES (?, ?, ?, ?) RETURNING id")
+            .bind(&email)
+            .bind(&pw_hash)
+            .bind(is_admin)
+            .bind(now_ms())
+            .fetch_one(&mut *tx)
+            .await?;
     if let (false, Some(code)) = (is_admin, &invite) {
-        sqlx::query("UPDATE invites SET used_by = ? WHERE code = ?").bind(id).bind(code).execute(&mut *tx).await?;
+        sqlx::query("UPDATE invites SET used_by = ? WHERE code = ?")
+            .bind(id)
+            .bind(code)
+            .execute(&mut *tx)
+            .await?;
     }
     tx.commit().await?;
     tracing::info!(email, is_admin, "registered");
@@ -129,11 +144,10 @@ pub async fn register(State(state): State<AppState>, Json(req): Json<RegisterReq
 
 pub async fn login(State(state): State<AppState>, Json(req): Json<LoginReq>) -> AppResult<Json<AuthResp>> {
     let email = req.email.trim().to_lowercase();
-    let row: Option<(i64, String, bool)> =
-        sqlx::query_as("SELECT id, pw_hash, is_admin FROM users WHERE email = ?")
-            .bind(&email)
-            .fetch_optional(&state.db)
-            .await?;
+    let row: Option<(i64, String, bool)> = sqlx::query_as("SELECT id, pw_hash, is_admin FROM users WHERE email = ?")
+        .bind(&email)
+        .fetch_optional(&state.db)
+        .await?;
     let Some((id, hash, is_admin)) = row else {
         // Spend comparable time so missing accounts aren't revealed by timing.
         let _ = verify_password(&req.password, &DUMMY_HASH);
@@ -146,12 +160,19 @@ pub async fn login(State(state): State<AppState>, Json(req): Json<LoginReq>) -> 
 }
 
 pub async fn logout(State(state): State<AppState>, parts: BearerToken) -> AppResult<Json<OkResp>> {
-    sqlx::query("DELETE FROM sessions WHERE token_hash = ?").bind(token_hash(&parts.0)).execute(&state.db).await?;
+    sqlx::query("DELETE FROM sessions WHERE token_hash = ?")
+        .bind(token_hash(&parts.0))
+        .execute(&state.db)
+        .await?;
     Ok(Json(OkResp { ok: true }))
 }
 
 pub async fn me(user: AuthUser) -> Json<UserInfo> {
-    Json(UserInfo { id: user.id, email: user.email, is_admin: user.is_admin })
+    Json(UserInfo {
+        id: user.id,
+        email: user.email,
+        is_admin: user.is_admin,
+    })
 }
 
 /// The raw bearer token.
@@ -187,7 +208,10 @@ impl FromRequestParts<AppState> for AuthUser {
             return Err(AppError::unauthorized());
         };
         if expires_at < now {
-            sqlx::query("DELETE FROM sessions WHERE token_hash = ?").bind(&hash).execute(&state.db).await?;
+            sqlx::query("DELETE FROM sessions WHERE token_hash = ?")
+                .bind(&hash)
+                .execute(&state.db)
+                .await?;
             return Err(AppError::unauthorized());
         }
         // Sliding expiry, refreshed at most once a day.
@@ -217,6 +241,12 @@ impl FromRequestParts<AppState> for AdminUser {
 pub fn new_invite_code() -> String {
     const ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     let mut rng = rand::rng();
-    let chars: Vec<char> = (0..12).map(|_| ALPHABET[rng.random_range(0..ALPHABET.len())] as char).collect();
-    chars.chunks(4).map(|c| c.iter().collect::<String>()).collect::<Vec<_>>().join("-")
+    let chars: Vec<char> = (0..12)
+        .map(|_| ALPHABET[rng.random_range(0..ALPHABET.len())] as char)
+        .collect();
+    chars
+        .chunks(4)
+        .map(|c| c.iter().collect::<String>())
+        .collect::<Vec<_>>()
+        .join("-")
 }

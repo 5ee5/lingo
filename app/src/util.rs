@@ -58,23 +58,13 @@ pub fn play_audio(url: &str) {
 /// Local date as `YYYY-MM-DD` for a Unix-ms timestamp.
 pub fn fmt_date(ms: i64) -> String {
     let d = js_sys::Date::new(&JsValue::from_f64(ms as f64));
-    format!(
-        "{:04}-{:02}-{:02}",
-        d.get_full_year(),
-        d.get_month() + 1,
-        d.get_date()
-    )
+    format!("{:04}-{:02}-{:02}", d.get_full_year(), d.get_month() + 1, d.get_date())
 }
 
 /// Local date and time as `YYYY-MM-DD HH:MM`.
 pub fn fmt_datetime(ms: i64) -> String {
     let d = js_sys::Date::new(&JsValue::from_f64(ms as f64));
-    format!(
-        "{} {:02}:{:02}",
-        fmt_date(ms),
-        d.get_hours(),
-        d.get_minutes()
-    )
+    format!("{} {:02}:{:02}", fmt_date(ms), d.get_hours(), d.get_minutes())
 }
 
 /// Short weekday name for an ISO date (`YYYY-MM-DD`).

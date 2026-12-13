@@ -7,15 +7,15 @@ mod store;
 mod sync;
 mod util;
 
+use icons::Logo;
 use leptos::prelude::*;
 use leptos_router::components::{A, Redirect, Route, Router, Routes};
 use leptos_router::hooks::use_location;
 use leptos_router::path;
-use icons::Logo;
 
 use pages::{
-    admin::AdminPage, auth::AuthPage, home::HomePage, lesson::LessonRoute, lesson::PracticeRoute,
-    lesson::SkipRoute, profile::ProfilePage, story::StoryRoute,
+    admin::AdminPage, auth::AuthPage, home::HomePage, lesson::LessonRoute, lesson::PracticeRoute, lesson::SkipRoute,
+    profile::ProfilePage, story::StoryRoute,
 };
 
 fn main() {
@@ -75,7 +75,9 @@ fn TopBar() -> impl IntoView {
     let location = use_location();
     let visible = move || {
         let path = location.pathname.get();
-        let playing = ["/lesson/", "/practice", "/skip/", "/story/"].iter().any(|p| path.starts_with(p));
+        let playing = ["/lesson/", "/practice", "/skip/", "/story/"]
+            .iter()
+            .any(|p| path.starts_with(p));
         auth.with(Option::is_some) && !playing
     };
     let is_admin = move || auth.with(|u| u.as_ref().is_some_and(|u| u.is_admin));

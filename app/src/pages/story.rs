@@ -59,7 +59,12 @@ fn StoryPage(unit_id: String) -> impl IntoView {
     }
 }
 
-async fn load_story(unit_id: &str, retry: bool, alive: &AtomicBool, load: RwSignal<Load<ReadyStory>>) -> Load<ReadyStory> {
+async fn load_story(
+    unit_id: &str,
+    retry: bool,
+    alive: &AtomicBool,
+    load: RwSignal<Load<ReadyStory>>,
+) -> Load<ReadyStory> {
     let course = match api::get::<Course>(&course_path()).await {
         Ok(c) => c,
         Err(e) => return Load::Error(e),
@@ -204,8 +209,14 @@ fn StoryPlayer(story: Story, before: Progress) -> impl IntoView {
     };
 
     let line_view = move |i: usize| {
-        let (speaker, text, en, audio) =
-            lines.with_value(|l| (l[i].speaker.clone(), l[i].text.clone(), l[i].en.clone(), l[i].audio.clone()));
+        let (speaker, text, en, audio) = lines.with_value(|l| {
+            (
+                l[i].speaker.clone(),
+                l[i].text.clone(),
+                l[i].en.clone(),
+                l[i].audio.clone(),
+            )
+        });
         let narration = speaker.is_empty();
         view! {
             <li class="story-line" class:narration=narration>

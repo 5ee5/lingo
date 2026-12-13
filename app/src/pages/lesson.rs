@@ -12,8 +12,7 @@ use leptos_router::components::A;
 use leptos_router::hooks::{use_navigate, use_params_map};
 use lingo_core::Lang;
 use lingo_core::api::{
-    DisputeReq, DisputeResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp,
-    skip_test_passed,
+    DisputeReq, DisputeResp, LessonResp, ReportReason, ReportReq, SKIP_PASS_PERCENT, SkipTestResp, skip_test_passed,
 };
 use lingo_core::events::{EventKind, SkippedUnit, WordResult};
 use lingo_core::exercise::{Exercise, Kind, Lesson, Pair};
@@ -93,9 +92,16 @@ impl Target {
 /// How a loaded session is scored and saved.
 #[derive(Clone)]
 enum Mode {
-    Lesson { unit_id: String, index: u32, repeat: bool },
+    Lesson {
+        unit_id: String,
+        index: u32,
+        repeat: bool,
+    },
     Practice,
-    SkipTest { units: Vec<SkippedUnit>, words: Vec<String> },
+    SkipTest {
+        units: Vec<SkippedUnit>,
+        words: Vec<String>,
+    },
 }
 
 /// Everything needed to play.
@@ -211,8 +217,16 @@ async fn load_target(target: &Target, retry: bool, alive: &AtomicBool, load: RwS
                     }
                     Ok(LessonResp::Ready { lesson }) => {
                         let repeat = state == LessonState::Completed;
-                        let mode = Mode::Lesson { unit_id: unit_id.clone(), index: *index, repeat };
-                        return Load::Ready(Box::new(Ready { exercises: lesson.exercises, mode, before }));
+                        let mode = Mode::Lesson {
+                            unit_id: unit_id.clone(),
+                            index: *index,
+                            repeat,
+                        };
+                        return Load::Ready(Box::new(Ready {
+                            exercises: lesson.exercises,
+                            mode,
+                            before,
+                        }));
                     }
                     Ok(LessonResp::Generating) => {
                         if !wait(alive, load, LESSON_WAIT.into()).await {
@@ -228,7 +242,11 @@ async fn load_target(target: &Target, retry: bool, alive: &AtomicBool, load: RwS
         Target::Practice => {
             let path = format!("/api/practice/{}", store::course_lang().code());
             match api::get::<Lesson>(&path).await {
-                Ok(lesson) => Load::Ready(Box::new(Ready { exercises: lesson.exercises, mode: Mode::Practice, before })),
+                Ok(lesson) => Load::Ready(Box::new(Ready {
+                    exercises: lesson.exercises,
+                    mode: Mode::Practice,
+                    before,
+                })),
                 Err(e) => Load::Locked(e),
             }
         }
@@ -240,8 +258,15 @@ async fn load_target(target: &Target, retry: bool, alive: &AtomicBool, load: RwS
             loop {
                 match api::get::<SkipTestResp>(&path).await {
                     Ok(SkipTestResp::Ready { test }) => {
-                        let mode = Mode::SkipTest { units: test.units, words: test.words };
-                        return Load::Ready(Box::new(Ready { exercises: test.exercises, mode, before }));
+                        let mode = Mode::SkipTest {
+                            units: test.units,
+                            words: test.words,
+                        };
+                        return Load::Ready(Box::new(Ready {
+                            exercises: test.exercises,
+                            mode,
+                            before,
+                        }));
                     }
                     Ok(SkipTestResp::Generating { ready, total }) => {
                         let detail = format!(
@@ -347,7 +372,11 @@ struct Outcome {
 
 #[component]
 fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
-    let Ready { exercises, mode, before } = ready;
+    let Ready {
+        exercises,
+        mode,
+        before,
+    } = ready;
     let n = exercises.len();
     let is_test = matches!(mode, Mode::SkipTest { .. });
     let noun = match mode {
@@ -417,12 +446,32 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
                     max_combo: s.max_combo,
                     words: s.words,
                 };
-                (Some(kind), Outcome { xp: lesson_xp(s.max_combo, repeat), correct, total, note })
+                (
+                    Some(kind),
+                    Outcome {
+                        xp: lesson_xp(s.max_combo, repeat),
+                        correct,
+                        total,
+                        note,
+                    },
+                )
             }
             Mode::Practice => {
                 let note = "The words you missed will come back sooner.".to_string();
-                let kind = EventKind::PracticeCompleted { correct, total, words: s.words };
-                (Some(kind), Outcome { xp: XP_PRACTICE, correct, total, note })
+                let kind = EventKind::PracticeCompleted {
+                    correct,
+                    total,
+                    words: s.words,
+                };
+                (
+                    Some(kind),
+                    Outcome {
+                        xp: XP_PRACTICE,
+                        correct,
+                        total,
+                        note,
+                    },
+                )
             }
             Mode::SkipTest { units, words } => {
                 let passed = skip_test_passed(correct, total);
@@ -431,8 +480,21 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
                     "{skipped} {} marked as done. Their words will come up in review.",
                     if skipped == 1 { "unit is" } else { "units are" }
                 );
-                let kind = passed.then_some(EventKind::SkipTestPassed { units, correct, total, words });
-                (kind, Outcome { xp: XP_SKIP_TEST, correct, total, note })
+                let kind = passed.then_some(EventKind::SkipTestPassed {
+                    units,
+                    correct,
+                    total,
+                    words,
+                });
+                (
+                    kind,
+                    Outcome {
+                        xp: XP_SKIP_TEST,
+                        correct,
+                        total,
+                        note,
+                    },
+                )
             }
         };
         outcome.set_value(out);
@@ -475,8 +537,7 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
         view! { <ExerciseView ex retry on_result on_continue/> }
     };
 
-    move || {
-        match stage.get() {
+    move || match stage.get() {
         Stage::Playing => {
             let quit = quit.clone();
             view! {
@@ -534,7 +595,6 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
             .into_any()
         }
     }
-    }
 }
 
 /// The score, circled in red pen.
@@ -550,7 +610,12 @@ pub fn Grade(correct: u32, total: u32) -> impl IntoView {
 
 #[component]
 fn EndScreen(title: &'static str, outcome: Outcome, before: Progress, after: Option<Progress>) -> impl IntoView {
-    let Outcome { xp, correct, total, note } = outcome;
+    let Outcome {
+        xp,
+        correct,
+        total,
+        note,
+    } = outcome;
     view! {
         <div class="end-screen">
             <h1>{title}</h1>
@@ -595,8 +660,9 @@ pub fn EndStats(before: Progress, after: Option<Progress>) -> impl IntoView {
             </div>
         }
     });
-    let waiting = (sync::pending() > 0)
-        .then(|| view! { <p class="end-sub sync-note">"Saved on this device. It will sync when you're back online."</p> });
+    let waiting = (sync::pending() > 0).then(
+        || view! { <p class="end-sub sync-note">"Saved on this device. It will sync when you're back online."</p> },
+    );
     view! { <div class="end-stats">{stats}{waiting}</div> }
 }
 
@@ -605,10 +671,17 @@ pub fn EndStats(before: Progress, after: Option<Progress>) -> impl IntoView {
 
 #[derive(Clone, PartialEq)]
 enum Feedback {
-    Correct { note: Option<String> },
+    Correct {
+        note: Option<String>,
+    },
     /// `given` is the learner's answer, shown struck through next to the right one.
-    Wrong { expected: String, given: Option<String> },
-    Matched { clean: bool },
+    Wrong {
+        expected: String,
+        given: Option<String>,
+    },
+    Matched {
+        clean: bool,
+    },
 }
 
 #[derive(Clone, PartialEq)]
@@ -643,10 +716,7 @@ fn prompt_in_target(kind: Kind) -> bool {
 
 /// Kinds whose audio speaks the expected answer: it's offered only after checking.
 fn audio_reveals_answer(kind: Kind) -> bool {
-    matches!(
-        kind,
-        Kind::TranslateToTarget | Kind::WordBankToTarget | Kind::FillBlank
-    )
+    matches!(kind, Kind::TranslateToTarget | Kind::WordBankToTarget | Kind::FillBlank)
 }
 
 /// Lowercase letters and digits only, for loose text comparison.
@@ -709,10 +779,7 @@ pub fn ExerciseView(
     let ex = StoredValue::new(ex);
 
     if let Some(audio) = ex.with_value(|e| e.audio.clone())
-        && matches!(
-            kind,
-            Kind::ListenType | Kind::ListenRepeat | Kind::TranslateToEnglish
-        )
+        && matches!(kind, Kind::ListenType | Kind::ListenRepeat | Kind::TranslateToEnglish)
     {
         util::play_audio(&util::audio_url(&audio));
     }
@@ -804,10 +871,7 @@ pub fn ExerciseView(
     on_cleanup(move || handle.remove());
 
     let on_matched = Callback::new(move |clean: bool| {
-        if feedback
-            .try_set(Some(Feedback::Matched { clean }))
-            .is_none()
-        {
+        if feedback.try_set(Some(Feedback::Matched { clean })).is_none() {
             on_result.run(clean);
         }
     });
@@ -817,17 +881,10 @@ pub fn ExerciseView(
         let exercise_id = ex.with_value(|e| e.id.clone());
         dispute.set(Dispute::Pending);
         spawn_local(async move {
-            let req = DisputeReq {
-                exercise_id,
-                answer,
-            };
+            let req = DisputeReq { exercise_id, answer };
             match api::post::<_, DisputeResp>("/api/dispute", &req).await {
                 Ok(resp) => {
-                    if resp.accepted
-                        && feedback
-                            .try_set(Some(Feedback::Correct { note: None }))
-                            .is_none()
-                    {
+                    if resp.accepted && feedback.try_set(Some(Feedback::Correct { note: None })).is_none() {
                         on_result.run(true);
                     }
                     dispute.set(Dispute::Done {
@@ -841,27 +898,17 @@ pub fn ExerciseView(
     };
 
     // --- Prompt area
-    let (prompt, audio, audio_text) =
-        ex.with_value(|e| (e.prompt.clone(), e.audio.clone(), e.audio_text.clone()));
+    let (prompt, audio, audio_text) = ex.with_value(|e| (e.prompt.clone(), e.audio.clone(), e.audio_text.clone()));
     let hide_prompt = match kind {
         // Don't give the answer away when the prompt is the sentence itself.
-        Kind::ListenType => {
-            ex.with_value(|e| prompt.trim().is_empty() || check(&prompt, &e.answers).is_correct())
-        }
+        Kind::ListenType => ex.with_value(|e| prompt.trim().is_empty() || check(&prompt, &e.answers).is_correct()),
         Kind::ListenRepeat => {
-            audio_text
-                .as_deref()
-                .is_some_and(|t| t.trim() == prompt.trim())
-                || prompt.trim().is_empty()
+            audio_text.as_deref().is_some_and(|t| t.trim() == prompt.trim()) || prompt.trim().is_empty()
         }
         _ => prompt.trim().is_empty(),
     } || loose(&prompt) == loose(&instruction(kind, lang));
     let target_lang = lang.code();
-    let prompt_lang = if prompt_in_target(kind) {
-        target_lang
-    } else {
-        "en"
-    };
+    let prompt_lang = if prompt_in_target(kind) { target_lang } else { "en" };
     let prompt_view = (!hide_prompt).then(|| {
         if kind == Kind::FillBlank {
             view! { <p class="prompt" lang=prompt_lang>{render_blanks(&prompt)}</p> }.into_any()
@@ -878,11 +925,7 @@ pub fn ExerciseView(
     let audio_view = match audio.clone().filter(|_| !audio_reveals_answer(kind)) {
         Some(id) => {
             let url = util::audio_url(&id);
-            let class = if big_audio {
-                "speaker speaker-big"
-            } else {
-                "speaker"
-            };
+            let class = if big_audio { "speaker speaker-big" } else { "speaker" };
             Some(view! {
                 <button class=class type="button" aria-label="Play audio" on:click=move |_| util::play_audio(&url)>
                     <Speaker/>
@@ -1262,10 +1305,7 @@ fn MatchPairs(pairs: Vec<Pair>, on_done: Callback<bool>, lang: &'static str) -> 
     let mistakes = RwSignal::new(0u32);
 
     if n == 0 {
-        set_timeout(
-            move || on_done.run(true),
-            std::time::Duration::from_millis(0),
-        );
+        set_timeout(move || on_done.run(true), std::time::Duration::from_millis(0));
     }
 
     let try_match = move || {
@@ -1303,11 +1343,20 @@ fn MatchPairs(pairs: Vec<Pair>, on_done: Callback<bool>, lang: &'static str) -> 
         (0..n)
             .map(|slot| {
                 let text = pairs.with_value(|p| {
-                    let pair = &p[if is_left { left.with_value(|v| v[slot]) } else { right.with_value(|v| v[slot]) }];
+                    let pair = &p[if is_left {
+                        left.with_value(|v| v[slot])
+                    } else {
+                        right.with_value(|v| v[slot])
+                    }];
                     if is_left { pair.target.clone() } else { pair.en.clone() }
                 });
-                let (sel, done) = if is_left { (sel_left, done_left) } else { (sel_right, done_right) };
-                let is_wrong = move || wrong.with(|w| w.is_some_and(|(l, r)| if is_left { l == slot } else { r == slot }));
+                let (sel, done) = if is_left {
+                    (sel_left, done_left)
+                } else {
+                    (sel_right, done_right)
+                };
+                let is_wrong =
+                    move || wrong.with(|w| w.is_some_and(|(l, r)| if is_left { l == slot } else { r == slot }));
                 view! {
                     <button
                         class="pair"
@@ -1422,9 +1471,7 @@ fn ListenRepeat() -> impl IntoView {
     }
 }
 
-async fn start_recording(
-    on_url: impl Fn(String) + 'static,
-) -> Result<web_sys::MediaRecorder, String> {
+async fn start_recording(on_url: impl Fn(String) + 'static) -> Result<web_sys::MediaRecorder, String> {
     use std::cell::RefCell;
     use std::rc::Rc;
     use wasm_bindgen::prelude::*;
@@ -1437,9 +1484,7 @@ async fn start_recording(
         .map_err(|_| "Recording isn't supported in this browser.".to_string())?;
     let constraints = web_sys::MediaStreamConstraints::new();
     constraints.set_audio(&JsValue::TRUE);
-    let promise = devices
-        .get_user_media_with_constraints(&constraints)
-        .map_err(no_mic)?;
+    let promise = devices.get_user_media_with_constraints(&constraints).map_err(no_mic)?;
     let stream: web_sys::MediaStream = wasm_bindgen_futures::JsFuture::from(promise)
         .await
         .map_err(no_mic)?
@@ -1482,9 +1527,7 @@ async fn start_recording(
     // The recorder owns these callbacks for the rest of the page's life.
     on_data.forget();
     on_stop.forget();
-    recorder
-        .start()
-        .map_err(|_| "Couldn't start recording.".to_string())?;
+    recorder.start().map_err(|_| "Couldn't start recording.".to_string())?;
     Ok(recorder)
 }
 

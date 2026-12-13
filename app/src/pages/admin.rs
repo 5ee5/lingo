@@ -2,9 +2,7 @@
 
 use leptos::prelude::*;
 use leptos::task::spawn_local;
-use lingo_core::api::{
-    AdminUser, CostReport, CostRow, Invite, MIN_PASSWORD_LEN, PasswordReq, ReportItem,
-};
+use lingo_core::api::{AdminUser, CostReport, CostRow, Invite, MIN_PASSWORD_LEN, PasswordReq, ReportItem};
 use lingo_core::exercise::{Exercise, Kind};
 
 use super::home::Loading;
@@ -116,9 +114,7 @@ fn Invites() -> impl IntoView {
     let rows = move || match list.get() {
         None => view! { <Loading/> }.into_any(),
         Some(Err(e)) => load_error(e, move || list.refetch()),
-        Some(Ok(invites)) if invites.is_empty() => {
-            view! { <p class="muted">"No invites yet."</p> }.into_any()
-        }
+        Some(Ok(invites)) if invites.is_empty() => view! { <p class="muted">"No invites yet."</p> }.into_any(),
         Some(Ok(invites)) => {
             let rows = invites
                 .into_iter()
@@ -193,16 +189,12 @@ fn Invites() -> impl IntoView {
 
 #[component]
 fn Users() -> impl IntoView {
-    let list =
-        LocalResource::new(|| async { api::get::<Vec<AdminUser>>("/api/admin/users").await });
+    let list = LocalResource::new(|| async { api::get::<Vec<AdminUser>>("/api/admin/users").await });
     move || match list.get() {
         None => view! { <Loading/> }.into_any(),
         Some(Err(e)) => load_error(e, move || list.refetch()),
         Some(Ok(users)) => {
-            let rows = users
-                .into_iter()
-                .map(|u| view! { <UserRow user=u/> })
-                .collect_view();
+            let rows = users.into_iter().map(|u| view! { <UserRow user=u/> }).collect_view();
             view! {
                 <section class="card">
                     <h2 class="card-title">"Users"</h2>
@@ -232,9 +224,7 @@ fn UserRow(user: AdminUser) -> impl IntoView {
         ev.prevent_default();
         let pw = password.get_untracked();
         if pw.chars().count() < MIN_PASSWORD_LEN {
-            status.set(Some(Err(format!(
-                "At least {MIN_PASSWORD_LEN} characters."
-            ))));
+            status.set(Some(Err(format!("At least {MIN_PASSWORD_LEN} characters."))));
             return;
         }
         busy.set(true);
@@ -299,8 +289,7 @@ fn UserRow(user: AdminUser) -> impl IntoView {
 #[component]
 fn Costs() -> impl IntoView {
     let report = LocalResource::new(|| async { api::get::<CostReport>("/api/admin/costs").await });
-    move || {
-        match report.get() {
+    move || match report.get() {
         None => view! { <Loading/> }.into_any(),
         Some(Err(e)) => load_error(e, move || report.refetch()),
         Some(Ok(r)) => view! {
@@ -313,7 +302,6 @@ fn Costs() -> impl IntoView {
             <CostTable title="By purpose" key_label="Purpose" rows=r.by_purpose/>
         }
         .into_any(),
-    }
     }
 }
 
@@ -366,8 +354,7 @@ fn CostTable(title: &'static str, key_label: &'static str, rows: Vec<CostRow>) -
 
 #[component]
 fn Reports() -> impl IntoView {
-    let list =
-        LocalResource::new(|| async { api::get::<Vec<ReportItem>>("/api/admin/reports").await });
+    let list = LocalResource::new(|| async { api::get::<Vec<ReportItem>>("/api/admin/reports").await });
     let refresh = Callback::new(move |_: ()| list.refetch());
     move || match list.get() {
         None => view! { <Loading/> }.into_any(),
@@ -400,9 +387,8 @@ fn kind_label(kind: Kind) -> &'static str {
 
 #[component]
 fn ExerciseSummary(ex: Exercise) -> impl IntoView {
-    let row = |label: &'static str, value: String| {
-        (!value.is_empty()).then(|| view! { <dt>{label}</dt><dd>{value}</dd> })
-    };
+    let row =
+        |label: &'static str, value: String| (!value.is_empty()).then(|| view! { <dt>{label}</dt><dd>{value}</dd> });
     let pairs = ex
         .pairs
         .iter()
@@ -446,25 +432,24 @@ fn ReportCard(item: ReportItem, refresh: Callback<()>) -> impl IntoView {
     let busy = RwSignal::new(false);
     let ex_path = format!("/api/admin/exercises/{}", api::seg(&exercise_id));
 
-    let run = move |done: &'static str,
-                    fut: std::pin::Pin<Box<dyn Future<Output = api::ApiResult<()>>>>,
-                    reload: bool| {
-        busy.set(true);
-        status.set(None);
-        spawn_local(async move {
-            let r = fut.await;
-            busy.set(false);
-            match r {
-                Ok(()) => {
-                    status.set(Some(Ok(done.to_string())));
-                    if reload {
-                        refresh.run(());
+    let run =
+        move |done: &'static str, fut: std::pin::Pin<Box<dyn Future<Output = api::ApiResult<()>>>>, reload: bool| {
+            busy.set(true);
+            status.set(None);
+            spawn_local(async move {
+                let r = fut.await;
+                busy.set(false);
+                match r {
+                    Ok(()) => {
+                        status.set(Some(Ok(done.to_string())));
+                        if reload {
+                            refresh.run(());
+                        }
                     }
+                    Err(e) => status.set(Some(Err(e))),
                 }
-                Err(e) => status.set(Some(Err(e))),
-            }
-        });
-    };
+            });
+        };
 
     let save = {
         let ex_path = ex_path.clone();
@@ -474,11 +459,7 @@ fn ReportCard(item: ReportItem, refresh: Callback<()>) -> impl IntoView {
                 Ok(ex) => {
                     shown.set(ex.clone());
                     let path = ex_path.clone();
-                    run(
-                        "Saved.",
-                        Box::pin(async move { api::put_ok(&path, &ex).await }),
-                        false,
-                    );
+                    run("Saved.", Box::pin(async move { api::put_ok(&path, &ex).await }), false);
                 }
                 Err(e) => status.set(Some(Err(format!("Invalid exercise JSON: {e}")))),
             }
@@ -489,11 +470,7 @@ fn ReportCard(item: ReportItem, refresh: Callback<()>) -> impl IntoView {
         move |_| {
             if util::confirm("Delete this exercise for everyone?") {
                 let path = ex_path.clone();
-                run(
-                    "Deleted.",
-                    Box::pin(async move { api::delete_ok(&path).await }),
-                    true,
-                );
+                run("Deleted.", Box::pin(async move { api::delete_ok(&path).await }), true);
             }
         }
     };

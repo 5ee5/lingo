@@ -25,7 +25,10 @@ pub async fn load_events(db: &SqlitePool, user_id: i64) -> sqlx::Result<Vec<Even
         .bind(user_id)
         .fetch_all(db)
         .await?;
-    Ok(rows.into_iter().filter_map(|(d,)| serde_json::from_str(&d).ok()).collect())
+    Ok(rows
+        .into_iter()
+        .filter_map(|(d,)| serde_json::from_str(&d).ok())
+        .collect())
 }
 
 fn parse_lang(lang: &str) -> AppResult<Lang> {
@@ -43,14 +46,22 @@ pub async fn list_courses(State(state): State<AppState>, _user: AuthUser) -> Jso
         .map(|c| {
             let mut levels: Vec<_> = c.units.iter().map(|u| u.level).collect();
             levels.dedup();
-            lingo_core::api::CourseInfo { lang: c.lang, units: c.units.len() as u32, levels }
+            lingo_core::api::CourseInfo {
+                lang: c.lang,
+                units: c.units.len() as u32,
+                levels,
+            }
         })
         .collect();
     list.sort_by_key(|c| c.lang);
     Json(list)
 }
 
-pub async fn get_course(State(state): State<AppState>, _user: AuthUser, Path(lang): Path<String>) -> AppResult<Json<Course>> {
+pub async fn get_course(
+    State(state): State<AppState>,
+    _user: AuthUser,
+    Path(lang): Path<String>,
+) -> AppResult<Json<Course>> {
     let lang = parse_lang(&lang)?;
     Ok(Json(course(&state, lang)?.clone()))
 }
@@ -67,7 +78,11 @@ pub async fn get_progress(
     Query(q): Query<TzQuery>,
 ) -> AppResult<Json<progress::Progress>> {
     let events = load_events(&state.db, user.id).await?;
-    Ok(Json(progress::compute(&events, now_ms(), q.tz.clamp(-14 * 60, 14 * 60))))
+    Ok(Json(progress::compute(
+        &events,
+        now_ms(),
+        q.tz.clamp(-14 * 60, 14 * 60),
+    )))
 }
 
 pub async fn get_events(State(state): State<AppState>, user: AuthUser) -> AppResult<Json<Vec<Event>>> {
@@ -92,7 +107,10 @@ pub async fn get_sync(
             .fetch_all(&state.db)
             .await?;
     let cursor = rows.iter().map(|(_, r)| *r).max().unwrap_or(q.since);
-    let events = rows.into_iter().filter_map(|(d, _)| serde_json::from_str(&d).ok()).collect();
+    let events = rows
+        .into_iter()
+        .filter_map(|(d, _)| serde_json::from_str(&d).ok())
+        .collect();
     Ok(Json(lingo_core::api::SyncResp { events, cursor }))
 }
 
@@ -115,14 +133,15 @@ pub async fn post_events(
         if ev.at > now + 10 * 60_000 {
             return Err(AppError::bad_request("Event time is in the future."));
         }
-        let res = sqlx::query("INSERT OR IGNORE INTO events (user_id, id, at, data, received_at) VALUES (?, ?, ?, ?, ?)")
-            .bind(user.id)
-            .bind(&ev.id)
-            .bind(ev.at)
-            .bind(serde_json::to_string(ev).unwrap_or_default())
-            .bind(now)
-            .execute(&mut *tx)
-            .await?;
+        let res =
+            sqlx::query("INSERT OR IGNORE INTO events (user_id, id, at, data, received_at) VALUES (?, ?, ?, ?, ?)")
+                .bind(user.id)
+                .bind(&ev.id)
+                .bind(ev.at)
+                .bind(serde_json::to_string(ev).unwrap_or_default())
+                .bind(now)
+                .execute(&mut *tx)
+                .await?;
         accepted += res.rows_affected() as u32;
     }
     tx.commit().await?;
@@ -157,7 +176,12 @@ pub async fn get_lesson(
         .map(|(unit_id, index)| Job::Lesson { unit_id, index })
         .collect();
     if index + 2 >= unit.lesson_count() {
-        ahead.insert(0, Job::Story { unit_id: unit_id.clone() });
+        ahead.insert(
+            0,
+            Job::Story {
+                unit_id: unit_id.clone(),
+            },
+        );
     }
     for job in ahead {
         if let Err(e) = content::request_generation(&state, lang, job.clone(), Some(user.id), false).await {
@@ -166,17 +190,28 @@ pub async fn get_lesson(
     }
 
     let resp = match content::lesson_content(&state, &key).await? {
-        LessonStatus::Ready(shared) => {
-            LessonResp::Ready { lesson: content::assemble(&state, user.id, lang, unit, index, shared).await? }
-        }
+        LessonStatus::Ready(shared) => LessonResp::Ready {
+            lesson: content::assemble(&state, user.id, lang, unit, index, shared).await?,
+        },
         LessonStatus::Generating => LessonResp::Generating,
         LessonStatus::Failed(error) if !q.retry => LessonResp::Failed { error },
         LessonStatus::Failed(_) | LessonStatus::Missing => {
             if state.llm.is_none() {
-                return Ok(Json(LessonResp::Failed { error: "The server has no Claude API key configured.".into() }));
+                return Ok(Json(LessonResp::Failed {
+                    error: "The server has no Claude API key configured.".into(),
+                }));
             }
-            content::request_generation(&state, lang, Job::Lesson { unit_id: unit_id.clone(), index }, Some(user.id), true)
-                .await?;
+            content::request_generation(
+                &state,
+                lang,
+                Job::Lesson {
+                    unit_id: unit_id.clone(),
+                    index,
+                },
+                Some(user.id),
+                true,
+            )
+            .await?;
             LessonResp::Generating
         }
     };
@@ -207,7 +242,11 @@ pub async fn get_skip_test(
 ) -> AppResult<Json<SkipTestResp>> {
     let lang = content::unit_lang(&target_unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
     let course = course(&state, lang)?;
-    let target = course.units.iter().position(|u| u.id == target_unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
+    let target = course
+        .units
+        .iter()
+        .position(|u| u.id == target_unit_id)
+        .ok_or_else(|| AppError::not_found("Unit"))?;
     let events = load_events(&state.db, user.id).await?;
     let progress = progress::compute(&events, now_ms(), 0);
     let current_unit = course
@@ -227,16 +266,24 @@ pub async fn get_skip_test(
         PoolStatus::Ready(pools) => {
             let exercises = content::sample_skip_test(pools);
             if exercises.is_empty() {
-                SkipTestResp::Failed { error: "No questions are available for these units.".into() }
+                SkipTestResp::Failed {
+                    error: "No questions are available for these units.".into(),
+                }
             } else {
                 SkipTestResp::Ready {
                     test: SkipTest {
                         target_unit_id,
                         units: units
                             .iter()
-                            .map(|u| SkippedUnit { unit_id: u.id.clone(), lessons: u.lesson_count() })
+                            .map(|u| SkippedUnit {
+                                unit_id: u.id.clone(),
+                                lessons: u.lesson_count(),
+                            })
                             .collect(),
-                        words: units.iter().flat_map(|u| u.words.iter().map(|w| w.id.clone())).collect(),
+                        words: units
+                            .iter()
+                            .flat_map(|u| u.words.iter().map(|w| w.id.clone()))
+                            .collect(),
                         exercises,
                     },
                 }
@@ -253,8 +300,12 @@ pub async fn get_story(
     Query(q): Query<RetryQuery>,
 ) -> AppResult<Json<StoryResp>> {
     let lang = content::unit_lang(&unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
-    course(&state, lang)?.unit(&unit_id).ok_or_else(|| AppError::not_found("Unit"))?;
-    let job = Job::Story { unit_id: unit_id.clone() };
+    course(&state, lang)?
+        .unit(&unit_id)
+        .ok_or_else(|| AppError::not_found("Unit"))?;
+    let job = Job::Story {
+        unit_id: unit_id.clone(),
+    };
     let status = match content::lesson_content(&state, &job.key()).await? {
         LessonStatus::Ready(_) => match content::story_content(&state, user.id, &unit_id).await? {
             Some(story) => return Ok(Json(StoryResp::Ready { story })),
@@ -267,7 +318,9 @@ pub async fn get_story(
         LessonStatus::Failed(error) if !q.retry => StoryResp::Failed { error },
         LessonStatus::Failed(_) | LessonStatus::Missing => {
             if state.llm.is_none() {
-                return Ok(Json(StoryResp::Failed { error: "The server has no Claude API key configured.".into() }));
+                return Ok(Json(StoryResp::Failed {
+                    error: "The server has no Claude API key configured.".into(),
+                }));
             }
             content::request_generation(&state, lang, job, Some(user.id), true).await?;
             StoryResp::Generating
@@ -319,9 +372,13 @@ pub async fn dispute(
         return Err(AppError::bad_request("This exercise can't be disputed."));
     }
     if matching::check(answer, &ex.answers).is_correct() {
-        return Ok(Json(DisputeResp { accepted: true, explanation: "That answer is already accepted.".into() }));
+        return Ok(Json(DisputeResp {
+            accepted: true,
+            explanation: "That answer is already accepted.".into(),
+        }));
     }
-    let llm = llm::require(&state.llm).map_err(|e| AppError::new(axum::http::StatusCode::SERVICE_UNAVAILABLE, e.to_string()))?;
+    let llm = llm::require(&state.llm)
+        .map_err(|e| AppError::new(axum::http::StatusCode::SERVICE_UNAVAILABLE, e.to_string()))?;
     let lang = ex.lang;
     let system = format!(
         "You are a fair and careful teacher of {} ({}) checking a learner's answer in a language-learning app. \
@@ -356,7 +413,10 @@ pub async fn dispute(
         .await
         .map_err(|e| {
             tracing::error!("dispute failed: {e:#}");
-            AppError::new(axum::http::StatusCode::BAD_GATEWAY, "Couldn't check your answer right now. Please try again.")
+            AppError::new(
+                axum::http::StatusCode::BAD_GATEWAY,
+                "Couldn't check your answer right now. Please try again.",
+            )
         })?;
     if verdict.correct {
         // Store with the punctuation/capitalisation of the canonical answer's style left to the learner's input.
@@ -366,7 +426,10 @@ pub async fn dispute(
         }
         tracing::info!(exercise = ex.id, answer, "dispute accepted");
     }
-    Ok(Json(DisputeResp { accepted: verdict.correct, explanation: verdict.explanation }))
+    Ok(Json(DisputeResp {
+        accepted: verdict.correct,
+        explanation: verdict.explanation,
+    }))
 }
 
 pub async fn report(

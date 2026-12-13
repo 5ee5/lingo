@@ -58,7 +58,10 @@ fn api_router() -> Router<AppState> {
         .route("/admin/costs", get(admin::costs))
         .route("/admin/reports", get(admin::list_reports))
         .route("/admin/reports/{id}/dismiss", post(admin::dismiss_report))
-        .route("/admin/exercises/{id}", put(admin::update_exercise).delete(admin::delete_exercise))
+        .route(
+            "/admin/exercises/{id}",
+            put(admin::update_exercise).delete(admin::delete_exercise),
+        )
         .route("/admin/exercises/{id}/regenerate", post(admin::regenerate_exercise))
 }
 
@@ -66,7 +69,12 @@ async fn build_state(cfg: Config) -> anyhow::Result<AppState> {
     let db = db::connect(&cfg.db_path()).await?;
     let courses = content::load_courses(&cfg.outline_dir)?;
     let llm = match &cfg.anthropic_api_key {
-        Some(key) => Some(llm::Llm::new(key.clone(), cfg.anthropic_base_url.clone(), cfg.model.clone(), db.clone())?),
+        Some(key) => Some(llm::Llm::new(
+            key.clone(),
+            cfg.anthropic_base_url.clone(),
+            cfg.model.clone(),
+            db.clone(),
+        )?),
         None => {
             tracing::warn!("ANTHROPIC_API_KEY is not set: lessons can't be generated");
             None
@@ -115,7 +123,10 @@ async fn cache_headers(uri: axum::http::Uri, mut resp: axum::response::Response)
     if resp.headers().contains_key(CACHE_CONTROL) || path.starts_with("/api/") {
         return resp;
     }
-    let html = resp.headers().get(CONTENT_TYPE).is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
+    let html = resp
+        .headers()
+        .get(CONTENT_TYPE)
+        .is_some_and(|t| t.as_bytes().starts_with(b"text/html"));
     let hashed = path.starts_with("/snippets/")
         || path
             .rsplit_once('-')
@@ -127,7 +138,8 @@ async fn cache_headers(uri: axum::http::Uri, mut resp: axum::response::Response)
     } else {
         "public, max-age=3600"
     };
-    resp.headers_mut().insert(CACHE_CONTROL, HeaderValue::from_static(value));
+    resp.headers_mut()
+        .insert(CACHE_CONTROL, HeaderValue::from_static(value));
     resp
 }
 
@@ -145,7 +157,9 @@ async fn serve(state: AppState) -> anyhow::Result<()> {
         .layer(CorsLayer::permissive())
         .layer(TraceLayer::new_for_http())
         .with_state(state);
-    let listener = tokio::net::TcpListener::bind(&cfg.bind).await.with_context(|| format!("binding {}", cfg.bind))?;
+    let listener = tokio::net::TcpListener::bind(&cfg.bind)
+        .await
+        .with_context(|| format!("binding {}", cfg.bind))?;
     tracing::info!("listening on http://{}", cfg.bind);
     axum::serve(listener, app).with_graceful_shutdown(shutdown()).await?;
     Ok(())
@@ -207,8 +221,12 @@ async fn main() -> anyhow::Result<()> {
                 .bind(email.trim().to_lowercase())
                 .fetch_optional(&db)
                 .await?;
-            let Some(id) = id else { bail!("no user with email {email}") };
-            admin::set_password(&db, id, password).await.map_err(|e| anyhow::anyhow!(e.message))?;
+            let Some(id) = id else {
+                bail!("no user with email {email}")
+            };
+            admin::set_password(&db, id, password)
+                .await
+                .map_err(|e| anyhow::anyhow!(e.message))?;
             println!("password updated; the user was logged out everywhere");
             Ok(())
         }

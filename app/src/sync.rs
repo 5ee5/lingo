@@ -87,7 +87,10 @@ async fn load(user: i64) -> Log {
         return log;
     }
     let log = match kv_get(&key(user)).await {
-        Ok(v) => v.as_string().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
+        Ok(v) => v
+            .as_string()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default(),
         Err(_) => Log::default(),
     };
     LOG.with_borrow_mut(|l| *l = Some((user, log.clone())));
@@ -131,7 +134,9 @@ pub async fn record(ev: Event) {
 
 /// Send the outbox, then fetch what other devices added.
 pub async fn sync() -> Result<(), String> {
-    let Some(user) = user_id() else { return Err("Not logged in.".into()) };
+    let Some(user) = user_id() else {
+        return Err("Not logged in.".into());
+    };
     if SYNCING.replace(true) {
         return Ok(());
     }
@@ -163,7 +168,9 @@ async fn sync_once(user: i64) -> Result<(), String> {
 /// The learner's progress from the local log, after syncing if the server
 /// can be reached. Fails only when this device has never synced.
 pub async fn progress() -> Result<Progress, String> {
-    let Some(user) = user_id() else { return Err("Please log in again.".into()) };
+    let Some(user) = user_id() else {
+        return Err("Please log in again.".into());
+    };
     let synced = sync().await;
     let log = load(user).await;
     if let Err(e) = synced

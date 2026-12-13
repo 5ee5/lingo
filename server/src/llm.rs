@@ -49,7 +49,13 @@ fn prices(model: &str) -> (f64, f64) {
 impl Llm {
     pub fn new(api_key: String, base_url: String, model: String, db: SqlitePool) -> anyhow::Result<Llm> {
         let http = reqwest::Client::builder().timeout(Duration::from_secs(600)).build()?;
-        Ok(Llm { http, api_key, base_url, model, db })
+        Ok(Llm {
+            http,
+            api_key,
+            base_url,
+            model,
+            db,
+        })
     }
 
     /// Send a request and parse the JSON reply into `T`.
@@ -79,9 +85,19 @@ impl Llm {
         if let Err(e) = log {
             tracing::error!("logging LLM call: {e}");
         }
-        tracing::info!(purpose = req.purpose, model, input, output, cost = format!("${cost:.4}"), ok = outcome.is_ok(), "LLM call");
+        tracing::info!(
+            purpose = req.purpose,
+            model,
+            input,
+            output,
+            cost = format!("${cost:.4}"),
+            ok = outcome.is_ok(),
+            "LLM call"
+        );
         match result {
-            Ok((_, _, _, text)) => serde_json::from_str(&text).with_context(|| format!("reply is not valid JSON: {text}")),
+            Ok((_, _, _, text)) => {
+                serde_json::from_str(&text).with_context(|| format!("reply is not valid JSON: {text}"))
+            }
             Err((_, _, _, e)) => Err(e),
         }
     }
@@ -111,9 +127,15 @@ impl Llm {
             .await
             .map_err(|e| fail(anyhow!(e).context("calling the Claude API")))?;
         let status = resp.status();
-        let value: Value = resp.json().await.map_err(|e| fail(anyhow!(e).context("reading the Claude API reply")))?;
+        let value: Value = resp
+            .json()
+            .await
+            .map_err(|e| fail(anyhow!(e).context("reading the Claude API reply")))?;
         if !status.is_success() {
-            let msg = value["error"]["message"].as_str().unwrap_or("unknown error").to_string();
+            let msg = value["error"]["message"]
+                .as_str()
+                .unwrap_or("unknown error")
+                .to_string();
             return Err(fail(anyhow!("Claude API returned {status}: {msg}")));
         }
         let model = value["model"].as_str().unwrap_or(&self.model).to_string();

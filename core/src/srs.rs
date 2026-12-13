@@ -29,16 +29,26 @@ pub fn cards(events: &[Event]) -> HashMap<String, Card> {
             EventKind::LessonCompleted { words, .. } | EventKind::PracticeCompleted { words, .. } => words,
             // Words of skipped units start out as known.
             EventKind::SkipTestPassed { words, .. } => {
-                skipped = words.iter().map(|w| WordResult { word_id: w.clone(), correct: true }).collect();
+                skipped = words
+                    .iter()
+                    .map(|w| WordResult {
+                        word_id: w.clone(),
+                        correct: true,
+                    })
+                    .collect();
                 &skipped
             }
-            EventKind::GoalChanged { .. } | EventKind::StoryCompleted { .. } | EventKind::CourseChanged { .. } => continue,
+            EventKind::GoalChanged { .. } | EventKind::StoryCompleted { .. } | EventKind::CourseChanged { .. } => {
+                continue;
+            }
         };
         let now = time(ev.at);
         for w in words {
-            let card = cards
-                .remove(&w.word_id)
-                .unwrap_or_else(|| Card { due: now, last_review: now, ..Card::default() });
+            let card = cards.remove(&w.word_id).unwrap_or_else(|| Card {
+                due: now,
+                last_review: now,
+                ..Card::default()
+            });
             let rating = if w.correct { Rating::Good } else { Rating::Again };
             let next = fsrs.next(card, now, rating).card;
             cards.insert(w.word_id.clone(), next);
@@ -67,7 +77,13 @@ mod tests {
             kind: EventKind::PracticeCompleted {
                 correct: 0,
                 total: 0,
-                words: words.iter().map(|(w, c)| WordResult { word_id: w.to_string(), correct: *c }).collect(),
+                words: words
+                    .iter()
+                    .map(|(w, c)| WordResult {
+                        word_id: w.to_string(),
+                        correct: *c,
+                    })
+                    .collect(),
             },
         }
     }
