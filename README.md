@@ -5,7 +5,7 @@
 A personal language-learning app: English → Latin American Spanish and the French of France,
 CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestones **M1** and **M2** are
 done: both full courses on the web with practice, skip tests, stories and offline use.
-**M3**, the Android app, is in progress.
+**M3** adds the Android app.
 
 ## Layout
 
@@ -14,6 +14,7 @@ done: both full courses on the web with practice, skip tests, stories and offlin
 | `core/` | `lingo-core`: shared types, answer matching, XP/streak rules, FSRS, API contract (`core/src/api.rs`) |
 | `server/` | `lingo-server`: axum API, SQLite, Claude lesson generation, Piper audio, admin, backups |
 | `app/` | `lingo-app`: Leptos web app (Trunk) |
+| `src-tauri/` | `lingo-android`: the Android app, Tauri 2 around the web app (a separate Cargo workspace) |
 | `outline/<lang>/<level>/` | Course outlines: Spanish and French, A1–B1, 40 units and about 2,350 words each |
 
 ## Run with Docker (production)
@@ -70,6 +71,69 @@ cd app && trunk serve                     # web app with /api proxied to the ser
 
 Without `PIPER_VOICE_ES` and a `piper` binary on PATH, lessons are generated without audio and
 the listening exercises are skipped.
+
+## Android app
+
+`src-tauri/` wraps the web app in [Tauri 2](https://v2.tauri.app) to make an APK for
+sideloading. The APK carries its own copy of the app's files and calls the server at the
+address given at build time in `LINGO_SERVER`. Lessons, stories and audio are kept for offline
+use as on the web, but by the page itself (`app/src/offline.rs`), since the app has no service
+worker. The profile page offers a daily reminder, skipped on days the goal is already met.
+
+`src-tauri/` is a Cargo workspace of its own, so the server, CI and Docker never build Tauri.
+
+### Tools (once)
+
+- Rust targets: `rustup target add aarch64-linux-android x86_64-linux-android`
+- Tauri CLI: `cargo install tauri-cli --version '^2' --locked`
+- A JDK (17 or later) and the Android SDK with the NDK, for example under `~/Android`:
+
+  ```bash
+  export JAVA_HOME=~/Android/jdk ANDROID_HOME=~/Android/sdk
+  export NDK_HOME=$(ls -d ~/Android/sdk/ndk/* | tail -1)
+  ```
+
+### Signing key (once)
+
+Android only installs an update over an existing install if both are signed with the same key,
+so keep this key and its password safe (and backed up): without it, the next version can only
+be installed after uninstalling the old one, which drops its offline copies and any results not
+yet synced.
+
+```bash
+mkdir -p ~/Android/keys && cd ~/Android/keys
+keytool -genkeypair -v -keystore lingo-release.jks -alias lingo -keyalg RSA -keysize 4096 -validity 36500
+```
+
+Then create `src-tauri/gen/android/keystore.properties` (ignored by git):
+
+```properties
+storeFile=/home/you/Android/keys/lingo-release.jks
+password=…
+keyAlias=lingo
+```
+
+### Build and install
+
+```bash
+cd src-tauri
+LINGO_SERVER=https://lingo.example.com cargo tauri android build --apk --target aarch64
+```
+
+The signed APK is
+`src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk`.
+Install it with `adb install -r <apk>`, or copy it to the phone and open it there (Android asks
+once to allow installs from that app).
+
+Bump `version` in `src-tauri/tauri.conf.json` for each release you hand out: Android uses it
+for the version code and won't install an older one over a newer one.
+
+The app is a snapshot of the web app, while the server updates itself on every push, so keep
+API changes backward compatible (add fields, don't rename or remove them) until everyone has
+the new APK.
+
+For a debug build to try on an emulator, add `--debug --target x86_64` and point
+`LINGO_SERVER` at `http://10.0.2.2:3300` (the emulator's name for this machine).
 
 ## Server commands
 
