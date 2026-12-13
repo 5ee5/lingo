@@ -76,6 +76,12 @@ fn no_accents(s: &str) -> String {
     s.nfd().filter(|c| !is_combining_mark(*c)).nfc().collect()
 }
 
+/// A spoken-word form of `s`: lowercase, no punctuation or accents, single
+/// spaces (used to compare speech-recognition transcripts).
+pub fn spoken_key(s: &str) -> String {
+    no_accents(&no_punct(&base(s)))
+}
+
 /// Check a typed answer against the accepted answers.
 pub fn check(answer: &str, accepted: &[String]) -> Verdict {
     let Some(first) = accepted.first() else {

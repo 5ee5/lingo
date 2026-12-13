@@ -9,6 +9,7 @@ pub mod lang;
 pub mod matching;
 pub mod outline;
 pub mod progress;
+pub mod speech;
 pub mod srs;
 pub mod story;
 
