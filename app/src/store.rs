@@ -8,6 +8,7 @@ const TOKEN_KEY: &str = "lingo.token";
 const USER_KEY: &str = "lingo.user";
 const THEME_KEY: &str = "lingo.theme";
 const COURSE_KEY: &str = "lingo.course";
+const REMINDER_KEY: &str = "lingo.reminder";
 
 fn storage() -> Option<web_sys::Storage> {
     web_sys::window()?.local_storage().ok().flatten()
@@ -138,4 +139,17 @@ pub fn apply_theme() {
         Some(t) => root.set_attribute("data-theme", t),
         None => root.remove_attribute("data-theme"),
     };
+}
+
+/// The daily reminder time (hour, minute) on this device, if it's on.
+pub fn reminder() -> Option<(u32, u32)> {
+    let v = read(REMINDER_KEY)?;
+    let (h, m) = v.split_once(':')?;
+    let (h, m) = (h.parse().ok()?, m.parse().ok()?);
+    (h < 24 && m < 60).then_some((h, m))
+}
+
+pub fn set_reminder(at: Option<(u32, u32)>) {
+    let v = at.map(|(h, m)| format!("{h:02}:{m:02}"));
+    write(REMINDER_KEY, v.as_deref());
 }

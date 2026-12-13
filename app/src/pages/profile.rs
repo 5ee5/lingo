@@ -1,4 +1,5 @@
-//! /profile: stats, weekly chart, daily goal, theme, logout.
+//! /profile: stats, weekly chart, daily goal, reminder (Android app), theme,
+//! logout.
 
 use leptos::prelude::*;
 use leptos::task::spawn_local;
@@ -29,6 +30,7 @@ pub fn ProfilePage() -> impl IntoView {
             <Stats progress=p.clone()/>
             <WeekChart progress=p.clone()/>
             <GoalPicker current=p.daily_goal on_saved=Callback::new(move |_| progress.refetch())/>
+            {crate::native::in_app().then(|| view! { <ReminderPicker progress=p.clone()/> })}
         }
         .into_any(),
     };
@@ -178,6 +180,74 @@ fn GoalPicker(current: u32, on_saved: Callback<()>) -> impl IntoView {
             <h2 class="card-title">"Daily goal"</h2>
             <p class="muted small">"How much XP you aim for each day. It doesn't affect your streak."</p>
             <div class="segmented">{buttons}</div>
+            {move || error.get().map(|e| view! { <p class="error-text">{e}</p> })}
+        </section>
+    }
+}
+
+/// Daily reminder at a chosen time, only in the Android app. It's skipped on
+/// days the goal is already met.
+#[component]
+fn ReminderPicker(progress: Progress) -> impl IntoView {
+    let progress = StoredValue::new(progress);
+    let at = RwSignal::new(store::reminder());
+    let busy = RwSignal::new(false);
+    let error = RwSignal::new(None::<&'static str>);
+    let save = move |v: Option<(u32, u32)>| {
+        store::set_reminder(v);
+        at.set(v);
+        progress.with_value(crate::native::refresh_reminders);
+    };
+    let turn_on = move |_| {
+        if busy.get_untracked() || at.get_untracked().is_some() {
+            return;
+        }
+        busy.set(true);
+        error.set(None);
+        spawn_local(async move {
+            if crate::native::allow_notifications().await {
+                save(Some((19, 0)));
+            } else {
+                error.set(Some("Lingo isn't allowed to send notifications. Allow them in Android's settings for Lingo, then try again."));
+            }
+            busy.set(false);
+        });
+    };
+    let set_time = move |ev: leptos::ev::Event| {
+        let v = event_target_value(&ev);
+        if let Some((h, m)) = v.split_once(':')
+            && let (Ok(h), Ok(m)) = (h.parse::<u32>(), m.parse::<u32>())
+            && h < 24
+            && m < 60
+        {
+            save(Some((h, m)));
+        }
+    };
+    let segment = move |on: bool| {
+        let active = move || at.get().is_some() == on;
+        view! {
+            <button
+                class="segment"
+                class:active=active
+                aria-pressed=move || active().to_string()
+                disabled=busy
+                on:click=move |e| if on { turn_on(e) } else { error.set(None); save(None) }
+            >
+                {if on { "On" } else { "Off" }}
+            </button>
+        }
+    };
+    view! {
+        <section class="card">
+            <h2 class="card-title">"Daily reminder"</h2>
+            <p class="muted small">"A notification on days you haven't reached your goal yet."</p>
+            <div class="segmented">{segment(false)}{segment(true)}</div>
+            {move || at.get().map(|(h, m)| view! {
+                <label class="field reminder-time">
+                    <span>"Remind me at"</span>
+                    <input type="time" value=format!("{h:02}:{m:02}") on:change=set_time/>
+                </label>
+            })}
             {move || error.get().map(|e| view! { <p class="error-text">{e}</p> })}
         </section>
     }

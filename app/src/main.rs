@@ -2,6 +2,7 @@
 
 mod api;
 mod icons;
+mod native;
 mod offline;
 mod pages;
 mod store;

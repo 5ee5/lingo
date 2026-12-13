@@ -88,6 +88,7 @@ pub fn HomePage() -> impl IntoView {
     move || match (course.get(), progress.get()) {
         (Some(Ok(c)), Some(Ok(p))) if c.lang == lang.get() => {
             download_ahead(&c, &p);
+            crate::native::refresh_reminders(&p);
             let current = current_lesson(&c, &p);
             let others: Vec<Lang> = courses
                 .get()

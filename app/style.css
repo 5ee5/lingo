@@ -1640,6 +1640,8 @@ button, input, textarea, select {
 .segment.active { background: var(--ink); color: var(--on-ink); }
 .segment:disabled { cursor: progress; }
 
+.reminder-time { margin-top: 16px; max-width: 12rem; }
+
 /* ==========================================================================
    Admin
    ========================================================================== */
