@@ -3,9 +3,9 @@
 # Lingo
 
 A personal language-learning app: English → Latin American Spanish and the French of France,
-CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestones **M1** and **M2** are
-done: both full courses on the web with practice, skip tests, stories and offline use.
-**M3** adds the Android app.
+CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestones **M1** to **M3** are
+done: both full courses on the web and Android with practice, skip tests, stories and offline
+use. **M4** scores the speaking exercises with Whisper.
 
 ## Layout
 
@@ -15,6 +15,7 @@ done: both full courses on the web with practice, skip tests, stories and offlin
 | `server/` | `lingo-server`: axum API, SQLite, Claude lesson generation, Piper audio, admin, backups |
 | `app/` | `lingo-app`: Leptos web app (Trunk) |
 | `src-tauri/` | `lingo-android`: the Android app, Tauri 2 around the web app (a separate Cargo workspace) |
+| `whisper/` | Image for the speech recogniser (whisper.cpp on an NVIDIA GPU) that scores speaking |
 | `outline/<lang>/<level>/` | Course outlines: Spanish and French, A1–B1, 40 units and about 2,350 words each |
 
 ## Run with Docker (production)
@@ -27,6 +28,15 @@ docker compose up -d --build
 The app listens on `127.0.0.1:3300`, plus a second address if you set `LINGO_LAN_BIND` in `.env`
 (for example your server's LAN address). Data (SQLite + audio) lives in `./data`, and nightly
 backups (03:30 UTC, 14 days kept) go to `LINGO_BACKUP_HOST_DIR` (default `./backups`).
+
+Compose also builds and runs `whisper`, the speech recogniser for speaking exercises. It needs
+an NVIDIA GPU with the [NVIDIA Container
+Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html),
+and its first build takes a while (CUDA plus a 900 MB model). The image targets GTX 10-series
+cards; for another card set `WHISPER_CUDA_ARCH` in `.env` to its [compute
+capability](https://developer.nvidia.com/cuda-gpus) without the dot (an RTX 3060 is `86`). On a
+machine without a GPU, run `docker compose up -d --build lingo` to leave it out: speaking
+exercises then can't be checked, and learners skip them.
 
 **The first account you register becomes the admin and doesn't need an invite.** Every later
 account needs an invite code from the admin page.
@@ -70,7 +80,14 @@ cd app && trunk serve                     # web app with /api proxied to the ser
 ```
 
 Without `PIPER_VOICE_ES` and a `piper` binary on PATH, lessons are generated without audio and
-the listening exercises are skipped.
+the listening exercises are skipped. To check speaking exercises, run the speech recogniser
+and point the server at it:
+
+```bash
+docker build -t lingo-whisper whisper
+docker run --rm --gpus all -p 127.0.0.1:8080:8080 lingo-whisper
+LINGO_WHISPER_URL=http://127.0.0.1:8080 cargo run -p lingo-server
+```
 
 ## Android app
 
@@ -177,6 +194,8 @@ cargo run -p lingo-server -- draft-outline fr a2 14 60   # LANG LEVEL UNITS WORD
 | `LINGO_DATA_DIR`, `LINGO_OUTLINE_DIR`, `LINGO_STATIC_DIR` | `data`, `outline`, `app/dist` |
 | `LINGO_BACKUP_DIR`, `LINGO_BACKUP_KEEP_DAYS` | unset (no backups), `14` |
 | `PIPER_BIN`, `PIPER_VOICE_ES`, `PIPER_VOICE_FR`, `FFMPEG_BIN` | `piper`, unset, unset, `ffmpeg` |
+| `LINGO_WHISPER_URL` | unset: speaking isn't checked (Compose sets `http://whisper:8080`) |
+| `WHISPER_CUDA_ARCH` (Compose only) | `61`: GPU compute capability the speech recogniser is built for |
 | `LINGO_LAN_BIND` (Compose only) | unset: also publish on this `address:port` |
 | `LINGO_BACKUP_HOST_DIR` (Compose only) | `./backups`: host folder mounted as `/backups` |
 

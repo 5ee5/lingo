@@ -1,5 +1,6 @@
 use crate::config::Config;
 use crate::llm::Llm;
+use crate::speech::Speech;
 use crate::tts::Tts;
 use lingo_core::Lang;
 use lingo_core::outline::Course;
@@ -15,6 +16,7 @@ pub struct AppState {
     pub courses: Arc<HashMap<Lang, Course>>,
     pub llm: Option<Llm>,
     pub tts: Option<Tts>,
+    pub speech: Option<Speech>,
     /// Lesson keys currently being generated.
     pub inflight: Arc<Mutex<HashSet<String>>>,
     pub gen_permits: Arc<Semaphore>,

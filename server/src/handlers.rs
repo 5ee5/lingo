@@ -9,7 +9,8 @@ use crate::state::AppState;
 use axum::Json;
 use axum::extract::{Path, Query, State};
 use lingo_core::api::{
-    DisputeReq, DisputeResp, EventsResp, LessonResp, Ok as OkResp, ReportReq, SkipTest, SkipTestResp, StoryResp,
+    DisputeReq, DisputeResp, EventsResp, LessonResp, Ok as OkResp, ReportReq, SkipTest, SkipTestResp, SpeakResp,
+    StoryResp,
 };
 use lingo_core::events::{Event, SkippedUnit};
 use lingo_core::exercise::{Exercise, Lesson};
@@ -430,6 +431,44 @@ pub async fn dispute(
         accepted: verdict.correct,
         explanation: verdict.explanation,
     }))
+}
+
+/// Score a recording of a listen-and-repeat sentence. The body is the
+/// recording as the browser made it (WebM, Ogg or MP4); axum caps it at 2 MB.
+pub async fn speak(
+    State(state): State<AppState>,
+    _user: AuthUser,
+    Path(exercise_id): Path<String>,
+    audio: axum::body::Bytes,
+) -> AppResult<Json<SpeakResp>> {
+    let speech = state.speech.as_ref().ok_or_else(|| {
+        AppError::new(
+            axum::http::StatusCode::SERVICE_UNAVAILABLE,
+            "Speech scoring isn't set up on this server.",
+        )
+    })?;
+    if audio.len() < 1000 {
+        return Err(AppError::bad_request("The recording is empty."));
+    }
+    let (ex, _) = load_exercise(&state.db, &exercise_id).await?;
+    if ex.kind != lingo_core::exercise::Kind::ListenRepeat {
+        return Err(AppError::bad_request("This exercise isn't a speaking one."));
+    }
+    let target = ex
+        .audio_text
+        .clone()
+        .or_else(|| ex.canonical_answer().map(str::to_string))
+        .unwrap_or_else(|| ex.prompt.clone());
+    let transcript = speech.transcribe(ex.lang, audio.to_vec()).await.map_err(|e| {
+        tracing::warn!("speech recognition failed: {e:#}");
+        AppError::new(
+            axum::http::StatusCode::BAD_GATEWAY,
+            "Couldn't check your recording. Try again, or skip this one.",
+        )
+    })?;
+    let score = lingo_core::speech::score(&target, &transcript);
+    tracing::info!(exercise_id, heard = score.heard, total = score.total, "speech scored");
+    Ok(Json(SpeakResp { transcript, score }))
 }
 
 pub async fn report(

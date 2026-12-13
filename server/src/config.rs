@@ -18,6 +18,8 @@ pub struct Config {
     pub piper_voice_es: Option<PathBuf>,
     pub piper_voice_fr: Option<PathBuf>,
     pub ffmpeg_bin: String,
+    /// whisper.cpp server for scoring speech, e.g. `http://whisper:8080`.
+    pub whisper_url: Option<String>,
     /// Lessons to generate ahead of the one being requested.
     pub prefetch: usize,
     /// Maximum concurrent lesson generations.
@@ -46,6 +48,7 @@ impl Config {
             piper_voice_es: var("PIPER_VOICE_ES").map(PathBuf::from),
             piper_voice_fr: var("PIPER_VOICE_FR").map(PathBuf::from),
             ffmpeg_bin: var("FFMPEG_BIN").unwrap_or_else(|| "ffmpeg".into()),
+            whisper_url: var("LINGO_WHISPER_URL"),
             prefetch: var("LINGO_PREFETCH").and_then(|v| v.parse().ok()).unwrap_or(3),
             max_concurrent_generations: var("LINGO_MAX_GENERATIONS").and_then(|v| v.parse().ok()).unwrap_or(3),
         }

@@ -22,6 +22,7 @@
 //! | GET | /api/story/{unit_id}?retry | - | StoryResp |
 //! | POST | /api/dispute | DisputeReq | DisputeResp |
 //! | POST | /api/report | ReportReq | Ok |
+//! | POST | /api/speak/{exercise_id} | recorded audio (raw bytes) | SpeakResp |
 //! | GET | /api/audio/{id}.mp3 | - | audio/mpeg (no auth) |
 //! | GET | /api/admin/invites | - | Vec<Invite> |
 //! | POST | /api/admin/invites | - | Invite |
@@ -169,6 +170,14 @@ pub struct DisputeResp {
     /// True when the answer was judged correct and added to the accepted list.
     pub accepted: bool,
     pub explanation: String,
+}
+
+/// The result of a speaking exercise.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct SpeakResp {
+    /// What the speech recogniser heard.
+    pub transcript: String,
+    pub score: crate::speech::SpeechScore,
 }
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]

@@ -10,6 +10,26 @@ services:
       # Unset, it repeats the line above.
       - "${LINGO_LAN_BIND:-127.0.0.1:3300}:3300"
     env_file: .env
+    environment:
+      LINGO_WHISPER_URL: "${LINGO_WHISPER_URL:-http://whisper:8080}"
     volumes:
       - ./data:/data
       - "${LINGO_BACKUP_HOST_DIR:-./backups}:/backups"
+
+  # Speech recognition for speaking exercises (whisper.cpp on an NVIDIA GPU;
+  # needs the NVIDIA Container Toolkit). Not published: only lingo uses it.
+  # Without it, lingo still runs and speaking exercises can be skipped.
+  whisper:
+    build:
+      context: whisper
+      args:
+        CUDA_ARCH: "${WHISPER_CUDA_ARCH:-61}"
+    image: lingo-whisper:latest
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -20,6 +20,7 @@ mod error;
 mod handlers;
 mod llm;
 mod outline_draft;
+mod speech;
 mod state;
 mod tts;
 
@@ -51,6 +52,7 @@ fn api_router() -> Router<AppState> {
         .route("/story/{unit_id}", get(handlers::get_story))
         .route("/dispute", post(handlers::dispute))
         .route("/report", post(handlers::report))
+        .route("/speak/{exercise_id}", post(handlers::speak))
         .route("/admin/invites", get(admin::list_invites).post(admin::create_invite))
         .route("/admin/invites/{code}", delete(admin::revoke_invite))
         .route("/admin/users", get(admin::list_users))
@@ -102,6 +104,13 @@ async fn build_state(cfg: Config) -> anyhow::Result<AppState> {
             audio_dir: cfg.audio_dir(),
         })
     };
+    let speech = match &cfg.whisper_url {
+        Some(url) => Some(speech::Speech::new(url, &cfg.ffmpeg_bin)),
+        None => {
+            tracing::warn!("LINGO_WHISPER_URL isn't set: speaking exercises won't be scored");
+            None
+        }
+    };
     let permits = cfg.max_concurrent_generations.max(1);
     Ok(AppState {
         db,
@@ -109,6 +118,7 @@ async fn build_state(cfg: Config) -> anyhow::Result<AppState> {
         courses: Arc::new(courses),
         llm,
         tts,
+        speech,
         inflight: Arc::new(Mutex::new(Default::default())),
         gen_permits: Arc::new(tokio::sync::Semaphore::new(permits)),
     })
