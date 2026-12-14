@@ -85,7 +85,7 @@ pub fn HomePage() -> impl IntoView {
         courses.refetch();
     };
 
-    move || match (course.get(), progress.get()) {
+    let content = move || match (course.get(), progress.get()) {
         (Some(Ok(c)), Some(Ok(p))) if c.lang == lang.get() => {
             download_ahead(&c, &p);
             crate::native::refresh_reminders(&p);
@@ -113,6 +113,11 @@ pub fn HomePage() -> impl IntoView {
         }
         .into_any(),
         _ => view! { <Loading/> }.into_any(),
+    };
+
+    view! {
+        <crate::update::UpdateBanner/>
+        {content}
     }
 }
 

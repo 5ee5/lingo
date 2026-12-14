@@ -1,4 +1,5 @@
-//! Things only the Android app can do: daily reminders.
+//! Things only the Android app can do: daily reminders, its version, and
+//! opening links in the phone's browser.
 //!
 //! The app runs the same web build inside Tauri, which adds
 //! `window.__TAURI_INTERNALS__`; its commands are in `src-tauri/src/lib.rs`.
@@ -34,6 +35,22 @@ async fn call<A: Serialize>(cmd: &str, args: &A) -> Result<JsValue, String> {
     invoke(cmd, &args)
         .await
         .map_err(|e| e.as_string().unwrap_or_else(|| "The app could not do that.".into()))
+}
+
+/// The installed app's version, such as "0.3.0".
+pub async fn app_version() -> Option<String> {
+    call("plugin:app|version", &serde_json::json!({}))
+        .await
+        .ok()?
+        .as_string()
+}
+
+/// Open a link in the phone's browser (only github.com links are allowed,
+/// see `src-tauri/capabilities/default.json`).
+pub async fn open_url(url: &str) -> Result<(), String> {
+    call("plugin:opener|open_url", &serde_json::json!({ "url": url }))
+        .await
+        .map(|_| ())
 }
 
 /// Ask to show notifications. True if they're allowed.

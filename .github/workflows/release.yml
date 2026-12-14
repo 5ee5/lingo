@@ -120,6 +120,8 @@ jobs:
         working-directory: src-tauri
         env:
           LINGO_SERVER: ${{ vars.LINGO_SERVER }}
+          # The app checks this repository's releases for updates.
+          LINGO_REPO: ${{ github.repository }}
         run: |
           export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           cargo tauri android build --apk --target aarch64

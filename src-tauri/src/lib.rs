@@ -1,8 +1,9 @@
 //! Lingo for Android: a Tauri window showing the bundled web app, which talks
 //! to the server at the address it was built with (`LINGO_SERVER`).
 //!
-//! The only native feature is the daily reminder: the web app works out the
-//! times (see `app/src/native.rs`) and calls the commands below.
+//! Native features: the daily reminder (the web app works out the times, see
+//! `app/src/native.rs`, and calls the commands below), and opening a new
+//! release's download page in the phone's browser (the opener plugin).
 
 #[cfg(mobile)]
 mod reminders {
@@ -62,7 +63,9 @@ mod reminders {
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let builder = tauri::Builder::default().plugin(tauri_plugin_notification::init());
+    let builder = tauri::Builder::default()
+        .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_opener::init());
     #[cfg(mobile)]
     let builder = builder.invoke_handler(tauri::generate_handler![
         reminders::reminder_permission,

@@ -7,6 +7,7 @@ mod offline;
 mod pages;
 mod store;
 mod sync;
+mod update;
 mod util;
 
 use icons::Logo;

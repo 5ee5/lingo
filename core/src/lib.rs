@@ -12,5 +12,6 @@ pub mod progress;
 pub mod speech;
 pub mod srs;
 pub mod story;
+pub mod version;
 
 pub use lang::{Lang, Level};

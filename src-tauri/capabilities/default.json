@@ -2,9 +2,19 @@
   "$schema": "../gen/schemas/mobile-schema.json",
   "identifier": "default",
   "description": "What the app's window may call",
-  "windows": ["main"],
+  "windows": [
+    "main"
+  ],
   "permissions": [
     "core:default",
-    "notification:allow-is-permission-granted"
+    "notification:allow-is-permission-granted",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://github.com/*"
+        }
+      ]
+    }
   ]
 }

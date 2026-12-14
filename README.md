@@ -156,6 +156,11 @@ workflow (`.github/workflows/release.yml`) builds the signed APK on GitHub and p
 release `v<version>` with `lingo-<version>.apk` attached. So releasing is: bump the version,
 merge, push. Learners download the APK from the repository's Releases page on their phone.
 
+APKs built by this workflow get the repository's name in `LINGO_REPO`. When the home page opens (at most
+twice a day) they ask GitHub for the latest release, and when it's newer than the installed
+version the home page offers to download it (`app/src/update.rs`). An APK built without
+`LINGO_REPO`, and the web app, never check.
+
 It needs these repository settings (Settings → Secrets and variables → Actions):
 
 | Name | Kind | Value |
