@@ -5,7 +5,7 @@ use crate::db::now_ms;
 use crate::llm::{self, Request};
 use crate::state::AppState;
 use anyhow::{Context, bail};
-use lingo_core::exercise::{Exercise, Kind, Lesson, Pair};
+use lingo_core::exercise::{Exercise, Kind, Lesson, Pair, WithoutAudio};
 use lingo_core::matching::tiles_of;
 use lingo_core::outline::{Course, Unit, Word, lesson_key};
 use lingo_core::story::{Story, StoryLine};
@@ -74,6 +74,8 @@ struct GenExercise {
     answers: Vec<String>,
     options: Vec<String>,
     distractors: Vec<String>,
+    /// listen_type and listen_repeat: English translations of audio_text.
+    translations: Vec<String>,
     pairs: Vec<Pair>,
     word_ids: Vec<String>,
 }
@@ -90,7 +92,7 @@ fn lesson_schema() -> serde_json::Value {
                 "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["kind", "prompt", "audio_text", "answers", "options", "distractors", "pairs", "word_ids"],
+                    "required": ["kind", "prompt", "audio_text", "answers", "options", "distractors", "translations", "pairs", "word_ids"],
                     "properties": {
                         "kind": {"type": "string", "enum": Kind::ALL.iter().map(|k| k.as_str()).collect::<Vec<_>>()},
                         "prompt": {"type": "string"},
@@ -98,6 +100,7 @@ fn lesson_schema() -> serde_json::Value {
                         "answers": strings,
                         "options": strings,
                         "distractors": strings,
+                        "translations": strings,
                         "pairs": {
                             "type": "array",
                             "items": {
@@ -186,7 +189,10 @@ const FIELD_RULES: &str = "Field rules per kind (use \"\" or [] for fields a kin
      audio_text is the full sentence.\n\
      - listen_type: audio_text is a short target-language sentence; prompt is 'Type what you hear'; answers is [audio_text] \
      plus any spellings that sound identical.\n\
-     - listen_repeat: audio_text is a short target-language sentence; prompt is that same sentence; answers is [].\n\n\
+     - listen_repeat: audio_text is a short target-language sentence; prompt is that same sentence; answers is [].\n\
+     - For listen_type and listen_repeat only: translations are the correct English translations of audio_text, and \
+     distractors are 3-4 plausible wrong English words (not in the first translation). They are used when the learner \
+     can't listen or speak and builds the English sentence from word tiles instead.\n\n\
      Accepted answers: list EVERY reasonable correct answer a learner might type, because anything not listed is marked \
      wrong. Include variants with and without optional subject pronouns, both informal and formal 'you' forms when English \
      'you' is ambiguous, English contractions and full forms (I'm / I am), and equivalent word orders. Put the most natural \
@@ -326,6 +332,9 @@ fn exercise_problems(ex: &GenExercise) -> Vec<String> {
     if kind.needs_audio() && ex.audio_text.trim().is_empty() {
         errors.push(format!("{k} needs audio_text"));
     }
+    if kind.needs_audio() && ex.translations.first().is_none_or(|t| tiles_of(t).is_empty()) {
+        errors.push(format!("{k} needs English translations"));
+    }
     if kind.answer_in_target()
         && let Some(a) = ex.answers.iter().find(|a| looks_english(a))
     {
@@ -401,6 +410,11 @@ fn build_exercises(lesson: GenLesson, lang: Lang, allowed_ids: &HashSet<String>)
                 g.options
             };
             let audio_text = Some(g.audio_text.trim().to_string()).filter(|t| !t.is_empty());
+            let without_audio = g
+                .kind
+                .needs_audio()
+                .then(|| without_audio(g.translations, &g.distractors, &mut rng))
+                .flatten();
             Exercise {
                 id: uuid::Uuid::new_v4().simple().to_string(),
                 lang,
@@ -412,9 +426,27 @@ fn build_exercises(lesson: GenLesson, lang: Lang, allowed_ids: &HashSet<String>)
                 options,
                 pairs: g.pairs,
                 word_ids: g.word_ids.into_iter().filter(|id| allowed_ids.contains(id)).collect(),
+                without_audio,
             }
         })
         .collect()
+}
+
+/// The word-bank form of a listening or speaking exercise: its English
+/// translations, and tiles from the first one plus the distractors.
+fn without_audio(translations: Vec<String>, distractors: &[String], rng: &mut impl rand::Rng) -> Option<WithoutAudio> {
+    let answers: Vec<String> = translations
+        .into_iter()
+        .map(|t| t.trim().to_string())
+        .filter(|t| !t.is_empty())
+        .collect();
+    let mut tiles = tiles_of(answers.first()?);
+    if tiles.is_empty() {
+        return None;
+    }
+    tiles.extend(distractors.iter().flat_map(|d| tiles_of(d)));
+    tiles.shuffle(rng);
+    Some(WithoutAudio { answers, tiles })
 }
 
 /// Something generated in the background and shared by every learner.
@@ -823,6 +855,7 @@ async fn generate_story(
             options: q.options,
             pairs: vec![],
             word_ids: vec![],
+            without_audio: None,
         })
         .collect();
     let stored = StoredStory {
@@ -892,6 +925,119 @@ pub async fn story_content(state: &AppState, user_id: i64, unit_id: &str) -> any
         lines: stored.lines,
         questions,
     }))
+}
+
+// ---------------------------------------------------------------------------
+// Translations for listening exercises generated before they had them
+
+#[derive(Deserialize)]
+struct GenTranslations {
+    items: Vec<GenTranslation>,
+}
+
+#[derive(Deserialize)]
+struct GenTranslation {
+    id: String,
+    translations: Vec<String>,
+    distractors: Vec<String>,
+}
+
+/// How many sentences go into one request.
+const TRANSLATE_BATCH: usize = 40;
+
+/// Give listen_type and listen_repeat exercises that have no English
+/// translation one, so they can be done as a word bank. Runs in the
+/// background at startup; anything left over is tried on the next start.
+pub async fn translate_listening(state: AppState) {
+    if state.llm.is_none() {
+        return;
+    }
+    if let Err(e) = translate_listening_inner(&state).await {
+        tracing::warn!("translating listening exercises failed: {e:#}");
+    }
+}
+
+async fn translate_listening_inner(state: &AppState) -> anyhow::Result<()> {
+    let llm = llm::require(&state.llm)?;
+    let rows: Vec<(String,)> = sqlx::query_as(
+        "SELECT data FROM exercises WHERE deleted = 0 \
+         AND json_extract(data, '$.kind') IN ('listen_type', 'listen_repeat') \
+         AND json_extract(data, '$.without_audio') IS NULL",
+    )
+    .fetch_all(&state.db)
+    .await?;
+    let todo: Vec<Exercise> = rows
+        .into_iter()
+        .filter_map(|(data,)| serde_json::from_str::<Exercise>(&data).ok())
+        .filter(|e| e.audio_text.as_deref().is_some_and(|t| !t.trim().is_empty()))
+        .collect();
+    if todo.is_empty() {
+        return Ok(());
+    }
+    tracing::info!("translating {} listening exercises", todo.len());
+    let strings = json!({"type": "array", "items": {"type": "string"}});
+    let schema = json!({
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items"],
+        "properties": {"items": {"type": "array", "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "translations", "distractors"],
+            "properties": {"id": {"type": "string"}, "translations": strings, "distractors": strings}
+        }}}
+    });
+    let system = "You translate short Latin American Spanish and France French sentences into English for a \
+        language-learning app. Reply only with JSON matching the schema.";
+    let mut done = 0;
+    for batch in todo.chunks(TRANSLATE_BATCH) {
+        let list = batch
+            .iter()
+            .map(|e| {
+                let text = e.audio_text.as_deref().unwrap_or_default();
+                json!({"id": e.id, "language": e.lang.name(), "sentence": text}).to_string()
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let prompt = format!(
+            "For each sentence below, give:\n\
+             - translations: every reasonable correct English translation, most natural first, with normal \
+             capitalisation and punctuation. Include variants a learner might build, such as contractions and full \
+             forms (I'm / I am) and both readings when 'you' or a pronoun is ambiguous.\n\
+             - distractors: 3-4 plausible wrong English words that are not in the first translation.\n\
+             Copy each id exactly.\n\n{list}"
+        );
+        let reply: GenTranslations = llm
+            .structured(Request {
+                purpose: "translate",
+                user_id: None,
+                effort: "low",
+                system,
+                prompt,
+                schema: schema.clone(),
+                max_tokens: 16000,
+            })
+            .await?;
+        let mut by_id: HashMap<String, GenTranslation> = reply.items.into_iter().map(|t| (t.id.clone(), t)).collect();
+        for ex in batch {
+            let Some(t) = by_id.remove(&ex.id) else { continue };
+            let Some(w) = without_audio(t.translations, &t.distractors, &mut rand::rng()) else {
+                continue;
+            };
+            // Update only the new field, in case the exercise was edited meanwhile.
+            sqlx::query(
+                "UPDATE exercises SET data = json_set(data, '$.without_audio', json(?)) \
+                 WHERE id = ? AND json_extract(data, '$.without_audio') IS NULL",
+            )
+            .bind(serde_json::to_string(&w)?)
+            .bind(&ex.id)
+            .execute(&state.db)
+            .await?;
+            done += 1;
+        }
+    }
+    tracing::info!("translated {done} listening exercises");
+    Ok(())
 }
 
 pub async fn insert_exercise(
@@ -1273,6 +1419,7 @@ mod tests {
             options: vec![],
             pairs: vec![],
             word_ids: vec![],
+            without_audio: None,
         }
     }
 
@@ -1337,6 +1484,7 @@ mod tests {
             answers: answers.iter().map(|s| s.to_string()).collect(),
             options: vec![],
             distractors: vec![],
+            translations: vec!["Hello.".into()],
             pairs: vec![],
             word_ids: words.iter().map(|s| s.to_string()).collect(),
         }
@@ -1371,6 +1519,26 @@ mod tests {
         };
         let (errors, _) = validate(&mut lesson, &[word("es.hola"), word("es.adios")], MIN_EXERCISES);
         assert_eq!(errors.len(), 2, "{errors:?}");
+    }
+
+    #[test]
+    fn listening_needs_a_translation() {
+        let mut ex = mk(Kind::ListenType, &["Hola."], &["es.hola"]);
+        assert!(exercise_problems(&ex).is_empty());
+        ex.translations = vec![" ".into()];
+        assert_eq!(exercise_problems(&ex).len(), 1);
+
+        let w = without_audio(
+            vec![" I'm hungry. ".into(), "I am hungry.".into()],
+            &["cold".into(), "".into()],
+            &mut rand::rng(),
+        )
+        .unwrap();
+        assert_eq!(w.answers, ["I'm hungry.", "I am hungry."]);
+        let mut tiles = w.tiles.clone();
+        tiles.sort();
+        assert_eq!(tiles, ["cold", "hungry", "i'm"]);
+        assert!(without_audio(vec![], &[], &mut rand::rng()).is_none());
     }
 
     #[test]

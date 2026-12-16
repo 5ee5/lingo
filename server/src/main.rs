@@ -158,6 +158,7 @@ async fn serve(state: AppState) -> anyhow::Result<()> {
     if let Some(dir) = cfg.backup_dir.clone() {
         tokio::spawn(backup::nightly(state.db.clone(), dir, cfg.backup_keep_days));
     }
+    tokio::spawn(content::translate_listening(state.clone()));
     let index = cfg.static_dir.join("index.html");
     let app = Router::new()
         .nest("/api", api_router())

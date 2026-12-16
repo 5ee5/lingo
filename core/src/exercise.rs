@@ -111,11 +111,47 @@ pub struct Exercise {
     /// Outline word IDs this exercise practises.
     #[serde(default)]
     pub word_ids: Vec<String>,
+    /// For listen_type and listen_repeat: the sentence's English translation,
+    /// so it can be done as a word bank by someone who can't listen or speak.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub without_audio: Option<WithoutAudio>,
+}
+
+/// A listening or speaking exercise done as "build the English sentence".
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct WithoutAudio {
+    /// Correct English translations of `audio_text`; the first is canonical.
+    pub answers: Vec<String>,
+    /// English word tiles: the first answer's words plus distractors.
+    pub tiles: Vec<String>,
 }
 
 impl Exercise {
     pub fn canonical_answer(&self) -> Option<&str> {
         self.answers.first().map(String::as_str)
+    }
+
+    /// This listening or speaking exercise as a word bank from its sentence
+    /// into English, if it has a translation. Keeps the id and word IDs, so
+    /// it counts as the same exercise.
+    pub fn as_word_bank(&self) -> Option<Exercise> {
+        if !self.kind.needs_audio() {
+            return None;
+        }
+        let w = self
+            .without_audio
+            .as_ref()
+            .filter(|w| !w.answers.is_empty() && !w.tiles.is_empty())?;
+        let sentence = self.audio_text.clone().filter(|t| !t.trim().is_empty())?;
+        Some(Exercise {
+            kind: Kind::WordBankToEnglish,
+            prompt: sentence,
+            answers: w.answers.clone(),
+            options: w.tiles.clone(),
+            pairs: Vec::new(),
+            without_audio: None,
+            ..self.clone()
+        })
     }
 }
 
@@ -127,4 +163,52 @@ pub struct Lesson {
     pub exercises: Vec<Exercise>,
     /// How many of the exercises are review of earlier, due words.
     pub review_count: u32,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn listen(kind: Kind, without_audio: Option<WithoutAudio>) -> Exercise {
+        Exercise {
+            id: "x".into(),
+            lang: Lang::Es,
+            kind,
+            prompt: "Type what you hear".into(),
+            audio_text: Some("Tengo hambre.".into()),
+            audio: Some("a1".into()),
+            answers: vec!["Tengo hambre.".into()],
+            options: vec![],
+            pairs: vec![],
+            word_ids: vec!["w1".into()],
+            without_audio,
+        }
+    }
+
+    #[test]
+    fn listening_as_word_bank() {
+        let w = WithoutAudio {
+            answers: vec!["I'm hungry.".into(), "I am hungry.".into()],
+            tiles: vec!["hungry".into(), "I'm".into(), "cold".into()],
+        };
+        let wb = listen(Kind::ListenType, Some(w.clone())).as_word_bank().unwrap();
+        assert_eq!(wb.kind, Kind::WordBankToEnglish);
+        assert_eq!(wb.prompt, "Tengo hambre.");
+        assert_eq!(wb.answers, w.answers);
+        assert_eq!(wb.options, w.tiles);
+        assert_eq!((wb.id.as_str(), wb.word_ids.len()), ("x", 1));
+        assert!(listen(Kind::ListenRepeat, Some(w.clone())).as_word_bank().is_some());
+
+        // Not without a translation, and only for listening kinds.
+        assert!(listen(Kind::ListenType, None).as_word_bank().is_none());
+        assert!(listen(Kind::TranslateToEnglish, Some(w)).as_word_bank().is_none());
+    }
+
+    #[test]
+    fn old_exercises_still_parse() {
+        let json = r#"{"id":"x","lang":"es","kind":"listen_type","prompt":"p","answers":["a"]}"#;
+        let ex: Exercise = serde_json::from_str(json).unwrap();
+        assert!(ex.without_audio.is_none());
+        assert!(!serde_json::to_string(&ex).unwrap().contains("without_audio"));
+    }
 }
