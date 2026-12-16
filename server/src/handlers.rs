@@ -368,7 +368,14 @@ pub async fn dispute(
     if answer.is_empty() || answer.chars().count() > 300 {
         return Err(AppError::bad_request("Answer must be 1-300 characters."));
     }
-    let (mut ex, _) = load_exercise(&state.db, &req.exercise_id).await?;
+    let (mut stored, _) = load_exercise(&state.db, &req.exercise_id).await?;
+    let ex = if req.without_audio {
+        stored
+            .as_word_bank()
+            .ok_or_else(|| AppError::bad_request("This exercise has no word-bank form."))?
+    } else {
+        stored.clone()
+    };
     if !(ex.kind.is_typed() || ex.kind.is_word_bank()) {
         return Err(AppError::bad_request("This exercise can't be disputed."));
     }
@@ -422,8 +429,11 @@ pub async fn dispute(
     if verdict.correct {
         // Store with the punctuation/capitalisation of the canonical answer's style left to the learner's input.
         if !matches!(matching::check(answer, &ex.answers), Verdict::Correct) {
-            ex.answers.push(answer.to_string());
-            save_exercise(&state.db, &ex).await?;
+            match stored.without_audio.as_mut().filter(|_| req.without_audio) {
+                Some(w) => w.answers.push(answer.to_string()),
+                None => stored.answers.push(answer.to_string()),
+            }
+            save_exercise(&state.db, &stored).await?;
         }
         tracing::info!(exercise = ex.id, answer, "dispute accepted");
     }

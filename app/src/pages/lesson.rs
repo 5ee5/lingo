@@ -25,6 +25,7 @@ use wasm_bindgen::JsCast;
 
 use super::home::{LessonState, Loading, course_path, lesson_state};
 use crate::icons::{Bolt, Close, Flag, Flame, Mic, Speaker, Stop};
+use crate::store::{Off, Sense};
 use crate::{api, store, sync, util};
 
 const POLL_MS: i32 = 3000;
@@ -523,6 +524,23 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
         }
     });
 
+    // Bumped when listening or speaking is turned off or back on, to show the
+    // exercise on screen again in its other form.
+    let switched = RwSignal::new(0u32);
+    // "Can't listen now" / "Can't speak now": turned off for a while, this
+    // exercise and later ones become word banks into English.
+    let on_cant = Callback::new(move |sense: Sense| {
+        store::set_off(sense, Some(Off::Until(util::now_ms() + store::OFF_FOR_MS)));
+        let (idx, _) = queue.with_untracked(|q| q[pos.get_untracked()]);
+        if exercises.with_value(|e| e[idx].as_word_bank().is_some()) {
+            switched.update(|n| *n += 1);
+        } else {
+            // No translation to build: skip it instead.
+            on_skip.run(());
+            on_continue.run(());
+        }
+    });
+
     let navigate = use_navigate();
     let quit = move |_| {
         let started = pos.get_untracked() > 0 || current.get_untracked().is_some();
@@ -532,10 +550,24 @@ fn Player(ready: Ready, restart: Callback<bool>) -> impl IntoView {
     };
 
     let exercise_view = move || {
+        switched.track();
         let p = pos.get();
         let (idx, retry) = queue.with_untracked(|q| q[p]);
         let ex = exercises.with_value(|e| e[idx].clone());
-        view! { <ExerciseView ex retry on_result on_continue on_skip/> }
+        let word_bank = Sense::of(ex.kind)
+            .filter(|s| store::off(*s).is_some())
+            .and_then(|s| Some((s, ex.as_word_bank()?)));
+        let (ex, audio_off) = match word_bank {
+            Some((sense, wb)) => {
+                let on_turn_on = Callback::new(move |_: ()| {
+                    store::set_off(sense, None);
+                    switched.update(|n| *n += 1);
+                });
+                (wb, Some(AudioOff { sense, on_turn_on }))
+            }
+            None => (ex, None),
+        };
+        view! { <ExerciseView ex retry on_result on_continue on_cant audio_off/> }
     };
 
     move || match stage.get() {
@@ -749,6 +781,14 @@ fn word_bank_tiles(ex: &Exercise) -> Vec<String> {
     tiles
 }
 
+/// A listening or speaking exercise shown as a word bank (see `ExerciseView`).
+#[derive(Clone, Copy)]
+pub struct AudioOff {
+    sense: Sense,
+    /// Turn the sense back on and show the exercise as it was.
+    on_turn_on: Callback<()>,
+}
+
 #[component]
 pub fn ExerciseView(
     ex: Exercise,
@@ -758,9 +798,13 @@ pub fn ExerciseView(
     /// Multiple-choice options are English (story questions).
     #[prop(optional)]
     english_options: bool,
-    /// Called instead of `on_result` when a speaking exercise is skipped.
+    /// "Can't listen now" or "Can't speak now" was pressed. Without it the
+    /// exercise counts as done.
     #[prop(optional)]
-    on_skip: Option<Callback<()>>,
+    on_cant: Option<Callback<Sense>>,
+    /// Set when this is a listening or speaking exercise shown as a word bank.
+    #[prop(default = None)]
+    audio_off: Option<AudioOff>,
 ) -> impl IntoView {
     let kind = ex.kind;
     let lang = ex.lang;
@@ -789,8 +833,12 @@ pub fn ExerciseView(
     );
     let ex = StoredValue::new(ex);
 
+    let without_audio = audio_off.is_some();
+    // Don't play sounds at someone who said they can't listen.
+    let can_listen = store::off(Sense::Listening).is_none();
     if let Some(audio) = ex.with_value(|e| e.audio.clone())
         && matches!(kind, Kind::ListenType | Kind::ListenRepeat | Kind::TranslateToEnglish)
+        && can_listen
     {
         util::play_audio(&util::audio_url(&audio));
     }
@@ -846,7 +894,7 @@ pub fn ExerciseView(
             },
         }));
         on_result.run(correct);
-        if let Some(url) = answer_audio.get_value() {
+        if let Some(url) = answer_audio.get_value().filter(|_| can_listen) {
             util::play_audio(&url);
         }
     };
@@ -900,12 +948,12 @@ pub fn ExerciseView(
             on_result.run(passed);
         }
     });
-    let skip = move |_| {
-        match on_skip {
-            Some(cb) => cb.run(()),
-            None => on_result.run(true),
+    let cant = move |_| match (on_cant, Sense::of(kind)) {
+        (Some(cb), Some(sense)) => cb.run(sense),
+        _ => {
+            on_result.run(true);
+            on_continue.run(());
         }
-        on_continue.run(());
     };
 
     let start_dispute = move |_| {
@@ -913,7 +961,11 @@ pub fn ExerciseView(
         let exercise_id = ex.with_value(|e| e.id.clone());
         dispute.set(Dispute::Pending);
         spawn_local(async move {
-            let req = DisputeReq { exercise_id, answer };
+            let req = DisputeReq {
+                exercise_id,
+                answer,
+                without_audio,
+            };
             match api::post::<_, DisputeResp>("/api/dispute", &req).await {
                 Ok(resp) => {
                     if resp.accepted && feedback.try_set(Some(Feedback::Correct { note: None })).is_none() {
@@ -1043,8 +1095,19 @@ pub fn ExerciseView(
         None => match kind {
             Kind::ListenRepeat => view! {
                 <div class="footer">
-                    <button class="btn btn-block btn-big" on:click=skip>
+                    <button class="btn btn-block btn-big" on:click=cant>
                         "Can't speak now"
+                    </button>
+                </div>
+            }
+            .into_any(),
+            Kind::ListenType => view! {
+                <div class="footer">
+                    <button class="btn btn-ghost btn-block" on:click=cant>
+                        "Can't listen now"
+                    </button>
+                    <button class="btn btn-primary btn-block btn-big" disabled=move || !can_check() on:click=move |_| grade()>
+                        "Check"
                     </button>
                 </div>
             }
@@ -1165,6 +1228,24 @@ pub fn ExerciseView(
                     {retry.then(|| view! { <span class="retry-tag">"Again"</span> })}
                     {instruction(kind, lang)}
                 </p>
+                {audio_off.map(|a| {
+                    let what = match a.sense {
+                        Sense::Listening => "Listening",
+                        Sense::Speaking => "Speaking",
+                    };
+                    let when = match store::off(a.sense) {
+                        Some(Off::Always) => " in your profile",
+                        _ => " for now",
+                    };
+                    view! {
+                        <Show when=move || feedback.with(Option::is_none)>
+                            <p class="audio-off">
+                                {format!("{what} exercises are off{when}, so you're building the English instead. ")}
+                                <button class="link-btn" on:click=move |_| a.on_turn_on.run(())>"Turn back on"</button>
+                            </p>
+                        </Show>
+                    }
+                })}
                 <div class="prompt-row">
                     {audio_view}
                     {prompt_view}

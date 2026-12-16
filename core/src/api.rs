@@ -163,6 +163,10 @@ pub enum StoryResp {
 pub struct DisputeReq {
     pub exercise_id: String,
     pub answer: String,
+    /// The exercise was done as a word bank because the learner couldn't
+    /// listen or speak (see `Exercise::as_word_bank`).
+    #[serde(default)]
+    pub without_audio: bool,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]

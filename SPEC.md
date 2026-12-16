@@ -125,8 +125,15 @@ Speaking: **listen and repeat**. The user records themselves saying the sentence
 transcribes the recording with Whisper (whisper.cpp, large-v3-turbo, on the GPU) and lines the
 transcript up with the sentence word by word, ignoring accents, punctuation and capitals and
 forgiving a letter or two in longer words. At least 80% of the words heard counts as correct;
-the words that weren't heard are marked. A learner who can't speak at the moment can skip it,
-and a skipped exercise isn't scored. Recordings aren't kept.
+the words that weren't heard are marked. Recordings aren't kept.
+
+Can't listen or speak: listen & type has **"Can't listen now"** and listen & repeat has
+**"Can't speak now"**. Either turns that kind off on the device for an hour (or for good from the
+profile page), and while it's off those exercises are shown as a word bank that builds the
+sentence's English translation, scored like any other. Each listening exercise is generated with
+its English translations and distractor words for this; ones generated before that get them in
+the background when the server starts. An exercise without a translation is skipped instead and
+isn't scored.
 
 ---
 

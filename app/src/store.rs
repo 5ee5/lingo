@@ -153,3 +153,62 @@ pub fn set_reminder(at: Option<(u32, u32)>) {
     let v = at.map(|(h, m)| format!("{h:02}:{m:02}"));
     write(REMINDER_KEY, v.as_deref());
 }
+
+/// Exercises a learner may not be able to do: listening (listen and type)
+/// and speaking (listen and repeat). Turned off on this device, they're
+/// shown as a word bank into English instead (`Exercise::as_word_bank`).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Sense {
+    Listening,
+    Speaking,
+}
+
+/// How long "Can't listen now" and "Can't speak now" last.
+pub const OFF_FOR_MS: i64 = 60 * 60 * 1000;
+
+/// Whether a sense is off: for good, or until a time (ms).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Off {
+    Always,
+    Until(i64),
+}
+
+impl Sense {
+    /// The sense an exercise kind needs, if it's one that can be turned off.
+    pub fn of(kind: lingo_core::exercise::Kind) -> Option<Sense> {
+        use lingo_core::exercise::Kind;
+        match kind {
+            Kind::ListenType => Some(Sense::Listening),
+            Kind::ListenRepeat => Some(Sense::Speaking),
+            _ => None,
+        }
+    }
+
+    fn key(self) -> &'static str {
+        match self {
+            Sense::Listening => "lingo.no_listening",
+            Sense::Speaking => "lingo.no_speaking",
+        }
+    }
+}
+
+/// How a sense is off right now, if it is.
+pub fn off(sense: Sense) -> Option<Off> {
+    match read(sense.key())?.as_str() {
+        "always" => Some(Off::Always),
+        t => t
+            .parse::<i64>()
+            .ok()
+            .filter(|&until| crate::util::now_ms() < until)
+            .map(Off::Until),
+    }
+}
+
+pub fn set_off(sense: Sense, off: Option<Off>) {
+    let v = match off {
+        Some(Off::Always) => Some("always".to_string()),
+        Some(Off::Until(t)) => Some(t.to_string()),
+        None => None,
+    };
+    write(sense.key(), v.as_deref());
+}

@@ -8,7 +8,7 @@ use lingo_core::progress::{GOAL_CHOICES, Progress};
 
 use super::home::Loading;
 use crate::icons::{Flame, Snowflake};
-use crate::store::{self, Theme};
+use crate::store::{self, Off, Sense, Theme};
 use crate::{api, util};
 
 #[component]
@@ -42,6 +42,7 @@ pub fn ProfilePage() -> impl IntoView {
                 <p class="muted">{email}</p>
             </header>
             {content}
+            <ListeningSpeaking/>
             <ThemePicker/>
             <Logout/>
         </div>
@@ -249,6 +250,59 @@ fn ReminderPicker(progress: Progress) -> impl IntoView {
                 </label>
             })}
             {move || error.get().map(|e| view! { <p class="error-text">{e}</p> })}
+        </section>
+    }
+}
+
+/// Turn listening or speaking exercises off on this device, for someone who
+/// can't hear or speak. They're then done as word banks into English.
+#[component]
+fn ListeningSpeaking() -> impl IntoView {
+    let row = |sense: Sense, label: &'static str| {
+        let off = RwSignal::new(store::off(sense));
+        let set = move |v: Option<Off>| {
+            store::set_off(sense, v);
+            off.set(v);
+        };
+        let segment = move |on: bool| {
+            let active = move || off.get().is_none() == on;
+            view! {
+                <button
+                    class="segment"
+                    class:active=active
+                    aria-pressed=move || active().to_string()
+                    on:click=move |_| set(if on { None } else { Some(Off::Always) })
+                >
+                    {if on { "On" } else { "Off" }}
+                </button>
+            }
+        };
+        let until = move || match off.get() {
+            Some(Off::Until(t)) => {
+                let d = js_sys::Date::new(&wasm_bindgen::JsValue::from_f64(t as f64));
+                Some(format!("Off until {:02}:{:02}", d.get_hours(), d.get_minutes()))
+            }
+            _ => None,
+        };
+        view! {
+            <div class="setting-row">
+                <span class="setting-label">
+                    {label}
+                    {move || until().map(|u| view! { <span class="muted small">{u}</span> })}
+                </span>
+                <div class="segmented">{segment(true)}{segment(false)}</div>
+            </div>
+        }
+    };
+    view! {
+        <section class="card">
+            <h2 class="card-title">"Listening and speaking"</h2>
+            <p class="muted small">
+                "Turned off, these exercises ask you to build the English sentence instead. \
+                 \"Can't listen now\" and \"Can't speak now\" in a lesson turn them off for an hour."
+            </p>
+            {row(Sense::Listening, "Listening exercises")}
+            {row(Sense::Speaking, "Speaking exercises")}
         </section>
     }
 }

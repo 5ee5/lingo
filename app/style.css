@@ -1228,6 +1228,14 @@ button, input, textarea, select {
   font-weight: 500;
 }
 
+.audio-off {
+  margin: -4px 0 12px;
+  color: var(--muted);
+  font-size: var(--s-1);
+}
+
+.audio-off .link-btn { display: inline; min-height: 0; font-size: inherit; color: var(--ink); }
+
 .report-link .icon { width: 1em; height: 1em; }
 
 /* footer + feedback */
@@ -1640,6 +1648,23 @@ button, input, textarea, select {
   background: var(--paper);
   padding: 0 4px;
 }
+
+.setting-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+
+.setting-label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 500;
+}
+
+.setting-row .segmented { flex: 0 0 160px; }
 
 .segmented {
   display: flex;
