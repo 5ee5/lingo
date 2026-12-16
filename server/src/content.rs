@@ -991,49 +991,65 @@ async fn translate_listening_inner(state: &AppState) -> anyhow::Result<()> {
         language-learning app. Reply only with JSON matching the schema.";
     let mut done = 0;
     for batch in todo.chunks(TRANSLATE_BATCH) {
-        let list = batch
-            .iter()
-            .map(|e| {
-                let text = e.audio_text.as_deref().unwrap_or_default();
-                json!({"id": e.id, "language": e.lang.name(), "sentence": text}).to_string()
-            })
-            .collect::<Vec<_>>()
-            .join("\n");
-        let prompt = format!(
-            "For each sentence below, give:\n\
-             - translations: every reasonable correct English translation, most natural first, with normal \
-             capitalisation and punctuation. Include variants a learner might build, such as contractions and full \
-             forms (I'm / I am) and both readings when 'you' or a pronoun is ambiguous.\n\
-             - distractors: 3-4 plausible wrong English words that are not in the first translation.\n\
-             Copy each id exactly.\n\n{list}"
-        );
-        let reply: GenTranslations = llm
-            .structured(Request {
-                purpose: "translate",
-                user_id: None,
-                effort: "low",
-                system,
-                prompt,
-                schema: schema.clone(),
-                max_tokens: 16000,
-            })
-            .await?;
-        let mut by_id: HashMap<String, GenTranslation> = reply.items.into_iter().map(|t| (t.id.clone(), t)).collect();
-        for ex in batch {
-            let Some(t) = by_id.remove(&ex.id) else { continue };
-            let Some(w) = without_audio(t.translations, &t.distractors, &mut rand::rng()) else {
-                continue;
-            };
-            // Update only the new field, in case the exercise was edited meanwhile.
-            sqlx::query(
-                "UPDATE exercises SET data = json_set(data, '$.without_audio', json(?)) \
-                 WHERE id = ? AND json_extract(data, '$.without_audio') IS NULL",
-            )
-            .bind(serde_json::to_string(&w)?)
-            .bind(&ex.id)
-            .execute(&state.db)
-            .await?;
-            done += 1;
+        // Replies sometimes leave sentences out; ask again for those.
+        let mut left: Vec<&Exercise> = batch.iter().collect();
+        for attempt in 1..=3 {
+            let list = left
+                .iter()
+                .map(|e| {
+                    let text = e.audio_text.as_deref().unwrap_or_default();
+                    json!({"id": e.id, "language": e.lang.name(), "sentence": text}).to_string()
+                })
+                .collect::<Vec<_>>()
+                .join("\n");
+            let prompt = format!(
+                "Translate each of these {n} sentences into English, one item per sentence ({n} items).\n\
+                 For each, give:\n\
+                 - id: the sentence's id, copied exactly.\n\
+                 - translations: every reasonable correct English translation, most natural first, with normal \
+                 capitalisation and punctuation. Include variants a learner might build, such as contractions and \
+                 full forms (I'm / I am) and both readings when 'you' or a pronoun is ambiguous.\n\
+                 - distractors: 3-4 plausible wrong English words that are not in the first translation.\n\n{list}",
+                n = left.len()
+            );
+            let reply: GenTranslations = llm
+                .structured(Request {
+                    purpose: "translate",
+                    user_id: None,
+                    effort: &state.cfg.lesson_effort,
+                    system,
+                    prompt,
+                    schema: schema.clone(),
+                    max_tokens: 16000,
+                })
+                .await?;
+            let mut by_id: HashMap<String, GenTranslation> =
+                reply.items.into_iter().map(|t| (t.id.clone(), t)).collect();
+            let mut missing = Vec::new();
+            for ex in left {
+                let w = by_id
+                    .remove(&ex.id)
+                    .and_then(|t| without_audio(t.translations, &t.distractors, &mut rand::rng()));
+                let Some(w) = w else {
+                    missing.push(ex);
+                    continue;
+                };
+                // Update only the new field, in case the exercise was edited meanwhile.
+                sqlx::query(
+                    "UPDATE exercises SET data = json_set(data, '$.without_audio', json(?)) \
+                     WHERE id = ? AND json_extract(data, '$.without_audio') IS NULL",
+                )
+                .bind(serde_json::to_string(&w)?)
+                .bind(&ex.id)
+                .execute(&state.db)
+                .await?;
+                done += 1;
+            }
+            left = missing;
+            if left.is_empty() {
+                break;
+            }
+            tracing::warn!("translation attempt {attempt} left out {} sentences", left.len());
         }
     }
     tracing::info!("translated {done} listening exercises");
