@@ -3,9 +3,10 @@
 # Lingo
 
 A personal language-learning app: English → Latin American Spanish and the French of France,
-CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestones **M1** to **M3** are
+CEFR A1 to B1. The agreed design is in [SPEC.md](SPEC.md). Milestones **M1** to **M4** are
 done: both full courses on the web and Android with practice, skip tests, stories and offline
-use. **M4** scores the speaking exercises with Whisper.
+use, and speaking exercises scored with Whisper. Anything left unfinished is listed in
+[PROGRESS.md](PROGRESS.md).
 
 ## Layout
 
@@ -37,7 +38,8 @@ and its first build takes a while (CUDA plus a 900 MB model). The image targets 
 cards; for another card set `WHISPER_CUDA_ARCH` in `.env` to its [compute
 capability](https://developer.nvidia.com/cuda-gpus) without the dot (an RTX 3060 is `86`). On a
 machine without a GPU, run `docker compose up -d --build lingo` to leave it out: speaking
-exercises then can't be checked, and learners skip them.
+exercises then can't be checked, and learners press **Can't speak now** to do them as a word
+bank instead.
 
 The log (`docker compose logs -f lingo`) has a line for each API call and page load, with its
 status, time taken and the visitor's address (from Cloudflare when the tunnel is used). Set
@@ -46,13 +48,22 @@ status, time taken and the visitor's address (from Cloudflare when the tunnel is
 **The first account you register becomes the admin and doesn't need an invite.** Every later
 account needs an invite code from the admin page.
 
+The admin page also resets passwords, shows what Claude has cost per user and per day, and has
+two queues to work through:
+
+- **Reports**: exercises a learner reported. Fix, delete or regenerate them.
+- **Disputes**: answers that were marked wrong, that the learner disputed and Claude then
+  accepted. Such an answer counts only for that learner until you approve it for everyone; if
+  you reject it, it stops counting for them too.
+
 ### Automatic deploys
 
 Every push to `main` that passes CI is deployed by
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), on a self-hosted GitHub Actions
 runner on the production host. Production runs from a checkout of its own, separate from any
 working copy, with its `.env` (including `COMPOSE_PROJECT_NAME=lingo-prod`) and `data/` next to it.
-Each deploy:
+Don't edit, build or switch branches in that checkout: every deploy resets it, and uses the
+commit it is on to decide what to skip and what to roll back to. Each deploy:
 
 1. checks the commit is on `main` (and skips one older than what is running),
 2. takes a backup,
