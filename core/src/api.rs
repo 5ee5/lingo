@@ -2,7 +2,8 @@
 //!
 //! All endpoints live under `/api`. Authenticated endpoints need
 //! `Authorization: Bearer <token>`. Errors are `ApiError` JSON with a
-//! non-2xx status.
+//! non-2xx status. `/api/dispute` and `/api/speak` have a daily limit per user
+//! and answer 429 once it's used up.
 //!
 //! | Method | Path | Body | Response |
 //! |---|---|---|---|

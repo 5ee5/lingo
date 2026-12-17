@@ -202,8 +202,9 @@ shown as stats, not badges.
   renews while in use. Logging out revokes it.
 - The first login on a device needs a connection. After that the app works offline with the
   stored token.
-- No spending caps at first. **Every LLM call is logged** with its user, purpose, model, tokens
-  and estimated cost.
+- Each user can have 30 disputed answers and 200 recordings checked per UTC day (configurable);
+  past that the server answers 429. There are no other spending caps at first. **Every LLM call
+  is logged** with its user, purpose, model, tokens and estimated cost.
 
 ### Admin page (admin account only) and matching server CLI
 - Create and revoke invite codes

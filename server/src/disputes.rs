@@ -8,6 +8,7 @@ use crate::auth::{AdminUser, AuthUser};
 use crate::db::now_ms;
 use crate::error::{AppError, AppResult};
 use crate::handlers::load_exercise;
+use crate::limits::{self, Action};
 use crate::llm::{self, Request};
 use crate::state::AppState;
 use axum::Json;
@@ -145,6 +146,7 @@ pub async fn dispute(
         }));
     }
     let llm = llm::require(&state.llm).map_err(|e| AppError::new(StatusCode::SERVICE_UNAVAILABLE, e.to_string()))?;
+    limits::take(&state.db, user.id, Action::Dispute, state.cfg.dispute_daily_limit).await?;
     let (system, prompt) = prompts(&ex, &answer);
     let verdict: DisputeVerdict = llm
         .structured(Request {
@@ -291,7 +293,7 @@ pub async fn reject(State(state): State<AppState>, _: AdminUser, Path(id): Path<
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::config::Config;
     use crate::llm::Llm;
@@ -304,7 +306,7 @@ mod tests {
 
     /// A server state with an empty database and a Claude that finds every
     /// answer correct.
-    async fn test_state() -> (AppState, Seen) {
+    pub(crate) async fn test_state() -> (AppState, Seen) {
         let dir = std::env::temp_dir().join(format!("lingo-test-{}", uuid::Uuid::new_v4().simple()));
         let db = crate::db::connect(&dir.join("lingo.db")).await.unwrap();
         for id in [1, 2] {
@@ -346,7 +348,7 @@ mod tests {
     }
 
     /// A listening exercise with a word-bank form, saved in the database.
-    async fn listening(state: &AppState) -> Exercise {
+    pub(crate) async fn listening(state: &AppState) -> Exercise {
         let ex = Exercise {
             id: "ex1".into(),
             lang: Lang::Es,
@@ -370,7 +372,7 @@ mod tests {
         ex
     }
 
-    fn user(id: i64) -> AuthUser {
+    pub(crate) fn user(id: i64) -> AuthUser {
         AuthUser {
             id,
             email: format!("u{id}@example.com"),
@@ -467,6 +469,25 @@ mod tests {
         let prompt = seen[1]["messages"][0]["content"].as_str().unwrap();
         assert!(prompt.contains("Accepted answers: [\"Tengo hambre.\"]"));
         assert!(!prompt.contains("Yo tengo hambre"));
+    }
+
+    #[tokio::test]
+    async fn disputes_are_limited_per_day() {
+        let (mut state, seen) = test_state().await;
+        Arc::make_mut(&mut state.cfg).dispute_daily_limit = 1;
+        listening(&state).await;
+        ask(&state, 1, "Yo tengo hambre", false).await;
+        // Answers that need no Claude call still get through.
+        assert!(ask(&state, 1, "Yo tengo hambre", false).await.accepted);
+        let req = DisputeReq {
+            exercise_id: "ex1".into(),
+            answer: "I'm feeling hungry".into(),
+            without_audio: true,
+        };
+        let refused = dispute(State(state.clone()), user(1), Json(req)).await.unwrap_err();
+        assert_eq!(refused.status, StatusCode::TOO_MANY_REQUESTS);
+        assert_eq!(seen.lock().unwrap().len(), 1);
+        assert!(ask(&state, 2, "I'm feeling hungry", true).await.accepted);
     }
 
     #[tokio::test]

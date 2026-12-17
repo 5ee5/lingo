@@ -14,6 +14,10 @@ pub struct Config {
     pub model: String,
     pub lesson_effort: String,
     pub dispute_effort: String,
+    /// Disputes each user may send to Claude per day; 0 means no limit.
+    pub dispute_daily_limit: u32,
+    /// Recordings each user may have scored per day; 0 means no limit.
+    pub speak_daily_limit: u32,
     pub piper_bin: String,
     pub piper_voice_es: Option<PathBuf>,
     pub piper_voice_fr: Option<PathBuf>,
@@ -44,6 +48,12 @@ impl Config {
             model: var("LINGO_MODEL").unwrap_or_else(|| "claude-opus-5-5".into()),
             lesson_effort: var("LINGO_LESSON_EFFORT").unwrap_or_else(|| "medium".into()),
             dispute_effort: var("LINGO_DISPUTE_EFFORT").unwrap_or_else(|| "low".into()),
+            dispute_daily_limit: var("LINGO_DISPUTE_DAILY_LIMIT")
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(30),
+            speak_daily_limit: var("LINGO_SPEAK_DAILY_LIMIT")
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(200),
             piper_bin: var("PIPER_BIN").unwrap_or_else(|| "piper".into()),
             piper_voice_es: var("PIPER_VOICE_ES").map(PathBuf::from),
             piper_voice_fr: var("PIPER_VOICE_FR").map(PathBuf::from),

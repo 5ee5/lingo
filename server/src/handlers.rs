@@ -5,6 +5,7 @@ use crate::content::{self, Job, LessonStatus, PoolStatus};
 use crate::db::now_ms;
 use crate::disputes;
 use crate::error::{AppError, AppResult};
+use crate::limits::{self, Action};
 use crate::state::AppState;
 use axum::Json;
 use axum::extract::{Path, Query, State};
@@ -353,7 +354,7 @@ pub async fn save_exercise(db: &SqlitePool, ex: &Exercise) -> AppResult<()> {
 /// recording as the browser made it (WebM, Ogg or MP4); axum caps it at 2 MB.
 pub async fn speak(
     State(state): State<AppState>,
-    _user: AuthUser,
+    user: AuthUser,
     Path(exercise_id): Path<String>,
     audio: axum::body::Bytes,
 ) -> AppResult<Json<SpeakResp>> {
@@ -375,6 +376,7 @@ pub async fn speak(
         .clone()
         .or_else(|| ex.canonical_answer().map(str::to_string))
         .unwrap_or_else(|| ex.prompt.clone());
+    limits::take(&state.db, user.id, Action::Speak, state.cfg.speak_daily_limit).await?;
     let transcript = speech.transcribe(ex.lang, audio.to_vec()).await.map_err(|e| {
         tracing::warn!("speech recognition failed: {e:#}");
         AppError::new(

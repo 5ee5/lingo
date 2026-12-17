@@ -216,6 +216,8 @@ cargo run -p lingo-server -- draft-outline fr a2 14 60   # LANG LEVEL UNITS WORD
 | `ANTHROPIC_API_KEY` | (required for lesson generation) |
 | `LINGO_MODEL` | `claude-opus-5-5` |
 | `LINGO_LESSON_EFFORT` / `LINGO_DISPUTE_EFFORT` | `medium` / `low` |
+| `LINGO_DISPUTE_DAILY_LIMIT` | `30` disputed answers checked per user and UTC day (`0`: no limit) |
+| `LINGO_SPEAK_DAILY_LIMIT` | `200` recordings checked per user and UTC day (`0`: no limit) |
 | `LINGO_PREFETCH` | `3` lessons generated ahead |
 | `LINGO_MAX_GENERATIONS` | `3` concurrent generations |
 | `LINGO_BIND` | `127.0.0.1:3300` (`0.0.0.0:3300` in Docker) |

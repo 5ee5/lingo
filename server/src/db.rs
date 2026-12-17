@@ -75,6 +75,13 @@ CREATE TABLE IF NOT EXISTS disputes (
     created_at INTEGER NOT NULL,
     UNIQUE (user_id, exercise_id, without_audio, answer)
 );
+CREATE TABLE IF NOT EXISTS daily_usage (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    action TEXT NOT NULL,
+    day INTEGER NOT NULL,
+    count INTEGER NOT NULL,
+    PRIMARY KEY (user_id, action, day)
+);
 CREATE TABLE IF NOT EXISTS stories (
     unit_id TEXT PRIMARY KEY,
     lang TEXT NOT NULL,
