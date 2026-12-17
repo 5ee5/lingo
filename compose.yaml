@@ -5,10 +5,8 @@ services:
     restart: unless-stopped
     user: "1000:1000"
     ports:
+      # compose.lan.yaml adds a second address, such as the server's LAN address.
       - "127.0.0.1:3300:3300"
-      # Optional second address, such as the server's LAN address (set in .env).
-      # Unset, it repeats the line above.
-      - "${LINGO_LAN_BIND:-127.0.0.1:3300}:3300"
     env_file: .env
     environment:
       LINGO_WHISPER_URL: "${LINGO_WHISPER_URL:-http://whisper:8080}"

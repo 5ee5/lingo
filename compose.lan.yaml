@@ -1,0 +1,8 @@
+# Also publishes Lingo on the address in LINGO_LAN_BIND, such as the server's
+# LAN address. To use it, set both of these in .env:
+#   COMPOSE_FILE=compose.yaml:compose.lan.yaml
+#   LINGO_LAN_BIND=192.168.1.10:3300
+services:
+  lingo:
+    ports:
+      - "${LINGO_LAN_BIND:?set it in .env, for example 192.168.1.10:3300}:3300"

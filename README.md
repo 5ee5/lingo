@@ -25,8 +25,9 @@ cp .env.example .env        # then put your ANTHROPIC_API_KEY in .env
 docker compose up -d --build
 ```
 
-The app listens on `127.0.0.1:3300`, plus a second address if you set `LINGO_LAN_BIND` in `.env`
-(for example your server's LAN address). Data (SQLite + audio) lives in `./data`, and nightly
+The app listens on `127.0.0.1:3300`. To publish it on a second address too (for example your
+server's LAN address), set `COMPOSE_FILE=compose.yaml:compose.lan.yaml` and
+`LINGO_LAN_BIND=192.168.1.10:3300` in `.env`. Data (SQLite + audio) lives in `./data`, and nightly
 backups (03:30 UTC, 14 days kept) go to `LINGO_BACKUP_HOST_DIR` (default `./backups`).
 
 Compose also builds and runs `whisper`, the speech recogniser for speaking exercises. It needs
@@ -226,7 +227,8 @@ cargo run -p lingo-server -- draft-outline fr a2 14 60   # LANG LEVEL UNITS WORD
 | `PIPER_BIN`, `PIPER_VOICE_ES`, `PIPER_VOICE_FR`, `FFMPEG_BIN` | `piper`, unset, unset, `ffmpeg` |
 | `LINGO_WHISPER_URL` | unset: speaking isn't checked (Compose sets `http://whisper:8080`) |
 | `WHISPER_CUDA_ARCH` (Compose only) | `61`: GPU compute capability the speech recogniser is built for |
-| `LINGO_LAN_BIND` (Compose only) | unset: also publish on this `address:port` |
+| `COMPOSE_FILE` (Compose only) | unset; `compose.yaml:compose.lan.yaml` also publishes on `LINGO_LAN_BIND` |
+| `LINGO_LAN_BIND` (Compose only) | unset: the second `address:port`, used by `compose.lan.yaml` |
 | `LINGO_BACKUP_HOST_DIR` (Compose only) | `./backups`: host folder mounted as `/backups` |
 
 ## Tests
