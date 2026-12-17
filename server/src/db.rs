@@ -64,6 +64,17 @@ CREATE TABLE IF NOT EXISTS reports (
     created_at INTEGER NOT NULL,
     resolved INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS disputes (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    exercise_id TEXT NOT NULL,
+    without_audio INTEGER NOT NULL,
+    answer TEXT NOT NULL,
+    explanation TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    UNIQUE (user_id, exercise_id, without_audio, answer)
+);
 CREATE TABLE IF NOT EXISTS stories (
     unit_id TEXT PRIMARY KEY,
     lang TEXT NOT NULL,

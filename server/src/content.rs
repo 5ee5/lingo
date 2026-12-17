@@ -1249,6 +1249,7 @@ pub async fn practice(state: &AppState, user_id: i64, lang: Lang) -> anyhow::Res
             exercises.push(ex);
         }
     }
+    crate::disputes::add_own_answers(&state.db, user_id, &mut exercises).await?;
     let review_count = exercises.len() as u32;
     Ok(Lesson {
         unit_id: "practice".into(),
@@ -1363,6 +1364,7 @@ pub async fn assemble(
         let pos = (4 + k * 3).min(exercises.len());
         exercises.insert(pos, ex);
     }
+    crate::disputes::add_own_answers(&state.db, user_id, &mut exercises).await?;
     Ok(Lesson {
         unit_id: unit.id.clone(),
         lesson_index: index,

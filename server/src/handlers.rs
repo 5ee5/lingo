@@ -3,22 +3,17 @@
 use crate::auth::AuthUser;
 use crate::content::{self, Job, LessonStatus, PoolStatus};
 use crate::db::now_ms;
+use crate::disputes;
 use crate::error::{AppError, AppResult};
-use crate::llm::{self, Request};
 use crate::state::AppState;
 use axum::Json;
 use axum::extract::{Path, Query, State};
-use lingo_core::api::{
-    DisputeReq, DisputeResp, EventsResp, LessonResp, Ok as OkResp, ReportReq, SkipTest, SkipTestResp, SpeakResp,
-    StoryResp,
-};
+use lingo_core::api::{EventsResp, LessonResp, Ok as OkResp, ReportReq, SkipTest, SkipTestResp, SpeakResp, StoryResp};
 use lingo_core::events::{Event, SkippedUnit};
 use lingo_core::exercise::{Exercise, Lesson};
-use lingo_core::matching::{self, Verdict};
 use lingo_core::outline::{Course, lesson_key};
 use lingo_core::{Lang, progress};
 use serde::Deserialize;
-use serde_json::json;
 use sqlx::SqlitePool;
 
 pub async fn load_events(db: &SqlitePool, user_id: i64) -> sqlx::Result<Vec<Event>> {
@@ -265,7 +260,8 @@ pub async fn get_skip_test(
         PoolStatus::Generating { ready, total } => SkipTestResp::Generating { ready, total },
         PoolStatus::Failed(error) => SkipTestResp::Failed { error },
         PoolStatus::Ready(pools) => {
-            let exercises = content::sample_skip_test(pools);
+            let mut exercises = content::sample_skip_test(pools);
+            disputes::add_own_answers(&state.db, user.id, &mut exercises).await?;
             if exercises.is_empty() {
                 SkipTestResp::Failed {
                     error: "No questions are available for these units.".into(),
@@ -351,96 +347,6 @@ pub async fn save_exercise(db: &SqlitePool, ex: &Exercise) -> AppResult<()> {
     content::set_exercise_words(&mut tx, ex).await?;
     tx.commit().await?;
     Ok(())
-}
-
-#[derive(Deserialize)]
-struct DisputeVerdict {
-    correct: bool,
-    explanation: String,
-}
-
-pub async fn dispute(
-    State(state): State<AppState>,
-    user: AuthUser,
-    Json(req): Json<DisputeReq>,
-) -> AppResult<Json<DisputeResp>> {
-    let answer = req.answer.trim();
-    if answer.is_empty() || answer.chars().count() > 300 {
-        return Err(AppError::bad_request("Answer must be 1-300 characters."));
-    }
-    let (mut stored, _) = load_exercise(&state.db, &req.exercise_id).await?;
-    let ex = if req.without_audio {
-        stored
-            .as_word_bank()
-            .ok_or_else(|| AppError::bad_request("This exercise has no word-bank form."))?
-    } else {
-        stored.clone()
-    };
-    if !(ex.kind.is_typed() || ex.kind.is_word_bank()) {
-        return Err(AppError::bad_request("This exercise can't be disputed."));
-    }
-    if matching::check(answer, &ex.answers).is_correct() {
-        return Ok(Json(DisputeResp {
-            accepted: true,
-            explanation: "That answer is already accepted.".into(),
-        }));
-    }
-    let llm = llm::require(&state.llm)
-        .map_err(|e| AppError::new(axum::http::StatusCode::SERVICE_UNAVAILABLE, e.to_string()))?;
-    let lang = ex.lang;
-    let system = format!(
-        "You are a fair and careful teacher of {} ({}) checking a learner's answer in a language-learning app. \
-         Accept the answer only if it is correct, grammatical and means the same as the expected answers in this context. \
-         Ignore differences in accents, punctuation and capitalisation. Reply only with JSON matching the schema; \
-         the explanation is 1-2 short sentences in English addressed to the learner.",
-        lang.name(),
-        lang.variety()
-    );
-    let prompt = format!(
-        "Exercise type: {kind}\nPrompt shown to the learner: {prompt}\nAccepted answers: {answers}\nLearner's answer: {answer}\n\n\
-         Is the learner's answer also correct?",
-        kind = ex.kind.as_str(),
-        prompt = ex.prompt,
-        answers = serde_json::to_string(&ex.answers).unwrap_or_default(),
-    );
-    let verdict: DisputeVerdict = llm
-        .structured(Request {
-            purpose: "dispute",
-            user_id: Some(user.id),
-            effort: &state.cfg.dispute_effort,
-            system: &system,
-            prompt,
-            schema: json!({
-                "type": "object",
-                "additionalProperties": false,
-                "required": ["correct", "explanation"],
-                "properties": {"correct": {"type": "boolean"}, "explanation": {"type": "string"}}
-            }),
-            max_tokens: 4000,
-        })
-        .await
-        .map_err(|e| {
-            tracing::error!("dispute failed: {e:#}");
-            AppError::new(
-                axum::http::StatusCode::BAD_GATEWAY,
-                "Couldn't check your answer right now. Please try again.",
-            )
-        })?;
-    if verdict.correct {
-        // Store with the punctuation/capitalisation of the canonical answer's style left to the learner's input.
-        if !matches!(matching::check(answer, &ex.answers), Verdict::Correct) {
-            match stored.without_audio.as_mut().filter(|_| req.without_audio) {
-                Some(w) => w.answers.push(answer.to_string()),
-                None => stored.answers.push(answer.to_string()),
-            }
-            save_exercise(&state.db, &stored).await?;
-        }
-        tracing::info!(exercise = ex.id, answer, "dispute accepted");
-    }
-    Ok(Json(DisputeResp {
-        accepted: verdict.correct,
-        explanation: verdict.explanation,
-    }))
 }
 
 /// Score a recording of a listen-and-repeat sentence. The body is the

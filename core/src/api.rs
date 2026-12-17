@@ -32,6 +32,9 @@
 //! | GET | /api/admin/costs | - | CostReport |
 //! | GET | /api/admin/reports | - | Vec<ReportItem> |
 //! | POST | /api/admin/reports/{id}/dismiss | - | Ok |
+//! | GET | /api/admin/disputes | - | Vec<DisputeItem> |
+//! | POST | /api/admin/disputes/{id}/approve | - | Ok |
+//! | POST | /api/admin/disputes/{id}/reject | - | Ok |
 //! | PUT | /api/admin/exercises/{id} | exercise::Exercise | Ok |
 //! | DELETE | /api/admin/exercises/{id} | - | Ok |
 //! | POST | /api/admin/exercises/{id}/regenerate | - | Ok |
@@ -171,7 +174,8 @@ pub struct DisputeReq {
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct DisputeResp {
-    /// True when the answer was judged correct and added to the accepted list.
+    /// True when the answer was judged correct. It then counts for this
+    /// learner, and for everyone once an admin approves it.
     pub accepted: bool,
     pub explanation: String,
 }
@@ -281,6 +285,24 @@ pub struct ReportItem {
     pub reason: ReportReason,
     pub note: String,
     pub reporter: String,
+    pub created_at: i64,
+}
+
+/// An answer Claude accepted in a dispute, waiting for an admin to approve it
+/// for everyone.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct DisputeItem {
+    pub id: i64,
+    /// The shared exercise, without the disputed answer.
+    pub exercise: Exercise,
+    pub lesson_key: String,
+    /// The answer is for the exercise's word-bank form (see `DisputeReq`).
+    pub without_audio: bool,
+    pub answer: String,
+    /// What Claude told the learner.
+    pub explanation: String,
+    /// The learner's email.
+    pub learner: String,
     pub created_at: i64,
 }
 

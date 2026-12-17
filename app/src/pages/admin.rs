@@ -1,8 +1,8 @@
-//! /admin: invites, users, LLM costs and reported exercises.
+//! /admin: invites, users, LLM costs, reported exercises and disputed answers.
 
 use leptos::prelude::*;
 use leptos::task::spawn_local;
-use lingo_core::api::{AdminUser, CostReport, CostRow, Invite, MIN_PASSWORD_LEN, PasswordReq, ReportItem};
+use lingo_core::api::{AdminUser, CostReport, CostRow, DisputeItem, Invite, MIN_PASSWORD_LEN, PasswordReq, ReportItem};
 use lingo_core::exercise::{Exercise, Kind};
 
 use super::home::Loading;
@@ -15,10 +15,11 @@ enum Tab {
     Users,
     Costs,
     Reports,
+    Disputes,
 }
 
 impl Tab {
-    const ALL: [Tab; 4] = [Tab::Invites, Tab::Users, Tab::Costs, Tab::Reports];
+    const ALL: [Tab; 5] = [Tab::Invites, Tab::Users, Tab::Costs, Tab::Reports, Tab::Disputes];
 
     fn label(self) -> &'static str {
         match self {
@@ -26,6 +27,7 @@ impl Tab {
             Tab::Users => "Users",
             Tab::Costs => "Costs",
             Tab::Reports => "Reports",
+            Tab::Disputes => "Disputes",
         }
     }
 }
@@ -58,6 +60,7 @@ pub fn AdminPage() -> impl IntoView {
                 Tab::Users => view! { <Users/> }.into_any(),
                 Tab::Costs => view! { <Costs/> }.into_any(),
                 Tab::Reports => view! { <Reports/> }.into_any(),
+                Tab::Disputes => view! { <Disputes/> }.into_any(),
             }}
         </div>
     }
@@ -522,6 +525,65 @@ fn ReportCard(item: ReportItem, refresh: Callback<()>) -> impl IntoView {
                 Ok(m) => view! { <p class="ok-text">{m}</p> }.into_any(),
                 Err(e) => view! { <p class="error-text">{e}</p> }.into_any(),
             })}
+        </article>
+    }
+}
+
+// ---------------------------------------------------------------------------
+
+#[component]
+fn Disputes() -> impl IntoView {
+    let list = LocalResource::new(|| async { api::get::<Vec<DisputeItem>>("/api/admin/disputes").await });
+    let refresh = Callback::new(move |_: ()| list.refetch());
+    move || match list.get() {
+        None => view! { <Loading/> }.into_any(),
+        Some(Err(e)) => load_error(e, move || list.refetch()),
+        Some(Ok(items)) if items.is_empty() => view! {
+            <section class="card"><p class="muted">"No answers waiting for approval."</p></section>
+        }
+        .into_any(),
+        Some(Ok(items)) => items
+            .into_iter()
+            .map(|item| view! { <DisputeCard item refresh/> })
+            .collect_view()
+            .into_any(),
+    }
+}
+
+/// An answer Claude accepted for one learner. Approving it makes it count for everyone.
+#[component]
+fn DisputeCard(item: DisputeItem, refresh: Callback<()>) -> impl IntoView {
+    let busy = RwSignal::new(false);
+    let error = RwSignal::new(None::<String>);
+    let id = item.id;
+    let resolve = move |action: &'static str| {
+        busy.set(true);
+        error.set(None);
+        spawn_local(async move {
+            match api::post_empty(&format!("/api/admin/disputes/{id}/{action}")).await {
+                Ok(()) => refresh.run(()),
+                Err(e) => error.set(Some(e)),
+            }
+            let _ = busy.try_set(false);
+        });
+    };
+    // Show the exercise the way the learner did it.
+    let word_bank = item.without_audio.then(|| item.exercise.as_word_bank()).flatten();
+    let shown = word_bank.unwrap_or(item.exercise);
+    view! {
+        <article class="card report">
+            <header class="report-head">
+                <span class="tag">{if item.without_audio { "Without audio" } else { "Answer" }}</span>
+                <span class="muted small">{format!("{} · {} · {}", item.learner, item.lesson_key, util::fmt_datetime(item.created_at))}</span>
+            </header>
+            <blockquote class="report-note">{item.answer}</blockquote>
+            <p class="muted small">{format!("Claude: {}", item.explanation)}</p>
+            <ExerciseSummary ex=shown/>
+            <div class="report-actions">
+                <button class="btn btn-small btn-primary" disabled=busy on:click=move |_| resolve("approve")>"Approve for everyone"</button>
+                <button class="btn btn-small btn-danger" disabled=busy on:click=move |_| resolve("reject")>"Reject"</button>
+            </div>
+            {move || error.get().map(|e| view! { <p class="error-text">{e}</p> })}
         </article>
     }
 }

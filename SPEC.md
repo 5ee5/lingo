@@ -118,8 +118,10 @@ Android ─▶│ same app bundled in Tauri 2   │ HTTPS  │  SQLite, Claude c
 3. Accent buttons appear under the input for the current language (es: á é í ó ú ñ ü ¿ ¡;
    fr: é è ê ë à â î ï ô û ù ü ç œ).
 4. If an answer is marked wrong, the user can press **"My answer was right"**. The server asks
-   the LLM, and if it agrees, the answer is added to that exercise's accepted list for everyone
-   and the attempt is re-scored as correct.
+   the LLM, and if it agrees, the attempt is re-scored as correct and the answer counts for that
+   user from then on. It joins the exercise's accepted list for everyone only once an admin
+   approves it; if the admin rejects it, it stops counting for the user too. The answer is given
+   to the LLM marked as untrusted data, to be judged and never followed.
 
 Speaking: **listen and repeat**. The user records themselves saying the sentence. The server
 transcribes the recording with Whisper (whisper.cpp, large-v3-turbo, on the GPU) and lines the
@@ -208,6 +210,7 @@ shown as stats, not badges.
 - Reset passwords
 - LLM cost per user and per day
 - Queue of reported exercises: fix, delete or regenerate
+- Queue of disputed answers the LLM agreed with: approve for everyone or reject
 
 ---
 

@@ -17,6 +17,7 @@ mod backup;
 mod config;
 mod content;
 mod db;
+mod disputes;
 mod error;
 mod handlers;
 mod llm;
@@ -50,7 +51,7 @@ fn api_router() -> Router<AppState> {
         .route("/practice/{lang}", get(handlers::get_practice))
         .route("/skip-test/{unit_id}", get(handlers::get_skip_test))
         .route("/story/{unit_id}", get(handlers::get_story))
-        .route("/dispute", post(handlers::dispute))
+        .route("/dispute", post(disputes::dispute))
         .route("/report", post(handlers::report))
         .route("/speak/{exercise_id}", post(handlers::speak))
         .route("/admin/invites", get(admin::list_invites).post(admin::create_invite))
@@ -60,6 +61,9 @@ fn api_router() -> Router<AppState> {
         .route("/admin/costs", get(admin::costs))
         .route("/admin/reports", get(admin::list_reports))
         .route("/admin/reports/{id}/dismiss", post(admin::dismiss_report))
+        .route("/admin/disputes", get(disputes::list))
+        .route("/admin/disputes/{id}/approve", post(disputes::approve))
+        .route("/admin/disputes/{id}/reject", post(disputes::reject))
         .route(
             "/admin/exercises/{id}",
             put(admin::update_exercise).delete(admin::delete_exercise),
