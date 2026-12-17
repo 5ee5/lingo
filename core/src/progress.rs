@@ -49,6 +49,10 @@ pub struct Progress {
     /// Whether today already counts towards the streak.
     pub streak_today: bool,
     pub freezes: u32,
+    /// Missed days a freeze covered in the current streak, as days ago
+    /// (1 = yesterday, 2 = the day before), newest first. Only the last two days.
+    #[serde(default)]
+    pub freezes_used: Vec<u32>,
     pub longest_streak: u32,
     pub best_day_xp: u32,
     /// The last 7 local days, oldest first, ending today.
@@ -137,6 +141,7 @@ pub fn compute(events: &[Event], now_ms: i64, tz_offset_min: i32) -> Progress {
         let mut streak = 0u32;
         let mut freezes = 0u32;
         let mut longest = 0u32;
+        let mut frozen: Vec<i64> = Vec::new();
         for day in first..=today {
             if active_days.contains(&day) {
                 streak += 1;
@@ -147,13 +152,21 @@ pub fn compute(events: &[Event], now_ms: i64, tz_offset_min: i32) -> Progress {
                 // Today isn't over yet.
             } else if freezes > 0 && streak > 0 {
                 freezes -= 1;
+                frozen.push(day);
             } else {
                 streak = 0;
+                frozen.clear();
             }
             longest = longest.max(streak);
         }
         p.streak = streak;
         p.freezes = freezes;
+        p.freezes_used = frozen
+            .iter()
+            .rev()
+            .map(|d| (today - d) as u32)
+            .take_while(|&ago| ago <= 2)
+            .collect();
         p.longest_streak = longest;
     }
     p.streak_today = active_days.contains(&today);
@@ -243,6 +256,27 @@ mod tests {
         evs.push(lesson(8, "u", 8, 0));
         let p = compute(&evs, BASE + 8 * DAY, 0);
         assert_eq!((p.streak, p.freezes), (8, 0));
+        assert_eq!(p.freezes_used, vec![1]);
+        // A day later the freeze was the day before yesterday.
+        let p = compute(&evs, BASE + 9 * DAY, 0);
+        assert_eq!(p.freezes_used, vec![2]);
+        // Older than that, it's no longer news.
+        evs.push(lesson(9, "u", 9, 0));
+        let p = compute(&evs, BASE + 10 * DAY, 0);
+        assert!(p.freezes_used.is_empty());
+    }
+
+    #[test]
+    fn freezes_used_on_two_missed_days() {
+        let mut evs: Vec<_> = (0..14).map(|d| lesson(d, "u", d as u32, 0)).collect();
+        // Days 14 and 15 missed, today is day 16 and nothing done yet.
+        let p = compute(&evs, BASE + 16 * DAY, 0);
+        assert_eq!((p.streak, p.freezes, p.freezes_used.clone()), (14, 0, vec![1, 2]));
+        // A third missed day resets the streak and forgets the freezes.
+        evs.push(lesson(18, "u", 18, 0));
+        let p = compute(&evs, BASE + 18 * DAY, 0);
+        assert_eq!(p.streak, 1);
+        assert!(p.freezes_used.is_empty());
     }
 
     #[test]

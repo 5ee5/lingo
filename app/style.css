@@ -699,6 +699,18 @@ button, input, textarea, select {
 .end-goal .bar { flex: none; }
 .status-goal.goal-met .status-label { color: var(--ok); font-weight: 700; }
 
+.freeze-note {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--s-1);
+}
+
+.freeze-note .icon { flex: none; color: var(--freeze); }
+
 /* ==========================================================================
    Home: next lesson, set like a page from a bilingual dictionary
    ========================================================================== */

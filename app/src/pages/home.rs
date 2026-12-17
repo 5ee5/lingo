@@ -193,6 +193,14 @@ fn StatusLine(progress: Progress) -> impl IntoView {
     let goal = progress.daily_goal.max(1);
     let pct = (progress.today_xp as f64 / goal as f64 * 100.0).min(100.0);
     let goal_met = progress.today_xp >= goal;
+    let freeze_note = freeze_note(&progress.freezes_used).map(|text| {
+        view! {
+            <p class="freeze-note" role="status">
+                <Snowflake/>
+                {text}
+            </p>
+        }
+    });
     view! {
         <section class="status" aria-label="Today">
             <span
@@ -217,7 +225,19 @@ fn StatusLine(progress: Progress) -> impl IntoView {
                     <span class="bar-fill" class:done=goal_met style=format!("width:{pct:.1}%")></span>
                 </span>
             </span>
+            {freeze_note}
         </section>
+    }
+}
+
+/// Tells the learner a freeze covered a recent missed day, so a dropped
+/// freeze count doesn't go unexplained.
+fn freeze_note(days_ago: &[u32]) -> Option<&'static str> {
+    match days_ago {
+        [] => None,
+        [1] => Some("You missed yesterday, so a streak freeze kept your streak going."),
+        [2] => Some("You missed the day before yesterday, so a streak freeze kept your streak going."),
+        _ => Some("You missed the last two days, so two streak freezes kept your streak going."),
     }
 }
 

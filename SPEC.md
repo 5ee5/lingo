@@ -157,7 +157,8 @@ There is no perfect-lesson bonus and no XP multipliers.
 - **The streak counts a day once the first lesson of that day is completed.** Days use the
   user's local midnight.
 - Streak freeze: one is earned every 7 streak days, at most 2 are held, and they're used
-  automatically on a missed day. They can't be bought, because there is no currency.
+  automatically on a missed day. They can't be bought, because there is no currency. For two
+  days after a freeze is used, the home screen says which missed day it covered.
 
 ### Stats (profile)
 Total XP, a 7-day XP chart, and personal bests (most XP in a day, longest streak). These are
