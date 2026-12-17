@@ -1,6 +1,6 @@
 # Lingo — Specification
 
-Status: agreed design, nothing built yet. Last updated 2026-12-12.
+Status: M1–M4 are built and in use (§11). Last updated 2026-12-18.
 
 A language-learning app that keeps the *learning* mechanics of Duolingo-style apps and drops
 everything else. Original name, look and branding — no copying of Duolingo's name, mascot, art
@@ -240,12 +240,12 @@ shown as stats, not badges.
 
 ## 11. Milestones
 
-| # | Deliverable |
-|---|---|
-| **M1** | `core` + `server` + web `app`. Spanish only, A1 outline, runtime lesson generation with validation, Piper audio, answer checking with disputes, XP/streak/goal, invite-only accounts, admin page, Docker + tunnel + backups. Proves that runtime-generated lessons are actually good. |
-| **M2** | French. The full A1–B1 outline for both languages, Stories, skip tests, practice/mistakes mode, offline download-ahead cache, event-log sync. |
-| **M3** | Android APK via Tauri 2 (bundled assets, sideloaded). Optional plain daily reminder via the Tauri notification plugin. |
-| **M4** | Speaking exercises scored with Whisper on the server (GPU), by fuzzy-matching the transcript to the target sentence. |
+| # | Status | Deliverable |
+|---|---|---|
+| **M1** | Done | `core` + `server` + web `app`. Spanish only, A1 outline, runtime lesson generation with validation, Piper audio, answer checking with disputes, XP/streak/goal, invite-only accounts, admin page, Docker + tunnel + backups. Proves that runtime-generated lessons are actually good. |
+| **M2** | Done | French. The full A1–B1 outline for both languages, Stories, skip tests, practice/mistakes mode, offline download-ahead cache, event-log sync. |
+| **M3** | Done | Android APK via Tauri 2 (bundled assets, sideloaded). Optional plain daily reminder via the Tauri notification plugin. |
+| **M4** | Done | Speaking exercises scored with Whisper on the server (GPU), by fuzzy-matching the transcript to the target sentence. |
 
 Later ideas: B2 content, an off-site backup copy, per-user cost caps if needed, paste-your-own
 texts into exercises, an optional "more practice" mode of freshly generated content.
