@@ -97,6 +97,8 @@ Android ─▶│ same app bundled in Tauri 2   │ HTTPS  │  SQLite, Claude c
   transaction, replacing anything the lesson had before. Regenerating a lesson that is already
   being generated discards the old exercises and waits for the running job instead of paying for
   a second one. Jobs cut off by a restart are cleared when the server starts, and only then.
+- **Failed jobs:** a job that fails or crashes marks its lesson as failed, and the learner can retry.
+  A client that disconnects while asking for a lesson doesn't stop or block its generation.
 - **Stories:** one per unit, generated the same way and shared. A story is a dialogue using the
   unit's words, followed by comprehension questions.
 

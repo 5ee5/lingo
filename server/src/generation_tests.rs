@@ -265,3 +265,72 @@ async fn regenerating_replaces_a_ready_lesson() {
         assert_eq!(claude.calls(), calls + 2, "{key}");
     }
 }
+
+#[tokio::test]
+async fn a_failed_request_can_be_made_again() {
+    let (state, _) = setup().await;
+    let [(job, _), ..] = jobs();
+    state.db.close().await;
+    for _ in 0..2 {
+        content::request_generation(&state, Lang::Es, job.clone(), Some(1), true)
+            .await
+            .unwrap_err();
+        no_job_running(&state).await;
+    }
+}
+
+/// axum drops a request's future when the client disconnects, which can be
+/// at any point where it waits.
+#[tokio::test]
+async fn a_dropped_request_leaves_nothing_stuck() {
+    let (state, claude) = setup().await;
+    claude.open();
+    let [(job, exercises), ..] = jobs();
+    let key = job.key();
+    for polls in 1.. {
+        sqlx::query("DELETE FROM lessons").execute(&state.db).await.unwrap();
+        let mut request = Box::pin(content::request_generation(
+            &state,
+            Lang::Es,
+            job.clone(),
+            Some(1),
+            true,
+        ));
+        let mut finished = false;
+        for _ in 0..polls {
+            let poll = std::future::poll_fn(|cx| std::task::Poll::Ready(request.as_mut().poll(cx)));
+            if poll.await.is_ready() {
+                finished = true;
+                break;
+            }
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+        drop(request);
+        no_job_running(&state).await;
+        assert_ne!(
+            status(&state, &key).await.as_deref(),
+            Some("generating"),
+            "dropped after {polls} polls"
+        );
+        self::request(&state, &job).await;
+        no_job_running(&state).await;
+        assert_eq!(status(&state, &key).await.as_deref(), Some("ready"));
+        assert_eq!(live(&state, &key).await, exercises);
+        if finished {
+            return;
+        }
+    }
+}
+
+#[tokio::test]
+async fn a_job_that_panics_counts_as_failed() {
+    let (state, _) = setup().await;
+    // Lesson numbers are shown from 1, which overflows here.
+    let job = Job::Lesson {
+        unit_id: UNIT.into(),
+        index: u32::MAX,
+    };
+    request(&state, &job).await;
+    no_job_running(&state).await;
+    assert_eq!(status(&state, &job.key()).await.as_deref(), Some("failed"));
+}

@@ -17,7 +17,7 @@ pub struct AppState {
     pub llm: Option<Llm>,
     pub tts: Option<Tts>,
     pub speech: Option<Speech>,
-    /// Lesson keys currently being generated.
+    /// Lesson keys currently being generated (see `content::Claim`).
     pub inflight: Arc<Mutex<HashSet<String>>>,
     pub gen_permits: Arc<Semaphore>,
 }

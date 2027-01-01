@@ -4,7 +4,7 @@
 use crate::db::now_ms;
 use crate::llm::{self, Request};
 use crate::state::AppState;
-use anyhow::{Context, bail};
+use anyhow::{Context, anyhow, bail};
 use lingo_core::exercise::{Exercise, Kind, Lesson, Pair, WithoutAudio};
 use lingo_core::matching::tiles_of;
 use lingo_core::outline::{Course, Unit, Word, lesson_key};
@@ -15,6 +15,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::json;
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
+use std::sync::{Arc, Mutex, MutexGuard};
 
 /// Load every `outline/<lang>/<level>/*.json` file into courses.
 pub fn load_courses(dir: &Path) -> anyhow::Result<HashMap<Lang, Course>> {
@@ -1109,6 +1110,36 @@ pub async fn set_exercise_words(tx: &mut sqlx::SqliteConnection, ex: &Exercise) 
     Ok(())
 }
 
+/// A job's entry in `AppState::inflight`, removed when this is dropped: on any
+/// return, when a future holding it is cancelled, and on a panic.
+struct Claim {
+    inflight: Arc<Mutex<HashSet<String>>>,
+    key: String,
+}
+
+impl Claim {
+    /// None if the job is already underway.
+    fn take(state: &AppState, key: &str) -> Option<Claim> {
+        let inflight = state.inflight.clone();
+        let new = lock(&inflight).insert(key.to_string());
+        new.then(|| Claim {
+            inflight,
+            key: key.to_string(),
+        })
+    }
+}
+
+impl Drop for Claim {
+    fn drop(&mut self) {
+        lock(&self.inflight).remove(&self.key);
+    }
+}
+
+fn lock(inflight: &Mutex<HashSet<String>>) -> MutexGuard<'_, HashSet<String>> {
+    // A set of keys is never left half-changed, so a poisoned lock is fine.
+    inflight.lock().unwrap_or_else(|e| e.into_inner())
+}
+
 /// Start a generation job in the background unless it is ready or underway.
 /// A job that failed is only retried when `retry_failed` is set (an explicit
 /// retry by the learner or a regenerate by the admin), never by prefetch.
@@ -1122,50 +1153,72 @@ pub async fn request_generation(
     if state.llm.is_none() {
         return Ok(());
     }
-    let key = job.key();
-    {
-        let mut inflight = state.inflight.lock().expect("inflight lock");
-        if !inflight.insert(key.clone()) {
-            return Ok(());
-        }
-    }
+    let Some(claim) = Claim::take(state, &job.key()) else {
+        return Ok(());
+    };
+    // In a task of its own, because this future is dropped if the client
+    // disconnects: stopping between marking the lesson as generating and
+    // starting the job would leave it generating for good.
+    let start = start_job(state.clone(), claim, lang, job, user_id, retry_failed);
+    tokio::spawn(start).await.context("starting a generation job")?
+}
+
+async fn start_job(
+    state: AppState,
+    claim: Claim,
+    lang: Lang,
+    job: Job,
+    user_id: Option<i64>,
+    retry_failed: bool,
+) -> anyhow::Result<()> {
     let status: Option<String> = sqlx::query_scalar("SELECT status FROM lessons WHERE key = ?")
-        .bind(&key)
+        .bind(&claim.key)
         .fetch_optional(&state.db)
         .await?;
     if status.as_deref() == Some("ready") || (status.as_deref() == Some("failed") && !retry_failed) {
-        state.inflight.lock().expect("inflight lock").remove(&key);
         return Ok(());
     }
     sqlx::query(
         "INSERT INTO lessons (key, lang, status, error, updated_at) VALUES (?, ?, 'generating', NULL, ?)
          ON CONFLICT(key) DO UPDATE SET status = 'generating', error = NULL, updated_at = excluded.updated_at",
     )
-    .bind(&key)
+    .bind(&claim.key)
     .bind(lang.code())
     .bind(now_ms())
     .execute(&state.db)
     .await?;
-
-    let state = state.clone();
-    tokio::spawn(async move {
-        let _permit = state.gen_permits.clone().acquire_owned().await;
-        tracing::info!(key, "generating");
-        if let Err(e) = generate(&state, lang, &job, user_id).await {
-            tracing::error!(key, "generation failed: {e:#}");
-            let _ = sqlx::query(
-                "UPDATE lessons SET status = 'failed', error = ?, updated_at = ?
-                 WHERE key = ? AND status = 'generating'",
-            )
-            .bind(format!("{e:#}"))
-            .bind(now_ms())
-            .bind(&key)
-            .execute(&state.db)
-            .await;
-        }
-        state.inflight.lock().expect("inflight lock").remove(&key);
-    });
+    tokio::spawn(run_job(state, claim, lang, job, user_id));
     Ok(())
+}
+
+async fn run_job(state: AppState, claim: Claim, lang: Lang, job: Job, user_id: Option<i64>) {
+    let key = &claim.key;
+    let _permit = state.gen_permits.clone().acquire_owned().await;
+    tracing::info!(key, "generating");
+    // In a task of its own, so that a panic is reported here as an error.
+    let work = {
+        let state = state.clone();
+        tokio::spawn(async move { generate(&state, lang, &job, user_id).await })
+    };
+    let result = work.await.unwrap_or_else(|e| {
+        tracing::error!(key, "generation job crashed: {e}");
+        Err(anyhow!("the generation job crashed"))
+    });
+    if let Err(e) = result {
+        tracing::error!(key, "generation failed: {e:#}");
+        let marked = sqlx::query(
+            "UPDATE lessons SET status = 'failed', error = ?, updated_at = ?
+             WHERE key = ? AND status = 'generating'",
+        )
+        .bind(format!("{e:#}"))
+        .bind(now_ms())
+        .bind(key)
+        .execute(&state.db)
+        .await;
+        if let Err(e) = marked {
+            tracing::error!(key, "marking the generation as failed: {e}");
+        }
+    }
 }
 
 // ---------------------------------------------------------------------------
