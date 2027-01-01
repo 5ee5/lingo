@@ -93,6 +93,10 @@ Android ─▶│ same app bundled in Tauri 2   │ HTTPS  │  SQLite, Claude c
 - **Latency:** generation runs as a background job on the server. Clients keep the **next 3
   lessons plus a review set** downloaded ahead of time. The "Preparing your lesson…" screen only
   appears when a lesson has never been generated and the download-ahead hasn't caught up.
+- **One set per lesson:** the server saves a job's exercises and marks the lesson ready in one
+  transaction, replacing anything the lesson had before. Regenerating a lesson that is already
+  being generated discards the old exercises and waits for the running job instead of paying for
+  a second one. Jobs cut off by a restart are cleared when the server starts, and only then.
 - **Stories:** one per unit, generated the same way and shared. A story is a dialogue using the
   unit's words, followed by comprehension questions.
 

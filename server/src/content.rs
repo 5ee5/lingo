@@ -526,7 +526,7 @@ async fn generate(state: &AppState, lang: Lang, job: &Job, user_id: Option<i64>)
                 |errors| lesson_prompt(course, unit, *index, errors),
             )
             .await?;
-            store_exercises(state, &job.key(), &exercises).await
+            store_exercises(state, lang, &job.key(), &exercises).await
         }
         Job::UnitTest { .. } => {
             let allowed = allowed_ids(course, unit, unit.words.iter());
@@ -535,7 +535,7 @@ async fn generate(state: &AppState, lang: Lang, job: &Job, user_id: Option<i64>)
                     unit_test_prompt(course, unit, errors)
                 })
                 .await?;
-            store_exercises(state, &job.key(), &exercises).await
+            store_exercises(state, lang, &job.key(), &exercises).await
         }
         Job::Story { .. } => generate_story(state, course, unit, job, user_id).await,
     }
@@ -637,21 +637,40 @@ async fn voice(state: &AppState, lang: Lang, text: &str) -> Option<String> {
     }
 }
 
-async fn store_exercises(state: &AppState, key: &str, exercises: &[Exercise]) -> anyhow::Result<()> {
+async fn store_exercises(state: &AppState, lang: Lang, key: &str, exercises: &[Exercise]) -> anyhow::Result<()> {
     let now = now_ms();
     let mut tx = state.db.begin().await?;
+    mark_ready(&mut tx, lang, key, now).await?;
     for (pos, ex) in exercises.iter().enumerate() {
         insert_exercise(&mut tx, key, pos as i64, ex, now).await?;
     }
-    mark_ready(&mut tx, key, now).await?;
     tx.commit().await?;
     tracing::info!(key, exercises = exercises.len(), "content ready");
     Ok(())
 }
 
-async fn mark_ready(tx: &mut sqlx::SqliteConnection, key: &str, now: i64) -> sqlx::Result<()> {
-    sqlx::query("UPDATE lessons SET status = 'ready', error = NULL, updated_at = ? WHERE key = ?")
-        .bind(now)
+/// Mark a job's content ready. Call it first in the transaction that stores
+/// the content, so that neither is ever saved without the other.
+///
+/// Content replaces whatever its key had before. If the `lessons` row has gone
+/// missing it is put back rather than wasting what was generated, but if
+/// another process has already finished this key, this fails and the
+/// transaction must be rolled back.
+async fn mark_ready(tx: &mut sqlx::SqliteConnection, lang: Lang, key: &str, now: i64) -> anyhow::Result<()> {
+    let res = sqlx::query(
+        "INSERT INTO lessons (key, lang, status, error, updated_at) VALUES (?, ?, 'ready', NULL, ?)
+         ON CONFLICT(key) DO UPDATE SET status = 'ready', error = NULL, updated_at = excluded.updated_at
+         WHERE lessons.status = 'generating'",
+    )
+    .bind(key)
+    .bind(lang.code())
+    .bind(now)
+    .execute(&mut *tx)
+    .await?;
+    if res.rows_affected() == 0 {
+        bail!("{key} is no longer being generated; its new content was not stored");
+    }
+    sqlx::query("UPDATE exercises SET deleted = 1 WHERE lesson_key = ? AND deleted = 0")
         .bind(key)
         .execute(&mut *tx)
         .await?;
@@ -866,6 +885,7 @@ async fn generate_story(
 
     let now = now_ms();
     let mut tx = state.db.begin().await?;
+    mark_ready(&mut tx, lang, &key, now).await?;
     sqlx::query(
         "INSERT INTO stories (unit_id, lang, data, created_at) VALUES (?, ?, ?, ?)
          ON CONFLICT(unit_id) DO UPDATE SET data = excluded.data, created_at = excluded.created_at",
@@ -879,7 +899,6 @@ async fn generate_story(
     for (pos, ex) in questions.iter().enumerate() {
         insert_exercise(&mut tx, &key, pos as i64, ex, now).await?;
     }
-    mark_ready(&mut tx, &key, now).await?;
     tx.commit().await?;
     tracing::info!(key, "story ready");
     Ok(())
@@ -1134,12 +1153,15 @@ pub async fn request_generation(
         tracing::info!(key, "generating");
         if let Err(e) = generate(&state, lang, &job, user_id).await {
             tracing::error!(key, "generation failed: {e:#}");
-            let _ = sqlx::query("UPDATE lessons SET status = 'failed', error = ?, updated_at = ? WHERE key = ?")
-                .bind(format!("{e:#}"))
-                .bind(now_ms())
-                .bind(&key)
-                .execute(&state.db)
-                .await;
+            let _ = sqlx::query(
+                "UPDATE lessons SET status = 'failed', error = ?, updated_at = ?
+                 WHERE key = ? AND status = 'generating'",
+            )
+            .bind(format!("{e:#}"))
+            .bind(now_ms())
+            .bind(&key)
+            .execute(&state.db)
+            .await;
         }
         state.inflight.lock().expect("inflight lock").remove(&key);
     });
@@ -1374,7 +1396,9 @@ pub async fn assemble(
 }
 
 /// Throw away generated content (a lesson, a unit's test pool or its story)
-/// and generate it again.
+/// and generate it again. If it is being generated right now, that job's
+/// content is new anyway: its `lessons` row is left for it, and no second job
+/// is started.
 pub async fn regenerate(state: &AppState, key: &str, user_id: Option<i64>) -> anyhow::Result<()> {
     let job = Job::from_key(key).context("bad content key")?;
     let lang = unit_lang(job.unit_id()).context("bad unit id")?;
@@ -1393,7 +1417,7 @@ pub async fn regenerate(state: &AppState, key: &str, user_id: Option<i64>) -> an
             .execute(&mut *tx)
             .await?;
     }
-    sqlx::query("DELETE FROM lessons WHERE key = ?")
+    sqlx::query("DELETE FROM lessons WHERE key = ? AND status != 'generating'")
         .bind(key)
         .execute(&mut *tx)
         .await?;

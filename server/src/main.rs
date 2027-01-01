@@ -19,6 +19,8 @@ mod content;
 mod db;
 mod disputes;
 mod error;
+#[cfg(test)]
+mod generation_tests;
 mod handlers;
 mod limits;
 mod llm;
@@ -160,6 +162,11 @@ async fn cache_headers(uri: axum::http::Uri, mut resp: axum::response::Response)
 
 async fn serve(state: AppState) -> anyhow::Result<()> {
     let cfg = state.cfg.clone();
+    let listener = tokio::net::TcpListener::bind(&cfg.bind)
+        .await
+        .with_context(|| format!("binding {}", cfg.bind))?;
+    // After binding, so a second server started by mistake stops before this.
+    db::clear_interrupted_generations(&state.db).await?;
     if let Some(dir) = cfg.backup_dir.clone() {
         tokio::spawn(backup::nightly(state.db.clone(), dir, cfg.backup_keep_days));
     }
@@ -173,9 +180,6 @@ async fn serve(state: AppState) -> anyhow::Result<()> {
         .layer(CorsLayer::permissive())
         .layer(axum::middleware::from_fn(access_log::log))
         .with_state(state);
-    let listener = tokio::net::TcpListener::bind(&cfg.bind)
-        .await
-        .with_context(|| format!("binding {}", cfg.bind))?;
     tracing::info!("listening on http://{}", cfg.bind);
     let app = app.into_make_service_with_connect_info::<std::net::SocketAddr>();
     axum::serve(listener, app).with_graceful_shutdown(shutdown()).await?;

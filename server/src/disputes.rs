@@ -304,11 +304,12 @@ pub(crate) mod tests {
     /// Messages the fake Claude was sent.
     type Seen = Arc<Mutex<Vec<serde_json::Value>>>;
 
-    /// A server state with an empty database and a Claude that finds every
-    /// answer correct.
-    pub(crate) async fn test_state() -> (AppState, Seen) {
-        let dir = std::env::temp_dir().join(format!("lingo-test-{}", uuid::Uuid::new_v4().simple()));
-        let db = crate::db::connect(&dir.join("lingo.db")).await.unwrap();
+    /// A server state with an empty database (at `cfg.db_path()`) and
+    /// `claude` in place of the Claude API.
+    pub(crate) async fn state_with(claude: axum::Router) -> AppState {
+        let mut cfg = Config::from_env();
+        cfg.data_dir = std::env::temp_dir().join(format!("lingo-test-{}", uuid::Uuid::new_v4().simple()));
+        let db = crate::db::connect(&cfg.db_path()).await.unwrap();
         for id in [1, 2] {
             sqlx::query("INSERT INTO users (id, email, pw_hash, created_at) VALUES (?, ?, '', 0)")
                 .bind(id)
@@ -317,6 +318,23 @@ pub(crate) mod tests {
                 .await
                 .unwrap();
         }
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+        let url = format!("http://{}", listener.local_addr().unwrap());
+        tokio::spawn(async move { axum::serve(listener, claude).await });
+        AppState {
+            llm: Some(Llm::new("key".into(), url, "claude-opus-5-5".into(), db.clone()).unwrap()),
+            db,
+            cfg: Arc::new(cfg),
+            courses: Default::default(),
+            tts: None,
+            speech: None,
+            inflight: Default::default(),
+            gen_permits: Arc::new(tokio::sync::Semaphore::new(1)),
+        }
+    }
+
+    /// A server state whose Claude finds every answer correct.
+    pub(crate) async fn test_state() -> (AppState, Seen) {
         let seen = Seen::default();
         let log = seen.clone();
         let claude = axum::Router::new().route(
@@ -331,20 +349,7 @@ pub(crate) mod tests {
                 }))
             }),
         );
-        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
-        let url = format!("http://{}", listener.local_addr().unwrap());
-        tokio::spawn(async move { axum::serve(listener, claude).await });
-        let state = AppState {
-            llm: Some(Llm::new("key".into(), url, "claude-opus-5-5".into(), db.clone()).unwrap()),
-            db,
-            cfg: Arc::new(Config::from_env()),
-            courses: Default::default(),
-            tts: None,
-            speech: None,
-            inflight: Default::default(),
-            gen_permits: Arc::new(tokio::sync::Semaphore::new(1)),
-        };
-        (state, seen)
+        (state_with(claude).await, seen)
     }
 
     /// A listening exercise with a word-bank form, saved in the database.

@@ -208,6 +208,9 @@ docker compose exec lingo lingo-server backup
 
 Others: `make-admin EMAIL`, `check-outline`.
 
+All of them are safe to run while the server is up. Lessons that were being generated when the
+server stopped are cleared, to be generated again, only when the server itself starts.
+
 ### Drafting a course outline
 
 Outlines are drafted one level at a time with Claude, then reviewed and edited by hand.

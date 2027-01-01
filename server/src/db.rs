@@ -102,6 +102,8 @@ CREATE TABLE IF NOT EXISTS llm_calls (
 );
 "#;
 
+/// Open the database, creating it if needed. The server commands also do this
+/// while the server is running, so nothing here may disturb its work.
 pub async fn connect(path: &Path) -> anyhow::Result<SqlitePool> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).with_context(|| format!("creating {}", dir.display()))?;
@@ -113,11 +115,19 @@ pub async fn connect(path: &Path) -> anyhow::Result<SqlitePool> {
         .busy_timeout(std::time::Duration::from_secs(10));
     let pool = SqlitePoolOptions::new().max_connections(8).connect_with(opts).await?;
     sqlx::raw_sql(SCHEMA).execute(&pool).await?;
-    // A generation that was running when the server stopped will never finish.
-    sqlx::query("DELETE FROM lessons WHERE status = 'generating'")
-        .execute(&pool)
-        .await?;
     Ok(pool)
+}
+
+/// Forget generations that were running when the server stopped: they will
+/// never finish. Only for the server itself, before it takes requests.
+pub async fn clear_interrupted_generations(db: &SqlitePool) -> sqlx::Result<()> {
+    let res = sqlx::query("DELETE FROM lessons WHERE status = 'generating'")
+        .execute(db)
+        .await?;
+    if res.rows_affected() > 0 {
+        tracing::info!("cleared {} interrupted generations", res.rows_affected());
+    }
+    Ok(())
 }
 
 pub fn now_ms() -> i64 {
