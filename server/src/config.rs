@@ -1,3 +1,5 @@
+use crate::client_ip;
+use ipnet::IpNet;
 use std::path::PathBuf;
 
 /// Server configuration, read from environment variables.
@@ -18,6 +20,12 @@ pub struct Config {
     pub dispute_daily_limit: u32,
     /// Recordings each user may have scored per day; 0 means no limit.
     pub speak_daily_limit: u32,
+    /// Failed logins (and registrations) allowed per client address, and per
+    /// account, before they are slowed down; 0 means no limit.
+    pub auth_address_limit: u32,
+    pub auth_account_limit: u32,
+    /// Proxies whose `CF-Connecting-IP` header is believed.
+    pub trusted_proxies: Vec<IpNet>,
     pub piper_bin: String,
     pub piper_voice_es: Option<PathBuf>,
     pub piper_voice_fr: Option<PathBuf>,
@@ -54,6 +62,15 @@ impl Config {
             speak_daily_limit: var("LINGO_SPEAK_DAILY_LIMIT")
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(200),
+            auth_address_limit: var("LINGO_AUTH_ADDRESS_LIMIT")
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(30),
+            auth_account_limit: var("LINGO_AUTH_ACCOUNT_LIMIT")
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(10),
+            trusted_proxies: client_ip::parse_proxies(
+                &var("LINGO_TRUSTED_PROXIES").unwrap_or_else(|| "127.0.0.1,::1".into()),
+            ),
             piper_bin: var("PIPER_BIN").unwrap_or_else(|| "piper".into()),
             piper_voice_es: var("PIPER_VOICE_ES").map(PathBuf::from),
             piper_voice_fr: var("PIPER_VOICE_FR").map(PathBuf::from),

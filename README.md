@@ -42,7 +42,8 @@ exercises then can't be checked, and learners press **Can't speak now** to do th
 bank instead.
 
 The log (`docker compose logs -f lingo`) has a line for each API call and page load, with its
-status, time taken and the visitor's address (from Cloudflare when the tunnel is used). Set
+status, time taken and the visitor's address (from Cloudflare when the tunnel is used; see
+[Login limits](#login-limits-and-trusted-proxies)). Set
 `RUST_LOG=lingo_server=debug` in `.env` to see audio and other file downloads too.
 
 **The first account you register becomes the admin and doesn't need an invite.** Every later
@@ -55,6 +56,23 @@ two queues to work through:
 - **Disputes**: answers that were marked wrong, that the learner disputed and Claude then
   accepted. Such an answer counts only for that learner until you approve it for everyone; if
   you reject it, it stops counting for them too.
+
+### Login limits and trusted proxies
+
+Failed logins and registrations are limited to 30 per client address and 10 per account. Both
+refill steadily over 15 minutes, past them the server answers 429 with how long to wait, and
+successful ones don't count. An address the owner of an account has used in the last 90 days has
+a limit for that account of its own, so others guessing at the account can't lock its owner out
+there. On an address that is new to the account, the owner may have to wait while someone is
+guessing. Nobody who is already logged in is affected. Restarting the server clears the limits.
+
+The client's address comes from Cloudflare's `CF-Connecting-IP` header, but only on connections
+from a proxy in `LINGO_TRUSTED_PROXIES`, since anyone else could write what they like there. It
+is a comma-separated list of addresses and networks (`10.0.0.0/8`), and the word `gateway` means
+the default gateway. In the Docker image it is `127.0.0.1,::1,gateway`, which suits `cloudflared`
+running on the Docker host: its connections reach the container from the Docker network's
+gateway. If `cloudflared` runs elsewhere, set it to that address; until then all its visitors
+share one limit, and the log warns `ignoring CF-Connecting-IP from …`.
 
 ### Automatic deploys
 
@@ -244,6 +262,9 @@ cargo run -p lingo-server -- draft-outline fr a2 14 60   # LANG LEVEL UNITS WORD
 | `LINGO_LESSON_EFFORT` / `LINGO_DISPUTE_EFFORT` | `medium` / `low` |
 | `LINGO_DISPUTE_DAILY_LIMIT` | `30` disputed answers checked per user and UTC day (`0`: no limit) |
 | `LINGO_SPEAK_DAILY_LIMIT` | `200` recordings checked per user and UTC day (`0`: no limit) |
+| `LINGO_AUTH_ADDRESS_LIMIT` | `30` failed logins and registrations per client address (`0`: no limit) |
+| `LINGO_AUTH_ACCOUNT_LIMIT` | `10` failed logins, and as many registrations, per account (`0`: no limit) |
+| `LINGO_TRUSTED_PROXIES` | `127.0.0.1,::1` (and `gateway` in Docker): proxies whose `CF-Connecting-IP` is believed |
 | `LINGO_PREFETCH` | `3` lessons generated ahead |
 | `LINGO_MAX_GENERATIONS` | `3` concurrent generations |
 | `LINGO_BIND` | `127.0.0.1:3300` (`0.0.0.0:3300` in Docker) |

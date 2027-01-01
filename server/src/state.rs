@@ -1,3 +1,4 @@
+use crate::auth_limits::AuthLimits;
 use crate::config::Config;
 use crate::llm::Llm;
 use crate::speech::Speech;
@@ -20,4 +21,5 @@ pub struct AppState {
     /// Lesson keys currently being generated (see `content::Claim`).
     pub inflight: Arc<Mutex<HashSet<String>>>,
     pub gen_permits: Arc<Semaphore>,
+    pub auth_limits: Arc<AuthLimits>,
 }

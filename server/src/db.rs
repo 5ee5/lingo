@@ -17,6 +17,12 @@ CREATE TABLE IF NOT EXISTS sessions (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     expires_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS known_addresses (
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    address_hash TEXT NOT NULL,
+    seen_at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, address_hash)
+);
 CREATE TABLE IF NOT EXISTS invites (
     code TEXT PRIMARY KEY,
     created_at INTEGER NOT NULL,

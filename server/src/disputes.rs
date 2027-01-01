@@ -330,6 +330,7 @@ pub(crate) mod tests {
             speech: None,
             inflight: Default::default(),
             gen_permits: Arc::new(tokio::sync::Semaphore::new(1)),
+            auth_limits: Default::default(),
         }
     }
 

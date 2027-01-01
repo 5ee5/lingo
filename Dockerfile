@@ -31,7 +31,10 @@ FROM tts
 COPY --from=build /usr/local/bin/lingo-server /usr/local/bin/lingo-server
 COPY --from=build /dist /app/dist
 COPY outline /app/outline
+# A proxy on the Docker host, such as cloudflared, connects through the
+# container's gateway.
 ENV LINGO_BIND=0.0.0.0:3300 \
+    LINGO_TRUSTED_PROXIES=127.0.0.1,::1,gateway \
     LINGO_DATA_DIR=/data \
     LINGO_OUTLINE_DIR=/app/outline \
     LINGO_STATIC_DIR=/app/dist \

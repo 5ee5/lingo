@@ -3,10 +3,11 @@
 //! the app's own files and other static files at debug, so a lesson's dozens
 //! of downloads don't drown the rest. Query strings aren't logged.
 
-use axum::extract::{ConnectInfo, Request};
+use crate::client_ip;
+use crate::state::AppState;
+use axum::extract::{Request, State};
 use axum::middleware::Next;
 use axum::response::Response;
-use std::net::SocketAddr;
 use std::time::Instant;
 
 /// Whether a request is worth an info line.
@@ -18,26 +19,12 @@ fn notable(path: &str) -> bool {
     path.starts_with("/api/") || !path.rsplit('/').next().unwrap_or_default().contains('.')
 }
 
-/// The visitor's address: Cloudflare's tunnel passes it in a header,
-/// otherwise it's the connecting peer.
-fn client(req: &Request) -> String {
-    req.headers()
-        .get("cf-connecting-ip")
-        .and_then(|v| v.to_str().ok())
-        .map(str::to_string)
-        .or_else(|| {
-            req.extensions()
-                .get::<ConnectInfo<SocketAddr>>()
-                .map(|c| c.0.ip().to_string())
-        })
-        .unwrap_or_else(|| "-".into())
-}
-
-pub async fn log(req: Request, next: Next) -> Response {
+pub async fn log(State(state): State<AppState>, req: Request, next: Next) -> Response {
     let start = Instant::now();
     let method = req.method().clone();
     let path = req.uri().path().to_string();
-    let client = client(&req);
+    let client = client_ip::of(req.headers(), req.extensions(), &state.cfg.trusted_proxies)
+        .map_or_else(|| "-".into(), |ip| ip.to_string());
     let resp = next.run(req).await;
     let status = resp.status().as_u16();
     let ms = start.elapsed().as_millis();
