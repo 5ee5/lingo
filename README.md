@@ -211,6 +211,17 @@ Others: `make-admin EMAIL`, `check-outline`.
 All of them are safe to run while the server is up. Lessons that were being generated when the
 server stopped are cleared, to be generated again, only when the server itself starts.
 
+### Checking for damaged lessons
+
+Before the fix of January 2027, a lesson could lose its `lessons` row while it was being
+generated, and then be generated and stored a second time.
+[`server/sql/find-damaged-lessons.sql`](server/sql/find-damaged-lessons.sql) lists the lessons
+this happened to. It only reads; run it on a backup rather than the live database:
+
+```bash
+sqlite3 -readonly -box <backup folder>/lingo-YYYY-MM-DD.db < server/sql/find-damaged-lessons.sql
+```
+
 ### Drafting a course outline
 
 Outlines are drafted one level at a time with Claude, then reviewed and edited by hand.

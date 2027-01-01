@@ -334,3 +334,77 @@ async fn a_job_that_panics_counts_as_failed() {
     no_job_running(&state).await;
     assert_eq!(status(&state, &job.key()).await.as_deref(), Some("failed"));
 }
+
+/// The query for finding damage done before these jobs were made safe.
+#[tokio::test]
+async fn the_damage_query_finds_only_damaged_lessons() {
+    let (state, _) = setup().await;
+    let db = &state.db;
+    // (lesson, its status, and its sets as (created_at, live, deleted))
+    type Sets = &'static [(i64, i64, i64)];
+    let lessons: [(&str, Option<&str>, Sets); 7] = [
+        ("fine", Some("ready"), &[(1000, 3, 0)]),
+        ("regenerated", Some("ready"), &[(1000, 0, 3), (2000, 2, 1)]),
+        ("waiting", Some("generating"), &[(1000, 0, 3)]),
+        ("twice", Some("ready"), &[(1000, 3, 0), (2000, 2, 1)]),
+        ("orphan", None, &[(1000, 3, 0)]),
+        ("orphan-twice", None, &[(1000, 3, 0), (2000, 3, 0)]),
+        ("again", Some("failed"), &[(1000, 3, 0)]),
+    ];
+    for (key, status, sets) in lessons {
+        if let Some(status) = status {
+            sqlx::query("INSERT INTO lessons (key, lang, status, updated_at) VALUES (?, 'es', ?, 0)")
+                .bind(key)
+                .bind(status)
+                .execute(db)
+                .await
+                .unwrap();
+        }
+        for (at, live, deleted) in sets {
+            for i in 0..live + deleted {
+                sqlx::query(
+                    "INSERT INTO exercises (id, lesson_key, lang, position, data, deleted, created_at)
+                     VALUES (?, ?, 'es', ?, '{}', ?, ?)",
+                )
+                .bind(format!("{key}-{at}-{i}"))
+                .bind(key)
+                .bind(i)
+                .bind(i >= *live)
+                .bind(at)
+                .execute(db)
+                .await
+                .unwrap();
+            }
+        }
+    }
+    sqlx::query(
+        "INSERT INTO reports (exercise_id, user_id, reason, note, created_at) VALUES ('twice-1000-0', 1, 'other', '', 0)",
+    )
+    .execute(db)
+    .await
+    .unwrap();
+
+    type Row = (String, String, String, String, i64, i64, String, i64, i64);
+    let rows: Vec<Row> = sqlx::query_as(include_str!("../sql/find-damaged-lessons.sql"))
+        .fetch_all(db)
+        .await
+        .unwrap();
+    let found: Vec<String> = rows
+        .iter()
+        .map(|r| {
+            let second = r.3.rsplit(':').next().unwrap();
+            format!("{} | {} | {} @{second} {}+{} {} r{}", r.1, r.0, r.2, r.4, r.5, r.6, r.7)
+        })
+        .collect();
+    assert_eq!(
+        found,
+        [
+            "again | lesson not ready | failed @01 3+0 yes r0",
+            "orphan | no lesson row | - @01 3+0 yes r0",
+            "orphan-twice | no lesson row, duplicate sets | - @01 3+0  r0",
+            "orphan-twice | no lesson row, duplicate sets | - @02 3+0 yes r0",
+            "twice | duplicate sets | ready @01 3+0  r1",
+            "twice | duplicate sets | ready @02 2+1 yes r0",
+        ]
+    );
+}
