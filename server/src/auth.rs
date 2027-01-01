@@ -1,3 +1,5 @@
+use crate::auth_limits;
+use crate::client_ip::ClientIp;
 use crate::db::now_ms;
 use crate::error::{AppError, AppResult};
 use crate::state::AppState;
@@ -10,13 +12,20 @@ use axum::http::request::Parts;
 use lingo_core::api::{AuthResp, LoginReq, MIN_PASSWORD_LEN, Ok as OkResp, RegisterReq, UserInfo};
 use rand::Rng;
 use sha2::{Digest, Sha256};
+use sqlx::SqliteConnection;
+use std::sync::LazyLock;
+use tokio::sync::Semaphore;
 
 const SESSION_DAYS: i64 = 90;
 
-/// A real hash to verify against when the email doesn't exist.
-static DUMMY_HASH: std::sync::LazyLock<String> =
-    std::sync::LazyLock::new(|| hash_password("not-a-real-password").unwrap_or_default());
 const DAY_MS: i64 = 86_400_000;
+
+/// A real hash to verify against when the email doesn't exist.
+static DUMMY_HASH: LazyLock<String> = LazyLock::new(|| hash_now("not-a-real-password").unwrap_or_default());
+
+/// How many passwords are hashed at once; the rest wait. Each takes one CPU
+/// core and 19 MB while it runs.
+static HASHING: Semaphore = Semaphore::const_new(4);
 
 /// The logged-in user, extracted from `Authorization: Bearer <token>`.
 #[derive(Clone, Debug)]
@@ -29,7 +38,8 @@ pub struct AuthUser {
 /// Like `AuthUser`, but rejects non-admins.
 pub struct AdminUser(pub AuthUser);
 
-pub fn hash_password(password: &str) -> anyhow::Result<String> {
+/// Hash a password on this thread. Requests use `hash_password`.
+pub(crate) fn hash_now(password: &str) -> anyhow::Result<String> {
     let salt = SaltString::generate(&mut OsRng);
     Argon2::default()
         .hash_password(password.as_bytes(), &salt)
@@ -37,10 +47,33 @@ pub fn hash_password(password: &str) -> anyhow::Result<String> {
         .map_err(|e| anyhow::anyhow!("hashing password: {e}"))
 }
 
-fn verify_password(password: &str, hash: &str) -> bool {
+fn verify_now(password: &str, hash: &str) -> bool {
     PasswordHash::new(hash)
         .map(|h| Argon2::default().verify_password(password.as_bytes(), &h).is_ok())
         .unwrap_or(false)
+}
+
+/// Run a slow hash on a thread of its own, since on an async one it would hold
+/// up other requests.
+async fn hashing<T: Send + 'static>(work: impl FnOnce() -> T + Send + 'static) -> anyhow::Result<T> {
+    let permit = HASHING.acquire().await?;
+    let task = tokio::task::spawn_blocking(move || {
+        // Kept until the hash is done, even if the client has gone by then.
+        let _permit = permit;
+        work()
+    });
+    Ok(task.await?)
+}
+
+pub async fn hash_password(password: &str) -> anyhow::Result<String> {
+    let password = password.to_string();
+    hashing(move || hash_now(&password)).await?
+}
+
+/// Check a password against an account's hash. Without an account it takes
+/// as long and is always wrong, so timing doesn't tell which emails exist.
+async fn verify_password(password: String, hash: Option<String>) -> anyhow::Result<bool> {
+    hashing(move || verify_now(&password, hash.as_ref().unwrap_or(&DUMMY_HASH)) && hash.is_some()).await
 }
 
 fn token_hash(token: &str) -> String {
@@ -87,41 +120,62 @@ async fn create_session(state: &AppState, user: AuthUser) -> AppResult<AuthResp>
     })
 }
 
-pub async fn register(State(state): State<AppState>, Json(req): Json<RegisterReq>) -> AppResult<Json<AuthResp>> {
-    let email = normalize_email(&req.email)?;
-    check_password_rules(&req.password)?;
-    let pw_hash = hash_password(&req.password)?;
-
-    let mut tx = state.db.begin().await?;
+/// Whether this registration would be allowed, and if so whether the account
+/// becomes the admin.
+async fn check_registration(db: &mut SqliteConnection, email: &str, invite: Option<&str>) -> AppResult<bool> {
     let user_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM users")
-        .fetch_one(&mut *tx)
+        .fetch_one(&mut *db)
         .await?;
     let is_admin = user_count == 0;
-    let invite = req
-        .invite
-        .as_deref()
-        .map(|c| c.trim().to_uppercase())
-        .filter(|c| !c.is_empty());
     if !is_admin {
-        let Some(code) = &invite else {
+        let Some(code) = invite else {
             return Err(AppError::bad_request("An invite code is required."));
         };
         let valid: Option<i64> =
             sqlx::query_scalar("SELECT 1 FROM invites WHERE code = ? AND revoked = 0 AND used_by IS NULL")
                 .bind(code)
-                .fetch_optional(&mut *tx)
+                .fetch_optional(&mut *db)
                 .await?;
         if valid.is_none() {
             return Err(AppError::bad_request("That invite code is invalid or already used."));
         }
     }
     let exists: Option<i64> = sqlx::query_scalar("SELECT id FROM users WHERE email = ?")
-        .bind(&email)
-        .fetch_optional(&mut *tx)
+        .bind(email)
+        .fetch_optional(&mut *db)
         .await?;
     if exists.is_some() {
         return Err(AppError::bad_request("An account with that email already exists."));
     }
+    Ok(is_admin)
+}
+
+pub async fn register(
+    State(state): State<AppState>,
+    ClientIp(ip): ClientIp,
+    Json(req): Json<RegisterReq>,
+) -> AppResult<Json<AuthResp>> {
+    let email = normalize_email(&req.email)?;
+    check_password_rules(&req.password)?;
+    let invite = req
+        .invite
+        .as_deref()
+        .map(|c| c.trim().to_uppercase())
+        .filter(|c| !c.is_empty());
+    let limits = [
+        auth_limits::by_address(ip, state.cfg.auth_address_limit),
+        auth_limits::by_registration(&email, state.cfg.auth_account_limit),
+    ];
+    state.auth_limits.take(&limits)?;
+
+    // Checked before the costly hash, and again after it, when the write lock
+    // keeps anyone else from using the same invite.
+    let mut conn = state.db.acquire().await?;
+    check_registration(&mut conn, &email, invite.as_deref()).await?;
+    drop(conn);
+    let pw_hash = hash_password(&req.password).await?;
+    let mut tx = state.db.begin_with("BEGIN IMMEDIATE").await?;
+    let is_admin = check_registration(&mut tx, &email, invite.as_deref()).await?;
     let id: i64 =
         sqlx::query_scalar("INSERT INTO users (email, pw_hash, is_admin, created_at) VALUES (?, ?, ?, ?) RETURNING id")
             .bind(&email)
@@ -139,23 +193,38 @@ pub async fn register(State(state): State<AppState>, Json(req): Json<RegisterReq
     }
     tx.commit().await?;
     tracing::info!(email, is_admin, "registered");
+    state.auth_limits.give_back(&limits);
+    auth_limits::remember_address(&state.db, id, ip).await?;
     Ok(Json(create_session(&state, AuthUser { id, email, is_admin }).await?))
 }
 
-pub async fn login(State(state): State<AppState>, Json(req): Json<LoginReq>) -> AppResult<Json<AuthResp>> {
+pub async fn login(
+    State(state): State<AppState>,
+    ClientIp(ip): ClientIp,
+    Json(req): Json<LoginReq>,
+) -> AppResult<Json<AuthResp>> {
     let email = req.email.trim().to_lowercase();
-    let row: Option<(i64, String, bool)> = sqlx::query_as("SELECT id, pw_hash, is_admin FROM users WHERE email = ?")
+    let user: Option<(i64, String, bool)> = sqlx::query_as("SELECT id, pw_hash, is_admin FROM users WHERE email = ?")
         .bind(&email)
         .fetch_optional(&state.db)
         .await?;
-    let Some((id, hash, is_admin)) = row else {
-        // Spend comparable time so missing accounts aren't revealed by timing.
-        let _ = verify_password(&req.password, &DUMMY_HASH);
+    let known = match &user {
+        Some((id, ..)) => auth_limits::is_known_address(&state.db, *id, ip).await?,
+        None => false,
+    };
+    let limits = [
+        auth_limits::by_address(ip, state.cfg.auth_address_limit),
+        auth_limits::by_login(&email, ip, known, state.cfg.auth_account_limit),
+    ];
+    state.auth_limits.take(&limits)?;
+
+    let hash = user.as_ref().map(|(_, hash, _)| hash.clone());
+    let correct = verify_password(req.password, hash).await?;
+    let Some((id, _, is_admin)) = user.filter(|_| correct) else {
         return Err(AppError::bad_request("Wrong email or password."));
     };
-    if !verify_password(&req.password, &hash) {
-        return Err(AppError::bad_request("Wrong email or password."));
-    }
+    state.auth_limits.give_back(&limits);
+    auth_limits::remember_address(&state.db, id, ip).await?;
     Ok(Json(create_session(&state, AuthUser { id, email, is_admin }).await?))
 }
 
@@ -221,6 +290,8 @@ impl FromRequestParts<AppState> for AuthUser {
                 .bind(&hash)
                 .execute(&state.db)
                 .await?;
+            let ClientIp(ip) = ClientIp::from_request_parts(parts, state).await?;
+            auth_limits::remember_address(&state.db, id, ip).await?;
         }
         Ok(AuthUser { id, email, is_admin })
     }

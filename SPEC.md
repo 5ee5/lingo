@@ -93,6 +93,12 @@ Android ─▶│ same app bundled in Tauri 2   │ HTTPS  │  SQLite, Claude c
 - **Latency:** generation runs as a background job on the server. Clients keep the **next 3
   lessons plus a review set** downloaded ahead of time. The "Preparing your lesson…" screen only
   appears when a lesson has never been generated and the download-ahead hasn't caught up.
+- **One set per lesson:** the server saves a job's exercises and marks the lesson ready in one
+  transaction, replacing anything the lesson had before. Regenerating a lesson that is already
+  being generated discards the old exercises and waits for the running job instead of paying for
+  a second one. Jobs cut off by a restart are cleared when the server starts, and only then.
+- **Failed jobs:** a job that fails or crashes marks its lesson as failed, and the learner can retry.
+  A client that disconnects while asking for a lesson doesn't stop or block its generation.
 - **Stories:** one per unit, generated the same way and shared. A story is a dialogue using the
   unit's words, followed by comprehension questions.
 
@@ -197,6 +203,15 @@ shown as stats, not badges.
   requires a valid code.
 - Email + password, hashed with **Argon2id**. There is no email verification and no password-reset
   email; the admin resets passwords from the admin page or the CLI.
+- **Failed logins and registrations are limited** per client address (30) and per account (10),
+  refilling over 15 minutes (configurable); past that the server answers 429. An account that
+  doesn't exist is limited the same way. So that nobody can lock an account's owner out by
+  guessing at it, each address the owner used in the last 90 days has a limit of its own for that
+  account. Those addresses are stored hashed.
+- The client's address is taken from Cloudflare's header only when the connection comes from a
+  trusted proxy.
+- An invite is checked before the password is hashed, and hashing never runs on the threads that
+  serve requests.
 - On login the server issues a random **session token**. It is stored hashed in SQLite, sent as an
   `Authorization: Bearer` header by both the web app and the Android app, lasts 90 days and
   renews while in use. Logging out revokes it.

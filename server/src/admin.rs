@@ -90,7 +90,7 @@ pub async fn list_users(State(state): State<AppState>, _: AdminUser) -> AppResul
 
 pub async fn set_password(db: &SqlitePool, user_id: i64, password: &str) -> AppResult<()> {
     check_password_rules(password)?;
-    let hash = hash_password(password)?;
+    let hash = hash_password(password).await?;
     let res = sqlx::query("UPDATE users SET pw_hash = ? WHERE id = ?")
         .bind(hash)
         .bind(user_id)
