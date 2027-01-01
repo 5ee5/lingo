@@ -103,6 +103,20 @@ Because the repository is public, **Settings → Actions → General** must requ
 workflows from all outside contributors, so pull requests from forks can't run code on the
 runner. Only approve a fork's workflow run after reading its changes.
 
+### Updating the workflows' actions
+
+Every action in `.github/workflows/` is pinned to a full commit SHA, with its version in a
+comment, so that a moved tag can't change what runs next to the Android signing key. To update
+one, look up the new version's commit and change both (for a tag listed twice, use the `^{}`
+line):
+
+```bash
+git ls-remote https://github.com/actions/checkout 'refs/tags/v7*'
+```
+
+`dtolnay/rust-toolchain` has no releases: use a commit on its `master` branch, which needs
+`toolchain: stable` spelt out.
+
 ## Run for development
 
 ```bash
